@@ -1,0 +1,191 @@
+How quietcalc was made
+======================
+
+quietcalc is an Android app that looks and works like a calculator and
+keeps, behind it, a vault of installed apps that are hidden until its PIN is
+typed. Nicolas Vaughan made it in December 2026, for his own phone (a moto
+g55 5G on Android 16), where some apps had to stay out of sight and still
+work as before; the current one is 1.0. The idea of a vault behind a
+working calculator came from Calculator-Hide-Files, by Binondi Borthakur,
+which hides files; the way of hiding apps came from Hail, by aistra0528.
+Here I explain how it was made, in eight stages.
+
+quietcalc is free software, under the GNU General Public License, version 3
+or later. It carries only the Kotlin standard library (Apache License 2.0);
+everything else it uses is part of Android. `docs/THIRD-PARTY.md` lists it,
+with the tools that build the app and the projects it learnt from.
+
+Nicolas Vaughan is Associate Professor of Literature at the School of Arts
+and Humanities of the Universidad de los Andes, Bogotá, Colombia.
+
+
+1. Where to hide an app
+-----------------------
+
+The first question was not how to write the app but where an app can be
+hidden on Android at all. I read the code of Calculator-Hide-Files
+(version 2.1.6) to start with. It hides files, copying them to a folder of
+its own behind a calculator that opens with a PIN and `=`. The disguise was
+what I wanted; the rest did not apply to apps, which cannot be copied
+anywhere without losing what makes them useful.
+
+Android 15 brought Private Space, a second profile locked apart, which is
+the natural place. On the phone it was not there: Motorola turns it off,
+and the system said so (`Can add private profile: false`). Motorola has
+instead its own "Secure folder", another profile. I moved a banking app
+into it, and the bank's check of the phone number by SMS stopped working:
+in that profile the SMS and phone permissions are ignored by the system,
+and the app, installed there anew, had lost its registration too. A work
+profile would have the same faults. Shizuku, which gives apps the powers
+of adb, was the other road, but its last version was of May 2025, with
+open faults on Android 16, and I did not want the vault to depend on it.
+
+So the app had to stay where it was, with its data and its SIM, and only
+vanish.
+
+
+2. The device owner
+-------------------
+
+Android gives that power to the device owner, an app named once from a
+computer with `adb shell dpm set-device-owner`. It may call
+`setApplicationHidden` on any app: the app is not removed, but for the
+user it is as if it were not installed. It leaves the launcher, the list of
+apps in Settings and `pm list packages`; it cannot run, and Android stops
+it if it is running. Its data, its permissions and its registration remain,
+and showing it again is immediate. Hail uses this method, and I took it
+from there; its code I did not need.
+
+The cost is the setup. Android accepts a device owner only on a phone with
+no accounts and no other users, so the accounts have to be removed for a
+moment and added again, and the Secure folder deleted. The app has an
+`AdminReceiver` with no policies, and an `Owner` object that hides and
+shows apps and gives up the role.
+
+The vault itself (`Vault.kt`) is a list of package names, with their
+labels, in the app's preferences. An app is written to the list before it
+is hidden, so that a failure never leaves a hidden app the vault does not
+know of; if hiding fails, it is forgotten again.
+
+
+3. The calculator and the PIN
+-----------------------------
+
+The calculator had to be a real one, since it is what anyone sees. Its
+evaluator is a small recursive-descent parser for `+ − × ÷ %` and brackets
+(`Evaluator.kt`); the result is shown while typing, with ten significant
+digits. The keys are a grid of buttons made in code, as is every screen of
+the app: there is no AndroidX and no layout file.
+
+The PIN is typed in the calculator and then `=`. The app does not keep the
+PIN, only a PBKDF2 hash of it (HMAC-SHA256, 120,000 iterations, a random
+salt of 16 bytes), and compares the hashes in constant time. The check
+takes a fraction of a second on a phone, so it runs off the main thread.
+When the PIN is wrong, the text is calculated like any other, so that
+nothing shows a vault exists. The first start asks for the PIN, twice.
+
+The vault's screen is not exported, so no other app can open it, and it
+opens only right after a correct PIN. It and the screen of the PIN are kept
+out of screenshots and of the recent apps (`FLAG_SECURE`), and the app's
+data is left out of backups.
+
+
+4. Keeping them hidden
+----------------------
+
+Tapping an app in the vault hides all the others, shows that one and opens
+it. It must not stay visible when the phone is put away. A foreground
+service starts with it, with a small notification ("Tap to lock"), and
+listens for the screen going off; then it hides every app of the vault
+again and stops. Touching the notification does the same. A receiver hides
+them all also when the phone starts and when quietcalc is updated, in case
+the service was killed while one app was out. On the emulator, Chrome
+opened from the vault was hidden again, and its process gone, a moment
+after the screen went off.
+
+Android 16 draws every app edge to edge, and the first screens had their
+text under the status bar. The title bar was taken away, each screen pads
+itself by the system bars, and the menu became a "⋮" button that opens a
+small list.
+
+
+5. Taking out and uninstalling
+------------------------------
+
+After the first trial, two things were missing: taking an app out of the
+vault, and removing it from the phone. Holding an app now offers both. To
+take it out, the vault shows it and forgets it. To uninstall it, the vault
+shows it first (a hidden app cannot be uninstalled) and asks
+`PackageInstaller` to remove it; for a device owner Android does it without
+asking. A receiver gets the result: on success the app is forgotten, and
+on failure it is hidden again, with Android's message.
+
+The menu also gives up the device owner: it shows every app of the vault
+and clears the role, after which quietcalc can be uninstalled like any
+other app.
+
+
+6. A longer PIN
+---------------
+
+A PIN of four to twelve digits looked thin for something that may be tried
+on the calculator by anyone who picks up the phone. The PIN may now have 4
+to 16 characters, digits and points, with at least one digit:
+`3.1.4159` is a PIN, and to someone looking over the shoulder it is a
+number like any other. The other keys of the calculator stay out, since
+they are operations. The fields of the PIN keep the number keyboard with
+its point, but take any number of points, which Android's own number field
+does not. A PIN of digits made before still works.
+
+
+7. A name, and the release
+--------------------------
+
+The app was called "calchide" while it was a trial, and became quietcalc
+for its release; on the phone it is just "Calculator". The package is
+`io.github.nivaca.quietcalc`.
+
+The build and the release tools came from my other Android apps (py-metronome
+for Android and Slowdown). The release APK is shrunk with R8 and signed
+with a key of its own, and copied to `dist/` with an OpenPGP signature,
+with the same key as my other programs. `tools/release.py` runs the tests,
+writes the version, signs the tag, builds the APK from the tag, writes and
+signs `SHA256SUMS`, checks every signature with only the public key, and
+publishes on GitHub, in my F-Droid repository and on Zenodo.
+
+
+8. The release build on a clean phone
+-------------------------------------
+
+Before the first release, the signed and shrunk APK was tried on a second
+emulator, with nothing else on it, made device owner from scratch. It was
+the first time R8 had touched the app, and the receivers and the device
+policy are the kind of thing a shrinker may break. Nothing was broken.
+
+
+Testing
+-------
+
+There are 7 tests of the Kotlin code, run on the JVM: five of the
+calculator (precedence, brackets, percentages, division by zero, the
+format of the results and the refusal of malformed numbers) and two of the
+PIN (which texts are valid, and that the derivation depends on the PIN and
+the salt and on nothing else). Twenty tests in Python check the Zenodo
+tool of the release. `tools/test.sh` runs them all at once.
+
+The app was also tried in Android's emulator (Android 16, a phone of
+1080 × 2400): the first PIN and its check, sums typed in the calculator,
+an app hidden (it was gone from the list of packages and could not be
+started), opened from the vault and hidden again when the screen went off,
+the vault's screen refused when started from outside, the apps hidden
+again after a restart, an app taken out, an app uninstalled from the
+vault, the device owner given up and the app uninstalled. A PIN with
+points was set, with stray letters and signs refused by its field, and
+opened the vault. Then the same steps were done with the signed release
+APK on a clean emulator. The setup on the real phone, with its accounts
+removed and added again, is left to its owner.
+
+Without the texts of `LICENSES/`, the documentation and Gradle's wrapper,
+quietcalc has 43 files of its own (code, resources, texts, build files,
+the store texts, tests and tools) with about 3,700 lines: 990 of Kotlin in
+the app, 90 in its tests and 2,090 in the tools.

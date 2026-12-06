@@ -1,0 +1,14 @@
+<p>quietcalc looks and works like a plain calculator. Behind it there is a vault of apps: type the PIN and press =, and it opens a list of installed apps that are kept hidden. A hidden app is gone from the launcher and from the list of apps in Settings, and it cannot run; but it stays installed in its place, with its data, its permissions and its access to the SIM, so that a bank that checks the phone number by SMS still recognises it.</p>
+
+<ul>
+<li>A working calculator: + − × ÷ %, brackets, and the result shown while typing. A wrong PIN is calculated like any other number.</li>
+<li>A PIN of 4 to 16 characters, digits and points, kept only as a salted PBKDF2 hash.</li>
+<li>Tap an app of the vault to open it; it is hidden again when the screen goes off, when the phone starts and when the notification is touched.</li>
+<li>Add apps to the vault, take them out, or uninstall them from it.</li>
+<li>The vault does not show in screenshots or in the recent apps.</li>
+<li>In English and Spanish.</li>
+</ul>
+
+<p><b>Setup:</b> the app must be made the device owner once, from a computer, with <tt>adb shell dpm set-device-owner io.github.nivaca.quietcalc/.AdminReceiver</tt>, while the phone has no accounts and no other users or profiles (the accounts can be added again afterwards). The README explains it step by step. To uninstall it, first use "Stop being device owner" in the vault's menu.</p>
+
+<p>It needs Android 12 or newer and does not use the internet. It is free software, under the GNU General Public License, version 3 or later.</p>

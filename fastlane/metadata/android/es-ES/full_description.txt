@@ -1,0 +1,14 @@
+<p>quietcalc parece una calculadora corriente, y lo es. Detrás tiene una bóveda de apps: se escribe el PIN, se pulsa = y se abre una lista de apps instaladas que se mantienen ocultas. Una app oculta desaparece del lanzador y de la lista de apps de Ajustes, y no puede ejecutarse; pero sigue instalada en su sitio, con sus datos, sus permisos y su acceso a la SIM, de modo que un banco que comprueba el número de teléfono por SMS la sigue reconociendo.</p>
+
+<ul>
+<li>Una calculadora que funciona: + − × ÷ %, paréntesis y el resultado a la vista mientras se escribe. Un PIN equivocado se calcula como cualquier otro número.</li>
+<li>Un PIN de 4 a 16 caracteres, cifras y puntos, del que solo se guarda su resumen PBKDF2 con sal.</li>
+<li>Se toca una app de la bóveda para abrirla; vuelve a ocultarse cuando se apaga la pantalla, cuando arranca el teléfono y cuando se toca la notificación.</li>
+<li>Las apps se añaden a la bóveda, se sacan de ella o se desinstalan desde ella.</li>
+<li>La bóveda no sale en las capturas de pantalla ni en las apps recientes.</li>
+<li>En inglés y en español.</li>
+</ul>
+
+<p><b>Instalación:</b> hay que nombrar la app, una vez, propietaria del dispositivo desde un computador, con <tt>adb shell dpm set-device-owner io.github.nivaca.quietcalc/.AdminReceiver</tt>, mientras el teléfono no tenga cuentas ni otros usuarios o perfiles (las cuentas pueden añadirse de nuevo después). El README lo explica paso por paso. Para desinstalarla, use antes «Dejar de ser propietaria del dispositivo» en el menú de la bóveda.</p>
+
+<p>Necesita Android 12 o posterior y no usa internet. Es software libre, bajo la Licencia Pública General de GNU, versión 3 o posterior.</p>

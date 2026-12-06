@@ -1,0 +1,8 @@
+<resources>
+    <!-- El tema del sistema, claro u oscuro según el teléfono, sin barra de acción:
+         cada ventana pone su propio título -->
+    <style name="Theme.Quietcalc" parent="@android:style/Theme.DeviceDefault.DayNight">
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
+</resources>

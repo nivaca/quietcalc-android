@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Calculadora</string>
+    <string name="error">Error</string>
+
+    <string name="setup_title">El PIN de la bóveda</string>
+    <string name="setup_explain">Elija un PIN de 4 a 16 caracteres: cifras y, si quiere, puntos (por ejemplo, 3.1.4159). Para abrir la bóveda, escríbalo en la calculadora y pulse =.</string>
+    <string name="setup_pin">PIN</string>
+    <string name="setup_again">El mismo PIN otra vez</string>
+    <string name="save">Guardar</string>
+    <string name="setup_invalid">El PIN debe tener de 4 a 16 caracteres, cifras o puntos, con al menos una cifra.</string>
+    <string name="setup_mismatch">Los dos PIN no coinciden.</string>
+    <string name="setup_saved">PIN guardado.</string>
+
+    <string name="vault_title">Bóveda</string>
+    <string name="vault_empty">Aún no hay apps en la bóveda.</string>
+    <string name="vault_add">Añadir una app</string>
+    <string name="vault_lock">Cerrar</string>
+    <string name="vault_change_pin">Cambiar el PIN</string>
+    <string name="vault_release">Dejar de ser propietaria del dispositivo</string>
+    <string name="vault_not_owner">Esta app no es la propietaria del dispositivo, así que no puede ocultar apps. Hágala propietaria desde un computador, con este comando:\n\n%1$s\n\nEn ese momento el teléfono no debe tener cuentas ni otros usuarios.</string>
+    <string name="vault_hint">Toque una app para abrirla; las demás siguen ocultas. Manténgala pulsada para sacarla de la bóveda o desinstalarla. Al apagarse la pantalla, todo vuelve a ocultarse.</string>
+
+    <string name="add_title">¿Qué app ocultar?</string>
+    <string name="add_none">No hay otras apps que ocultar.</string>
+    <string name="add_confirm">¿Ocultar %1$s? Desaparecerá del lanzador y de Ajustes, y no correrá hasta que la abra desde aquí. Sus datos se conservan.</string>
+    <string name="add_failed">No se pudo ocultar %1$s.</string>
+    <string name="hide">Ocultar</string>
+    <string name="cancel">Cancelar</string>
+
+    <string name="entry_actions">¿Sacarla de la bóveda (volverá a estar a la vista, como antes) o desinstalarla?</string>
+    <string name="remove">Sacar</string>
+    <string name="uninstall">Desinstalar</string>
+    <string name="uninstall_confirm">¿Desinstalar %1$s? Se borrarán sus datos, y no se puede deshacer.</string>
+    <string name="uninstalled">%1$s, desinstalada.</string>
+    <string name="uninstall_failed">No se pudo desinstalar %1$s. %2$s</string>
+
+    <string name="open_failed">No se pudo abrir %1$s.</string>
+    <string name="locked">Bóveda cerrada.</string>
+    <string name="lock_failed">No se pudieron ocultar %1$d apps.</string>
+
+    <string name="release_text">Todas las apps de la bóveda volverán a estar a la vista, y esta app dejará de ser la propietaria del dispositivo; después se podrá desinstalar. ¿Seguir?</string>
+    <string name="release_done">Listo: las apps están a la vista, y esta app ya no es la propietaria del dispositivo.</string>
+
+    <string name="notif_channel">Calculadora</string>
+    <string name="notif_text">Toque para cerrar</string>
+</resources>

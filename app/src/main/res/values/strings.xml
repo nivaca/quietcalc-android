@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Calculator</string>
+    <string name="error">Error</string>
+
+    <string name="setup_title">The vault\'s PIN</string>
+    <string name="setup_explain">Choose a PIN of 4 to 16 characters: digits, and points if you like (for example 3.1.4159). To open the vault, type it in the calculator and press =.</string>
+    <string name="setup_pin">PIN</string>
+    <string name="setup_again">The same PIN again</string>
+    <string name="save">Save</string>
+    <string name="setup_invalid">The PIN must have 4 to 16 characters, digits or points, with at least one digit.</string>
+    <string name="setup_mismatch">The two PINs are not the same.</string>
+    <string name="setup_saved">PIN saved.</string>
+
+    <string name="vault_title">Vault</string>
+    <string name="vault_empty">There are no apps in the vault yet.</string>
+    <string name="vault_add">Add an app</string>
+    <string name="vault_lock">Lock</string>
+    <string name="vault_change_pin">Change the PIN</string>
+    <string name="vault_release">Stop being device owner</string>
+    <string name="vault_not_owner">This app is not the device owner, so it cannot hide apps. Make it the owner from a computer, with this command:\n\n%1$s\n\nAt that moment the phone must have no accounts and no other users.</string>
+    <string name="vault_hint">Tap an app to open it; the others stay hidden. Hold it to take it out of the vault or to uninstall it. When the screen turns off, everything is hidden again.</string>
+
+    <string name="add_title">Which app to hide?</string>
+    <string name="add_none">There are no other apps to hide.</string>
+    <string name="add_confirm">Hide %1$s? It will vanish from the launcher and from Settings, and will not run until you open it from here. Its data stays.</string>
+    <string name="add_failed">%1$s could not be hidden.</string>
+    <string name="hide">Hide</string>
+    <string name="cancel">Cancel</string>
+
+    <string name="entry_actions">Take it out of the vault (it will be visible again, as before), or uninstall it?</string>
+    <string name="remove">Take out</string>
+    <string name="uninstall">Uninstall</string>
+    <string name="uninstall_confirm">Uninstall %1$s? Its data will be deleted, and this cannot be undone.</string>
+    <string name="uninstalled">%1$s uninstalled.</string>
+    <string name="uninstall_failed">%1$s could not be uninstalled. %2$s</string>
+
+    <string name="open_failed">%1$s could not be opened.</string>
+    <string name="locked">Vault locked.</string>
+    <string name="lock_failed">%1$d apps could not be hidden.</string>
+
+    <string name="release_text">Every app in the vault will be visible again, and this app will stop being the device owner; it can then be uninstalled. Go on?</string>
+    <string name="release_done">Done: the apps are visible, and this app is no longer the device owner.</string>
+
+    <string name="notif_channel">Calculator</string>
+    <string name="notif_text">Tap to lock</string>
+</resources>

@@ -1,0 +1,57 @@
+Open-source software used by quietcalc
+======================================
+
+*(Español: [TERCEROS_es.md](TERCEROS_es.md))*
+
+quietcalc is free software, under the GNU General Public License, version 3
+or later (GPL-3.0-or-later). This page lists what the APK carries from
+others, the free projects whose ideas or methods it learnt from, and the
+tools that build, test and publish it. Licences are given as SPDX
+identifiers, as each project declares them.
+
+
+What the APK carries
+--------------------
+
+| Software | Version | Licence | Copyright | What it is for |
+|---|---|---|---|---|
+| [Kotlin standard library](https://kotlinlang.org) | 2.2.10 | Apache-2.0 | © JetBrains s.r.o. and Kotlin contributors | The language of the app |
+
+The Apache License 2.0 allows its use in a program under the GPL 3. Its full
+text, and that of the GPL, are in [`LICENSES/`](../LICENSES). Everything
+else the app uses (the device policy that hides the apps, the key
+derivation of the PIN, the window) is part of Android.
+
+
+What it learnt from other projects
+----------------------------------
+
+No code of these projects was copied into quietcalc.
+
+| Project | Author | Licence | What was taken |
+|---|---|---|---|
+| [Calculator-Hide-Files](https://github.com/Binondi/Calculator-Hide-Files) | Binondi Borthakur | GPL-3.0 | The idea of a vault behind a working calculator, opened by typing a PIN and pressing `=`. Its code (version 2.1.6) was read and studied, for the idea and for what to do otherwise; nothing was copied. It hides files, not apps. |
+| [Hail](https://github.com/aistra0528/Hail) | aistra0528 | GPL-3.0 | The method: an app made device owner with adb can freeze other apps in their place with `setApplicationHidden`, without root. Only the method, which Hail documents, was taken; its code was not read nor copied. |
+
+These programs of my own gave the shape of the project, and their code was
+copied and adapted, under the same licence:
+
+| Program | What was taken |
+|---|---|
+| [py-metronome for Android](https://github.com/nivaca/py-metronome-android) and [Slowdown](https://github.com/nivaca/slowdown-android) | The build (Gradle without AndroidX, R8, the copy of the signed APK to `dist/` with its OpenPGP signature), the test runner (`tools/test.sh`), the release tools (`tools/release.py`, `tools/zenodo.py`, `tools/store_notes.py`, `tools/check_reproducible.py`, and the tests of `tools/zenodo.py`) and the F-Droid recipe. |
+
+
+Tools that build and test it
+----------------------------
+
+| Software | Licence | What for |
+|---|---|---|
+| [Gradle](https://gradle.org) and its wrapper (`gradle/wrapper/`, in the source) | Apache-2.0 | Builds the app |
+| [Android Gradle Plugin](https://developer.android.com/build) and the Android SDK (build-tools, platform 36, the emulator) | Apache-2.0 (the SDK under the Android Software Development Kit License) | Builds, shrinks (R8), signs and checks the APK; runs it in an emulator |
+| [Kotlin compiler](https://kotlinlang.org) | Apache-2.0 | Compiles the app |
+| [JUnit](https://junit.org/junit4/) 4.13.2 | EPL-1.0 | The tests of the Kotlin code |
+| [Python](https://www.python.org) | PSF-2.0 | The tools of the release and their tests |
+| [GnuPG](https://gnupg.org) | GPL-3.0-or-later | Signs the APK, `SHA256SUMS` and the tag |
+| [gh](https://cli.github.com) | MIT | Makes the releases on GitHub |
+| [fdroidserver](https://gitlab.com/fdroid/fdroidserver) | AGPL-3.0-or-later | Makes the own F-Droid repository |
+| [Inkscape](https://inkscape.org) | GPL-2.0-or-later | Draws the icon of the stores from its SVG |

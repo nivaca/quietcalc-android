@@ -1,0 +1,30 @@
+Categories:
+  - Security
+  - System
+License: GPL-3.0-or-later
+AuthorName: Nicolas Vaughan
+AuthorEmail: nicolasvaughan@proton.me
+SourceCode: https://github.com/nivaca/quietcalc-android
+IssueTracker: https://github.com/nivaca/quietcalc-android/issues
+Changelog: https://github.com/nivaca/quietcalc-android/blob/HEAD/CHANGELOG.md
+
+AutoName: quietcalc
+
+RepoType: git
+Repo: https://github.com/nivaca/quietcalc-android.git
+Binaries: https://github.com/nivaca/quietcalc-android/releases/download/v%v/quietcalc-%v.apk
+
+Builds:
+  - versionName: '1.0'
+    versionCode: 1
+    commit: v1.0
+    subdir: app
+    gradle:
+      - yes
+
+AllowedAPKSigningKeys: 776deb7c39fd1592a8c857c03e5a286dc8a3295f9022164f5a6d0669321936f7
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: '1.0'
+CurrentVersionCode: 1

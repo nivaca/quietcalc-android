@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- No pide ninguna política de administrador: como propietaria del dispositivo le basta con ocultar apps -->
+<device-admin>
+    <uses-policies />
+</device-admin>

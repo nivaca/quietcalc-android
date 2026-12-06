@@ -1,0 +1,270 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+/*
+ * La bóveda: la lista de las apps ocultas. Tocar una la muestra, oculta las
+ * demás y la abre; mantenerla pulsada la saca de la bóveda o la desinstala. El
+ * menú añade apps, cierra la bóveda, cambia el PIN o renuncia a ser
+ * propietaria del dispositivo.
+ * Se cierra sola en cuanto deja de verse, así que para volver hace falta el PIN.
+ */
+package io.github.nivaca.quietcalc
+
+import android.Manifest
+import android.app.Activity
+import android.app.AlertDialog
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.content.pm.PackageManager
+import android.graphics.drawable.Drawable
+import android.os.Bundle
+import android.view.View
+import android.view.ViewGroup
+import android.view.WindowManager
+import android.widget.BaseAdapter
+import android.widget.Button
+import android.widget.LinearLayout
+import android.widget.ListView
+import android.widget.PopupMenu
+import android.widget.TextView
+import android.widget.Toast
+
+class VaultActivity : Activity() {
+
+    private lateinit var list: ListView
+    private lateinit var message: TextView
+    private lateinit var menuButton: Button
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        // Only right after the PIN (or when Android recreates it, after a rotation)
+        if (savedInstanceState == null && !CalculatorActivity.unlocked) {
+            finish()
+            return
+        }
+        CalculatorActivity.unlocked = false
+        // Sin capturas de pantalla, y en blanco entre las apps recientes
+        window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        val root = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            padForSystemBars(dp(16))
+        }
+        // The title, with the menu button (⋮) at its end
+        val header = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        header.addView(
+            titleView(getString(R.string.vault_title)),
+            LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+        )
+        menuButton = Button(this, null, android.R.attr.borderlessButtonStyle).apply {
+            text = "⋮"
+            textSize = 22f
+            setOnClickListener { showMenu(it) }
+        }
+        header.addView(menuButton)
+        message = TextView(this).apply {
+            setPadding(0, 0, 0, dp(12))
+            textSize = 15f
+            setTextIsSelectable(true)
+        }
+        list = ListView(this)
+        root.addView(header)
+        root.addView(message)
+        root.addView(list, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f))
+        setContentView(root)
+
+        list.setOnItemClickListener { _, _, position, _ -> open(Vault.entries(this)[position]) }
+        list.setOnItemLongClickListener { _, _, position, _ ->
+            entryActions(Vault.entries(this)[position])
+            true
+        }
+
+        // The service's notification (Tap to lock) needs this from Android 13 on
+        if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1)
+        }
+        refresh()
+    }
+
+    // UninstallReceiver avisa cuando cambia la lista
+    private val changed = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) = refresh()
+    }
+
+    override fun onStart() {
+        super.onStart()
+        registerReceiver(changed, IntentFilter(UninstallReceiver.ACTION_CHANGED), Context.RECEIVER_NOT_EXPORTED)
+    }
+
+    // Al salir de la vista, la bóveda se cierra: volver exige el PIN otra vez
+    override fun onStop() {
+        unregisterReceiver(changed)
+        super.onStop()
+        if (!isChangingConfigurations) finish()
+    }
+
+    private fun refresh() {
+        val entries = Vault.entries(this)
+        message.text = when {
+            !Owner.isOwner(this) -> getString(R.string.vault_not_owner, Owner.adbCommand(this))
+            entries.isEmpty() -> getString(R.string.vault_empty)
+            else -> getString(R.string.vault_hint)
+        }
+        list.adapter = AppAdapter(entries.map { it.pkg to it.label })
+    }
+
+    // ----- Menu -----
+
+    // Sin ser propietaria, solo se puede cambiar el PIN
+    private fun showMenu(anchor: View) {
+        val owner = Owner.isOwner(this)
+        val popup = PopupMenu(this, anchor)
+        popup.menu.add(0, 1, 0, R.string.vault_add).isEnabled = owner
+        popup.menu.add(0, 2, 1, R.string.vault_lock).isEnabled = owner
+        popup.menu.add(0, 3, 2, R.string.vault_change_pin)
+        popup.menu.add(0, 4, 3, R.string.vault_release).isEnabled = owner
+        popup.setOnMenuItemClickListener { item ->
+            when (item.itemId) {
+                1 -> chooseApp()
+                2 -> lockNow()
+                3 -> startActivity(Intent(this, SetupActivity::class.java))
+                4 -> confirmRelease()
+            }
+            true
+        }
+        popup.show()
+    }
+
+    // ----- Actions -----
+
+    private fun open(entry: Vault.Entry) {
+        val intent = Vault.open(this, entry.pkg)
+        if (intent == null) {
+            Toast.makeText(this, getString(R.string.open_failed, entry.label), Toast.LENGTH_LONG).show()
+            return
+        }
+        // El servicio la volverá a ocultar cuando se apague la pantalla
+        VaultService.start(this)
+        startActivity(intent)
+        finish()
+    }
+
+    private fun lockNow() {
+        val failed = Vault.lockAll(this)
+        VaultService.lock(this)
+        val text = if (failed == 0) getString(R.string.locked) else getString(R.string.lock_failed, failed)
+        Toast.makeText(this, text, Toast.LENGTH_SHORT).show()
+    }
+
+    private fun chooseApp() {
+        val candidates = candidates()
+        if (candidates.isEmpty()) {
+            Toast.makeText(this, R.string.add_none, Toast.LENGTH_SHORT).show()
+            return
+        }
+        AlertDialog.Builder(this)
+            .setTitle(R.string.add_title)
+            .setAdapter(AppAdapter(candidates)) { _, which ->
+                val (pkg, label) = candidates[which]
+                confirmAdd(pkg, label)
+            }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
+    }
+
+    // Launcher apps that may be hidden: not this one, not the launcher, not Settings.
+    private fun candidates(): List<Pair<String, String>> {
+        val pm = packageManager
+        val home = pm.resolveActivity(
+            Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME), PackageManager.MATCH_DEFAULT_ONLY
+        )?.activityInfo?.packageName
+        val excluded = setOf(packageName, home, "com.android.settings")
+        val launcher = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
+        return pm.queryIntentActivities(launcher, 0)
+            .map { it.activityInfo.packageName to it.loadLabel(pm).toString() }
+            .distinctBy { it.first }
+            .filter { it.first !in excluded && !Vault.contains(this, it.first) }
+            .sortedBy { it.second.lowercase() }
+    }
+
+    private fun confirmAdd(pkg: String, label: String) {
+        AlertDialog.Builder(this)
+            .setMessage(getString(R.string.add_confirm, label))
+            .setPositiveButton(R.string.hide) { _, _ ->
+                if (!Vault.add(this, pkg, label)) {
+                    Toast.makeText(this, getString(R.string.add_failed, label), Toast.LENGTH_LONG).show()
+                }
+                refresh()
+            }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
+    }
+
+    // Mantener pulsada una app: sacarla de la bóveda o desinstalarla.
+    private fun entryActions(entry: Vault.Entry) {
+        AlertDialog.Builder(this)
+            .setTitle(entry.label)
+            .setMessage(R.string.entry_actions)
+            .setPositiveButton(R.string.remove) { _, _ ->
+                Vault.remove(this, entry.pkg)
+                refresh()
+            }
+            .setNeutralButton(R.string.uninstall) { _, _ -> confirmUninstall(entry) }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
+    }
+
+    // Deleting the data cannot be undone: ask once more.
+    private fun confirmUninstall(entry: Vault.Entry) {
+        AlertDialog.Builder(this)
+            .setMessage(getString(R.string.uninstall_confirm, entry.label))
+            .setPositiveButton(R.string.uninstall) { _, _ -> Vault.uninstall(this, entry.pkg) }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
+    }
+
+    private fun confirmRelease() {
+        AlertDialog.Builder(this)
+            .setMessage(R.string.release_text)
+            .setPositiveButton(R.string.vault_release) { _, _ ->
+                // Primero se muestran las apps: sin propietaria ya no se podría
+                Vault.releaseAll(this)
+                VaultService.lock(this)
+                Owner.release(this)
+                Toast.makeText(this, R.string.release_done, Toast.LENGTH_LONG).show()
+                refresh()
+            }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
+    }
+
+    // ----- One row per app: its icon and its name -----
+
+    private inner class AppAdapter(val apps: List<Pair<String, String>>) : BaseAdapter() {
+        override fun getCount() = apps.size
+        override fun getItem(position: Int) = apps[position]
+        override fun getItemId(position: Int) = position.toLong()
+
+        override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
+            val (pkg, label) = apps[position]
+            val row = (convertView as? TextView) ?: TextView(this@VaultActivity).apply {
+                textSize = 17f
+                compoundDrawablePadding = dp(16)
+                setPadding(0, dp(10), 0, dp(10))
+            }
+            row.text = label
+            val icon = icon(pkg)
+            val size = dp(40)
+            icon?.setBounds(0, 0, size, size)
+            row.setCompoundDrawablesRelative(icon, null, null, null)
+            return row
+        }
+    }
+
+    // A hidden app counts as not installed: its icon is found among the "uninstalled" ones.
+    private fun icon(pkg: String): Drawable? = try {
+        val info = packageManager.getApplicationInfo(pkg, PackageManager.MATCH_UNINSTALLED_PACKAGES)
+        packageManager.getApplicationIcon(info)
+    } catch (_: PackageManager.NameNotFoundException) {
+        null
+    }
+}
