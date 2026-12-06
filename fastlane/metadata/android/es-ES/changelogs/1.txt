@@ -1,0 +1,1 @@
+• La primera versión. Una calculadora (+ − × ÷ %, paréntesis, el resultado a la vista mientras se escribe) que abre una bóveda de apps cuando se escribe su PIN y se pulsa =. El PIN tiene de 4 a 16 caracteres, cifras y puntos, y solo se guarda su resumen PBKDF2 con sal.

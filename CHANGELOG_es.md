@@ -3,7 +3,7 @@
 Los cambios de quietcalc, una calculadora que guarda una bóveda de apps
 ocultas. El código está en [GitHub](https://github.com/nivaca/quietcalc-android).
 
-## Sin publicar
+## 1.0 — 2026-12-06
 
 - La primera versión. Una calculadora (`+ − × ÷ %`, paréntesis, el
   resultado a la vista mientras se escribe) que abre una bóveda de apps

@@ -1,0 +1,1 @@
+• The first version. A calculator (+ − × ÷ %, brackets, the result shown while typing) that opens a vault of apps when its PIN is typed and = is pressed. The PIN has 4 to 16 characters, digits and points, and is kept only as a salted PBKDF2 hash.

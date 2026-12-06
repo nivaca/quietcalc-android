@@ -3,7 +3,7 @@
 All notable changes to quietcalc, a calculator that keeps a vault of hidden
 apps. The source is on [GitHub](https://github.com/nivaca/quietcalc-android).
 
-## Unreleased
+## 1.0 — 2026-12-06
 
 - The first version. A calculator (`+ − × ÷ %`, brackets, the result shown
   while typing) that opens a vault of apps when its PIN is typed and `=` is
