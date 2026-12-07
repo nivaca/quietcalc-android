@@ -231,7 +231,7 @@ class Release:
                 sys.exit(f'release: {tool} is not installed')
         # Los mismos sitios en que lo busca app/build.gradle.kts
         places = [os.path.join(ROOT, 'keystore.properties'),
-                  os.path.join(os.path.expanduser('~'), 'Dropbox',
+                  os.path.join(os.path.expanduser('~'), 'Dropbox', 'Varios',
                                'quietcalc-keys', 'keystore.properties')]
         if os.environ.get('QUIETCALC_KEYS', '').strip():
             places.insert(1, os.path.join(os.environ['QUIETCALC_KEYS'],

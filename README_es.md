@@ -161,7 +161,7 @@ lo copia a `dist/quietcalc-VERSIÓN.apk`, en lugar de los anteriores. Solo
 sale firmado si hay un archivo `keystore.properties`, con las claves
 `storeFile`, `storePassword`, `keyAlias` y `keyPassword`; se busca en la
 raíz del proyecto, luego en la carpeta que indique `$QUIETCALC_KEYS` y
-luego en `~/Dropbox/quietcalc-keys/`, y `storeFile` es relativo a la
+luego en `~/Dropbox/Varios/quietcalc-keys/`, y `storeFile` es relativo a la
 carpeta donde está. La clave y ese archivo no están en git.
 
 La copia de `dist/` lleva también una firma OpenPGP,
