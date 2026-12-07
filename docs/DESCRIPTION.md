@@ -298,7 +298,7 @@ that the two look the same. Neither PIN may be chosen equal to the other.
 Testing
 -------
 
-There are 29 tests of the Kotlin code, run on the JVM: ten of the
+There are 33 tests of the Kotlin code, run on the JVM: ten of the
 calculator (precedence, brackets, percentages, also of what comes before,
 division by zero, the
 format of the results, the refusal of malformed numbers, brackets left
@@ -312,7 +312,10 @@ be hidden forgotten, the order of the list, taking out, opening one app
 while the others hide, showing all of them without forgetting them,
 locking with failures counted, giving up the device owner); and three of
 what is shown (digits grouped by thousands, the separator of each
-language, the space around the operators). Twenty tests in Python check the Zenodo
+language, the space around the operators); and four of how the PIN and the
+decoy are kept (each opens only its own, a new one of either leaves the
+other alone, removing the decoy leaves the PIN, the stored rounds count),
+with the rules of the PIN apart from Android, as those of the vault. Twenty tests in Python check the Zenodo
 tool of the release. `tools/test.sh` runs them all at once.
 
 The app was also tried in Android's emulator (Android 16, a phone of

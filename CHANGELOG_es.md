@@ -3,6 +3,13 @@
 Los cambios de quietcalc, una calculadora que guarda una bóveda de apps
 ocultas. El código está en [GitHub](https://github.com/nivaca/quietcalc-android).
 
+## Sin publicar
+
+- Las reglas del PIN y del señuelo (PinCore) aparte de Android, como las de
+  la bóveda, con cuatro pruebas: cada uno abre solo lo suyo, uno nuevo no
+  toca el otro, y quitar el señuelo deja el PIN. Las claves guardadas son
+  las mismas.
+
 ## 1.3 — 2026-12-07
 
 - Mostrar todas para actualizar, en el menú de la bóveda: para las demás

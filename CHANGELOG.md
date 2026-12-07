@@ -3,6 +3,13 @@
 All notable changes to quietcalc, a calculator that keeps a vault of hidden
 apps. The source is on [GitHub](https://github.com/nivaca/quietcalc-android).
 
+## Unreleased
+
+- The rules of the PIN and the decoy PIN (PinCore) apart from Android, as
+  those of the vault, with four tests: each opens only its own, a new one of
+  either leaves the other alone, and removing the decoy leaves the PIN. The
+  stored keys are the same.
+
 ## 1.3 — 2026-12-07
 
 - Show all for updating, in the vault's menu: to other apps a hidden app

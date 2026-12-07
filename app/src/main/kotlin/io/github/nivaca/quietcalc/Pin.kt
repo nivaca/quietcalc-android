@@ -3,11 +3,13 @@
  * El PIN que abre la bóveda. Solo se guarda su derivación PBKDF2, con una sal
  * propia y muchas vueltas; el PIN mismo nunca se escribe. La comparación tarda
  * lo mismo acierte o no. Puede haber además un PIN señuelo, guardado igual
- * con claves propias, que abre una bóveda vacía.
+ * con claves propias, que abre una bóveda vacía. Las reglas de guardar y
+ * comprobar están en PinCore, aparte de Android, para poder probarlas.
  */
 package io.github.nivaca.quietcalc
 
 import android.content.Context
+import android.content.SharedPreferences
 import java.security.MessageDigest
 import java.security.SecureRandom
 import java.util.Base64
@@ -22,9 +24,6 @@ object Pin {
     // Unos 150 ms en un teléfono de gama media: lento para adivinar, rápido para el usuario
     const val ITERATIONS = 120_000
     private const val PREFS = "pin"
-    // Las claves del señuelo llevan este prefijo; las del PIN de verdad, ninguno
-    private const val DECOY = "decoy."
-    private fun prefix(decoy: Boolean) = if (decoy) DECOY else ""
 
     // Cifras y puntos, de MIN_LENGTH a MAX_LENGTH, con al menos una cifra.
     fun isValid(pin: String) =
@@ -41,39 +40,82 @@ object Pin {
     }
 
     /** Whether the PIN (or, with DECOY, the decoy PIN) has been chosen. */
-    fun isSet(context: Context, decoy: Boolean = false) = prefs(context).contains(prefix(decoy) + "hash")
+    fun isSet(context: Context, decoy: Boolean = false) = core(context).isSet(decoy)
 
-    fun save(context: Context, pin: String, decoy: Boolean = false) {
-        require(isValid(pin))
+    fun save(context: Context, pin: String, decoy: Boolean = false) = core(context).save(pin, decoy)
+
+    // Slow on purpose (PBKDF2): call it off the main thread.
+    fun check(context: Context, pin: String, decoy: Boolean = false) = core(context).check(pin, decoy)
+
+    fun removeDecoy(context: Context) = core(context).removeDecoy()
+
+    private fun core(context: Context) =
+        PinCore(AndroidPinStore(context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)))
+}
+
+/** Where the hashes are kept: Android's preferences, or a map in the tests. */
+interface PinStore {
+    fun string(key: String): String?
+    fun int(key: String): Int?
+    /** Writes all of them at once, and on disk before returning. */
+    fun write(strings: Map<String, String>, ints: Map<String, Int>)
+    fun remove(keys: List<String>)
+}
+
+// Las reglas del PIN y del señuelo, sin Android: solo un almacén de claves.
+class PinCore(private val store: PinStore, private val iterations: Int = Pin.ITERATIONS) {
+    companion object {
+        // Las claves del señuelo llevan este prefijo; las del PIN de verdad, ninguno
+        const val DECOY = "decoy."
+        private val NAMES = listOf("salt", "hash", "iterations")
+    }
+
+    private fun prefix(decoy: Boolean) = if (decoy) DECOY else ""
+
+    fun isSet(decoy: Boolean = false) = store.string(prefix(decoy) + "hash") != null
+
+    fun save(pin: String, decoy: Boolean = false) {
+        require(Pin.isValid(pin))
         val salt = ByteArray(16).also { SecureRandom().nextBytes(it) }
         val b64 = Base64.getEncoder()
         val k = prefix(decoy)
-        // commit, not apply: the PIN must be on disk before going on
-        prefs(context).edit()
-            .putString(k + "salt", b64.encodeToString(salt))
-            .putString(k + "hash", b64.encodeToString(derive(pin, salt)))
-            .putInt(k + "iterations", ITERATIONS)
-            .commit()
+        store.write(
+            mapOf(k + "salt" to b64.encodeToString(salt),
+                  k + "hash" to b64.encodeToString(Pin.derive(pin, salt, iterations))),
+            mapOf(k + "iterations" to iterations),
+        )
     }
 
-    // Slow on purpose (PBKDF2): call it off the main thread.
-    fun check(context: Context, pin: String, decoy: Boolean = false): Boolean {
-        if (!isValid(pin)) return false
-        val p = prefs(context)
+    fun check(pin: String, decoy: Boolean = false): Boolean {
+        if (!Pin.isValid(pin)) return false
         val b64 = Base64.getDecoder()
         val k = prefix(decoy)
-        val salt = p.getString(k + "salt", null)?.let(b64::decode) ?: return false
-        val hash = p.getString(k + "hash", null)?.let(b64::decode) ?: return false
-        val iterations = p.getInt(k + "iterations", ITERATIONS)
-        return MessageDigest.isEqual(hash, derive(pin, salt, iterations))
+        val salt = store.string(k + "salt")?.let(b64::decode) ?: return false
+        val hash = store.string(k + "hash")?.let(b64::decode) ?: return false
+        // Las vueltas con que se guardó, por si un día cambian
+        val rounds = store.int(k + "iterations") ?: Pin.ITERATIONS
+        return MessageDigest.isEqual(hash, Pin.derive(pin, salt, rounds))
     }
 
     // Quita el PIN señuelo; el de verdad no se quita nunca
-    fun removeDecoy(context: Context) {
-        prefs(context).edit()
-            .remove(DECOY + "salt").remove(DECOY + "hash").remove(DECOY + "iterations")
-            .commit()
+    fun removeDecoy() = store.remove(NAMES.map { DECOY + it })
+}
+
+class AndroidPinStore(private val prefs: SharedPreferences) : PinStore {
+    override fun string(key: String) = prefs.getString(key, null)
+    override fun int(key: String) = if (prefs.contains(key)) prefs.getInt(key, 0) else null
+
+    // commit, not apply: the PIN must be on disk before going on
+    override fun write(strings: Map<String, String>, ints: Map<String, Int>) {
+        val edit = prefs.edit()
+        strings.forEach { (k, v) -> edit.putString(k, v) }
+        ints.forEach { (k, v) -> edit.putInt(k, v) }
+        edit.commit()
     }
 
-    private fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+    override fun remove(keys: List<String>) {
+        val edit = prefs.edit()
+        keys.forEach { edit.remove(it) }
+        edit.commit()
+    }
 }
