@@ -1,0 +1,1 @@
+• La calculadora tiene el aspecto de la calculadora del propio teléfono: teclas redondas con los colores del teléfono (Material You), en claro o en oscuro, que se vuelven cuadradas de esquinas redondas al pulsarlas; la expresión grande, con su cursor, y el resultado en curso debajo; un historial de las cuentas; la elección del tema.

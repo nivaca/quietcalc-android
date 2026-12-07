@@ -3,7 +3,7 @@
 All notable changes to quietcalc, a calculator that keeps a vault of hidden
 apps. The source is on [GitHub](https://github.com/nivaca/quietcalc-android).
 
-## Unreleased
+## 1.1 — 2026-12-06
 
 - The calculator looks like the phone's own calculator app: round keys in
   the colours of the phone (Material You), light or dark, which turn into
