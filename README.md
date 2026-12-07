@@ -74,7 +74,8 @@ It is a calculator, made to look like the phone's own: `+ − × ÷ %` and
 brackets, with the result shown while you type, a history, and scientific
 keys under the arrows above the keypad (√, π, ^, !, sin, cos, tan, ln, log,
 e; Inv and Rad/Deg), which are always there when the phone is on its side.
-Holding the calculation offers Copy and Paste; holding the live result
+After `+` or `−`, a percentage is of the number before it, so `50+10%` is
+55, as on a shop's receipt. Holding the calculation offers Copy and Paste; holding the live result
 copies it. To open the vault, type the PIN and press `=`. A wrong PIN is
 calculated as any other number, so nothing shows that there is a vault.
 After five wrong PINs in a row, nothing typed is checked for five minutes,

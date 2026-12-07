@@ -10,6 +10,9 @@ ocultas. El código está en [GitHub](https://github.com/nivaca/quietcalc-androi
   actualizarla. Esto muestra todas las apps de la bóveda hasta que se apague
   la pantalla (el reloj no cuenta mientras tanto), para que la tienda las
   actualice.
+- El porcentaje como en la calculadora del teléfono: tras + o −, es del
+  número anterior, así que 50+10% da 55 y 50−10% da 45 (antes, 50.1 y 49.9).
+  Con × o ÷ sigue siendo un número más: 50×10% da 5.
 
 ## 1.2 — 2026-12-07
 

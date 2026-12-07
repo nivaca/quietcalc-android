@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 /*
  * La calculadora de verdad: evalúa una expresión por descenso recursivo, sin
- * bibliotecas. Tiene las cuatro operaciones, el porcentaje y los paréntesis,
+ * bibliotecas. Tiene las cuatro operaciones, el porcentaje (tras + o −, de lo
+ * anterior) y los paréntesis,
  * y las teclas científicas: potencias, raíz, factorial, π y e, logaritmos y
  * funciones trigonométricas (en radianes o en grados).
  */
@@ -45,16 +46,21 @@ object Evaluator {
 
     private class Parser(val s: String, val degrees: Boolean) {
         var i = 0
+        // Si el último término leído era solo un porcentaje, como el 10% de 50+10%
+        var percentTerm = false
+        // Whether the last postfix() ended with %
+        var endedInPercent = false
         fun atEnd() = i >= s.length
         fun peek() = if (atEnd()) '\u0000' else s[i]
 
         // expression := term (('+' | '−') term)*
+        // Tras + o −, un porcentaje solo es de lo anterior: 50+10% = 55, 50−10% = 45.
         fun expression(): Double {
             var v = term()
             while (true) {
                 when (peek()) {
-                    '+' -> { i++; v += term() }
-                    '-', '−' -> { i++; v -= term() }
+                    '+' -> { i++; val t = term(); v += if (percentTerm) v * t else t }
+                    '-', '−' -> { i++; val t = term(); v -= if (percentTerm) v * t else t }
                     else -> return v
                 }
             }
@@ -64,7 +70,12 @@ object Evaluator {
         // without sign, as in 2π or 3(4+1)
         fun term(): Double {
             var v = unary()
+            // A single factor ending in %; any × or ÷ after it makes it plain
+            percentTerm = endedInPercent
             while (true) {
+                if (peek() == '×' || peek() == '*' || peek() == '÷' || peek() == '/' || startsPrimary()) {
+                    percentTerm = false
+                }
                 when {
                     peek() == '×' || peek() == '*' -> { i++; v *= unary() }
                     peek() == '÷' || peek() == '/' -> {
@@ -91,16 +102,20 @@ object Evaluator {
             val base = postfix()
             if (peek() != '^') return base
             i++
-            return Math.pow(base, unary())
+            val v = Math.pow(base, unary())
+            // 10%^2 ya no es un porcentaje suelto
+            endedInPercent = false
+            return v
         }
 
         // Los % y los ! detrás de un número o de un paréntesis.
         fun postfix(): Double {
             var v = primary()
+            endedInPercent = false
             while (true) {
                 when (peek()) {
-                    '%' -> { i++; v /= 100 }
-                    '!' -> { i++; v = factorial(v) }
+                    '%' -> { i++; v /= 100; endedInPercent = true }
+                    '!' -> { i++; v = factorial(v); endedInPercent = false }
                     else -> return v
                 }
             }

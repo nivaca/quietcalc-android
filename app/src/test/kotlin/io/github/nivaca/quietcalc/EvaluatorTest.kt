@@ -32,6 +32,15 @@ class EvaluatorTest {
     fun percent() {
         assertEquals("0.5", calc("50%"))
         assertEquals("25", calc("50%×50"))
+        // After + or −, a percentage of what comes before
+        assertEquals("55", calc("50+10%"))
+        assertEquals("45", calc("50−10%"))
+        assertEquals("33", calc("20+10+10%"))
+        // Con × o ÷ es un número más
+        assertEquals("5", calc("50×10%"))
+        assertEquals("50.2", calc("50+10%×2"))
+        assertEquals("60", calc("(50+10%)+5"))
+        assertEquals("50.01", calc("50+10%^2"))
     }
 
     // 0.1 + 0.2 is not exactly 0.3 in binary; ten digits hide that
