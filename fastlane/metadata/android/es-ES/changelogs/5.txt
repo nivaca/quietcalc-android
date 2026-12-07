@@ -1,0 +1,1 @@
+• Las reglas del PIN y del señuelo (PinCore) aparte de Android, como las de la bóveda, con cuatro pruebas: cada uno abre solo lo suyo, uno nuevo no toca el otro, y quitar el señuelo deja el PIN. Las claves guardadas son las mismas.

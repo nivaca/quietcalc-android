@@ -1,0 +1,1 @@
+• The rules of the PIN and the decoy PIN (PinCore) apart from Android, as those of the vault, with four tests: each opens only its own, a new one of either leaves the other alone, and removing the decoy leaves the PIN. The stored keys are the same.
