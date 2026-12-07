@@ -12,6 +12,12 @@ apps. The source is on [GitHub](https://github.com/nivaca/quietcalc-android).
 - Percent as on the phone's own calculator: after + or −, a percentage is of
   the number before it, so 50+10% is 55 and 50−10% is 45 (it was 50.1 and
   49.9). With × or ÷ it is still a plain number: 50×10% is 5.
+- Large numbers as on the phone's own calculator: grouped by thousands on
+  the screen (1,234,567; with a narrow space in languages that write a
+  decimal comma, since the decimal key is a point), and with fifteen
+  significant digits instead of ten. Copying gives the number without
+  separators. A number typed alone and followed by = stays as it was typed,
+  without rounding.
 
 ## 1.2 — 2026-12-07
 

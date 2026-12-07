@@ -75,7 +75,8 @@ Es una calculadora, con el aspecto de la del propio teléfono: `+ − × ÷ %` y
 paréntesis, con el resultado a la vista mientras se escribe, un historial y
 teclas científicas bajo las flechas que hay sobre el teclado (√, π, ^, !,
 sin, cos, tan, ln, log, e; Inv y Rad/Deg), que están siempre a la vista con
-el teléfono de lado. Tras `+` o `−`, un porcentaje es del número anterior:
+el teléfono de lado. Las cifras se agrupan de tres en tres, como en el idioma del teléfono
+(`1,234,567`), con quince cifras significativas. Tras `+` o `−`, un porcentaje es del número anterior:
 `50+10%` da 55, como en la cuenta de una tienda. Mantener pulsada la cuenta ofrece Copiar y Pegar;
 mantener pulsado el resultado en curso lo copia. Para abrir la bóveda,
 escriba el PIN y pulse `=`. Un PIN equivocado se calcula como cualquier

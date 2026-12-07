@@ -30,10 +30,10 @@ object Evaluator {
         return value
     }
 
-    // Diez cifras significativas, sin ceros de sobra.
+    // Quince cifras significativas (lo que un double guarda con certeza), sin ceros de sobra.
     fun format(value: Double): String {
         if (value == 0.0) return "0"
-        val rounded = BigDecimal(value).round(MathContext(10)).stripTrailingZeros()
+        val rounded = BigDecimal(value).round(MathContext(15)).stripTrailingZeros()
         val plain = rounded.toPlainString()
         // Very large or very small numbers: in scientific notation, which is shorter
         return if (plain.length > 16) rounded.toString().replace("E+", "E") else plain

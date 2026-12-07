@@ -43,11 +43,13 @@ class EvaluatorTest {
         assertEquals("50.01", calc("50+10%^2"))
     }
 
-    // 0.1 + 0.2 is not exactly 0.3 in binary; ten digits hide that
+    // 0.1 + 0.2 is not exactly 0.3 in binary; fifteen digits hide that
     @Test
     fun formatting() {
         assertEquals("0.3", calc("0.1+0.2"))
-        assertEquals("0.3333333333", calc("1÷3"))
+        // Quince cifras: un producto grande sale exacto
+        assertEquals("123456789123000", calc("123456789123×1000"))
+        assertEquals("0.333333333333333", calc("1÷3"))
         assertEquals("1E20", calc("100000000000×1000000000"))
         // A result in that notation can be used again
         assertEquals("2E20", calc("1E20×2"))
@@ -68,7 +70,7 @@ class EvaluatorTest {
         assertEquals("3", calc("(1+2"))
         assertEquals("10", calc("2(3+2)"))
         assertEquals("12", calc("(1+2)(2+2)"))
-        assertEquals("6.283185307", calc("2π"))
+        assertEquals("6.28318530717959", calc("2π"))
     }
 
     @Test
@@ -81,7 +83,7 @@ class EvaluatorTest {
         assertEquals("120", calc("5!"))
         assertEquals("1", calc("ln(e)"))
         assertEquals("3", calc("log(1000)"))
-        assertEquals("3.141592654", calc("π"))
+        assertEquals("3.14159265358979", calc("π"))
     }
 
     // Trigonometry in radians by default, and in degrees when asked
@@ -92,7 +94,7 @@ class EvaluatorTest {
         assertEquals("0.5", Evaluator.format(Evaluator.evaluate("sin(30)", degrees = true)))
         assertEquals("1", Evaluator.format(Evaluator.evaluate("tan(45)", degrees = true)))
         assertEquals("90", Evaluator.format(Evaluator.evaluate("sin⁻¹(1)", degrees = true)))
-        assertEquals("1.570796327", calc("sin⁻¹(1)"))
+        assertEquals("1.5707963267949", calc("sin⁻¹(1)"))
         assertThrows(Evaluator.Error::class.java) { Evaluator.evaluate("tan(90)", degrees = true) }
         assertThrows(Evaluator.Error::class.java) { Evaluator.evaluate("sin⁻¹(2)") }
     }

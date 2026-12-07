@@ -13,6 +13,12 @@ ocultas. El código está en [GitHub](https://github.com/nivaca/quietcalc-androi
 - El porcentaje como en la calculadora del teléfono: tras + o −, es del
   número anterior, así que 50+10% da 55 y 50−10% da 45 (antes, 50.1 y 49.9).
   Con × o ÷ sigue siendo un número más: 50×10% da 5.
+- Los números grandes como en la calculadora del teléfono: agrupados de tres
+  en tres en la pantalla (1,234,567; con un espacio estrecho en los idiomas
+  que escriben coma decimal, pues la tecla decimal es un punto), y con
+  quince cifras significativas en lugar de diez. Al copiar, el número sale
+  sin separadores. Un número solo seguido de = queda como se escribió, sin
+  redondear.
 
 ## 1.2 — 2026-12-07
 

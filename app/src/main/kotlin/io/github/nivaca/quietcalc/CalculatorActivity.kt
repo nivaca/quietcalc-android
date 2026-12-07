@@ -93,6 +93,8 @@ class CalculatorActivity : Activity() {
     private val scientific = mutableListOf<Key>()
 
     private var expression = ""
+    // El separador de miles del idioma del teléfono, solo para mostrar
+    private val separator by lazy { Shown.separator() }
     // After =, the display shows a result: a digit starts a new calculation
     private var showingResult = false
     private var degrees = true
@@ -163,7 +165,7 @@ class CalculatorActivity : Activity() {
             LinearLayout.LayoutParams.WRAP_CONTENT))
         preview = TextView(this).apply {
             // Holding the live result copies it
-            setOnLongClickListener { copy(text.toString()); true }
+            setOnLongClickListener { copy(Shown.plain(text.toString(), separator)); true }
             textSize = if (landscape) 26f else 36f
             useFont(if (landscape) 26f else 36f)
             gravity = Gravity.END
@@ -381,29 +383,33 @@ class CalculatorActivity : Activity() {
 
     // La pantalla ------------------------------------------------------------
 
+    // The text as shown: numbers grouped by thousands
+    private fun shown(text: String) = Shown.grouped(text, separator)
+
     private fun update() {
-        display.setText(expression)
+        val text = shown(expression)
+        display.setText(text)
         display.setTextColor(if (showingResult) palette.result else palette.text)
-        fit()
-        display.setSelection(expression.length)
+        fit(text)
+        display.setSelection(text.length)
         // The live result, once there is an operation to show
         preview.text = if (!showingResult && Evaluator.hasOperation(expression)) {
             try {
-                Evaluator.format(Evaluator.evaluate(expression, degrees))
-                    .takeIf { it != expression }.orEmpty()
+                shown(Evaluator.format(Evaluator.evaluate(expression, degrees))
+                    .takeIf { it != expression }.orEmpty())
             } catch (_: Evaluator.Error) { "" }
         } else ""
     }
 
     // El tamaño mayor que quepa en una línea; más largo, el campo se desplaza.
-    private fun fit() {
+    private fun fit(text: String) {
         val room = display.width - display.paddingLeft - display.paddingRight
-        if (room <= 0) { display.post { fit() }; return }
+        if (room <= 0) { display.post { fit(text) }; return }
         val paint = Paint(display.paint)
         var sp = big
         while (sp > small) {
             paint.textSize = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, sp, resources.displayMetrics)
-            if (paint.measureText(expression) <= room) break
+            if (paint.measureText(text) <= room) break
             sp -= 2f
         }
         display.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp)
@@ -440,7 +446,10 @@ class CalculatorActivity : Activity() {
     private fun compute(text: String) {
         if (text.isEmpty() || showingResult) return
         try {
-            val result = Evaluator.format(Evaluator.evaluate(text, degrees))
+            val value = Evaluator.evaluate(text, degrees)
+            // Un número solo queda como se escribió, sin redondear, como en la del teléfono
+            if (!Evaluator.hasOperation(text)) return
+            val result = Evaluator.format(value)
             History.add(this, text, result)
             expression = result
             showingResult = true
@@ -482,7 +491,8 @@ class CalculatorActivity : Activity() {
         val text = clip.getItemAt(0).coerceToText(this)?.toString()?.trim() ?: return null
         // With points too, commas separate thousands; alone, they are the decimal point
         val decimal = if ('.' in text) text.replace(",", "") else text.replace(',', '.')
-        val keys = decimal.replace(" ", "").replace('*', '×').replace('/', '÷').replace('-', '−')
+        // Spaces, also the narrow ones some languages put between thousands
+        val keys = decimal.replace(" ", "").replace("\u202F", "").replace("\u00A0", "").replace('*', '×').replace('/', '÷').replace('-', '−')
             .replace('x', '×')
         return keys.takeIf { it.isNotEmpty() && it.length <= 100 && it.all { c -> c in PASTABLE } }
     }
@@ -520,7 +530,7 @@ class CalculatorActivity : Activity() {
             }
             for ((text, colour) in listOf(entry.expression to palette.icon, entry.result to palette.text)) {
                 item.addView(TextView(this).apply {
-                    this.text = text
+                    this.text = shown(text)
                     textSize = 26f
                     useFont(26f)
                     gravity = Gravity.END
