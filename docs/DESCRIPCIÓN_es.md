@@ -12,25 +12,27 @@ Las vías que Android ofrece primero no cumplían. El Espacio privado de Android
 
 La app se nombra una vez propietaria del dispositivo (device owner) con `adb shell dpm set-device-owner`, en un teléfono sin cuentas ni otros usuarios en ese momento. Como propietaria puede llamar a `setApplicationHidden` sobre cualquier app: la app sigue instalada, con sus datos, pero para el usuario es como si no lo estuviera, y no puede ejecutarse.
 
-Los módulos son pocos. `Evaluator.kt` es la calculadora; `Pin.kt`, el PIN; `Owner.kt`, el receptor de administración y lo que oculta, muestra y renuncia al papel de propietaria; `Vault.kt`, la lista de apps de la bóveda (nombres de paquete y etiquetas, en las preferencias de la app) y lo que se hace con ellas: añadir, sacar, abrir, cerrar todo, desinstalar. `CalculatorActivity.kt`, `SetupActivity.kt` y `VaultActivity.kt` son las tres pantallas; `VaultService.kt`, el servicio que vuelve a ocultar las apps, con el receptor del arranque; `UninstallReceiver.kt` recibe el resultado de una desinstalación. `Keys.kt` dibuja las teclas y toma los colores del sistema; `History.kt` guarda el historial de la calculadora, y `Fingerprint.kt` pide la huella.
+Los módulos son pocos. `Evaluator.kt` es la calculadora; `Pin.kt`, el PIN; `Owner.kt`, el receptor de administración y lo que oculta, muestra y renuncia al papel de propietaria; `Vault.kt`, la lista de apps de la bóveda (nombres de paquete y etiquetas, en las preferencias de la app) y lo que se hace con ellas: añadir, sacar, abrir, cerrar todo, desinstalar. `CalculatorActivity.kt`, `SetupActivity.kt` y `VaultActivity.kt` son las tres pantallas; `VaultService.kt`, el servicio que vuelve a ocultar las apps, con el receptor del arranque; `UninstallReceiver.kt` recibe el resultado de una desinstalación. `Keys.kt` dibuja las teclas, toma los colores del sistema y carga la letra; `History.kt` guarda el historial de la calculadora; `Fingerprint.kt` pide la huella; `Recovery.kt` hace y comprueba el código de recuperación, y `Throttle.kt` lleva la cuenta de los PIN equivocados. Las reglas de la bóveda están en `VaultCore`, aparte de Android, tras una interfaz (`Backend`) que en el teléfono guarda la lista y oculta las apps, y en las pruebas es un teléfono en memoria.
 
 Unas cuantas decisiones lo ordenan todo. Una app se anota en la bóveda antes de ocultarse, para que nunca quede una app oculta que la bóveda no conozca. Abrir una app oculta todas las demás. Al apagarse la pantalla, al arrancar el teléfono y al actualizarse quietcalc, todo vuelve a ocultarse. La pantalla de la bóveda no se exporta y solo se abre justo después de un PIN correcto.
 
 ## Implementación
 
-Está escrito en Kotlin 2.2, sin código nativo, sin AndroidX y sin otra biblioteca que la estándar de Kotlin; las pantallas se construyen en código, sin archivos de diseño. Se compila con Gradle 9.9 y el complemento de Android 9.5, para la plataforma 36, desde Android 12. La app tiene unas 1820 líneas de Kotlin; sus pruebas, unas 150.
+Está escrito en Kotlin 2.2, sin código nativo, sin AndroidX y sin otra biblioteca que la estándar de Kotlin; las pantallas se construyen en código, sin archivos de diseño. Se compila con Gradle 9.9 y el complemento de Android 9.5, para la plataforma 36, desde Android 12. La app tiene unas 2230 líneas de Kotlin; sus pruebas, unas 340.
 
 ### La calculadora
 
-Un analizador descendente recursivo calcula `+ − × ÷ %` y paréntesis, y acepta también `-`, `*` y `/`; con las teclas científicas, √, π, e, potencias, factorial, ln, log y las funciones trigonométricas y sus inversas, en grados o en radianes. Un paréntesis abierto al final se da por cerrado, y 2π o 3(4+1) multiplican sin ×. El resultado se muestra mientras se escribe, con diez cifras significativas, y en notación científica si no cabe. El historial solo guarda cuentas con alguna operación: un número solo, como un PIN, nunca entra.
+Un analizador descendente recursivo calcula `+ − × ÷ %` y paréntesis, y acepta también `-`, `*` y `/`; con las teclas científicas, √, π, e, potencias, factorial, ln, log y las funciones trigonométricas y sus inversas, en grados o en radianes. Un paréntesis abierto al final se da por cerrado, y 2π o 3(4+1) multiplican sin ×. El resultado se muestra mientras se escribe, con diez cifras significativas, y en notación científica si no cabe. El historial solo guarda cuentas con alguna operación: un número solo, como un PIN, nunca entra. Mantener pulsada la cuenta ofrece copiarla o pegar otra (solo si es una cuenta); de lado, las teclas científicas van siempre a la izquierda del teclado.
 
 ### El aspecto
 
-Imita la Calculadora de Google, la del teléfono, que no es software libre: se estudió solo por sus pantallas, en un emulador, y nada de ella se copió. Sus colores son los de la paleta Material You del sistema, que cualquier app puede usar, y quietcalc los toma de ahí para los mismos papeles, de modo que coinciden al píxel y cambian con el fondo de pantalla. Las teclas son una vista propia: redondas, se vuelven cuadradas de esquinas redondas al pulsarlas; al abrir las filas científicas, todas se aplanan en el mismo espacio. Cinco iconos vienen de Material Icons (Apache 2.0). La letra es la del sistema, pues la de Google no es libre. El icono es nuevo y propio, para no desentonar entre los del teléfono: cuatro teselas con + − × = sobre blanco, con una versión de un color para los iconos con tema.
+Imita la Calculadora de Google, la del teléfono, que no es software libre: se estudió solo por sus pantallas, en un emulador, y nada de ella se copió. Sus colores son los de la paleta Material You del sistema, que cualquier app puede usar, y quietcalc los toma de ahí para los mismos papeles, de modo que coinciden al píxel y cambian con el fondo de pantalla. Las teclas son una vista propia: redondas, se vuelven cuadradas de esquinas redondas al pulsarlas; al abrir las filas científicas, todas se aplanan en el mismo espacio. Cinco iconos vienen de Material Icons (Apache 2.0). La letra es Google Sans Flex, la de la calculadora de Google, libre desde noviembre de 2025 (SIL Open Font License 1.1): `tools/make_font.py` la recorta, la redondea y la llama quietcalc Sans, pues el nombre original es una marca. El icono es nuevo y propio, para no desentonar entre los del teléfono: cuatro teselas con + − × = sobre blanco, con una versión de un color para los iconos con tema.
 
 ### El PIN
 
 Tiene de 4 a 16 caracteres, cifras y puntos, con al menos una cifra, de modo que `3.1.4159` es un PIN y parece un número cualquiera. Solo se guarda su resumen PBKDF2 (HMAC-SHA256, 120 000 iteraciones, sal aleatoria de 16 bytes), que se compara en tiempo constante, fuera del hilo principal. El PIN se elige con un teclado propio, como el de la calculadora: el del teléfono, para un campo de PIN, no ofrece el punto.
+
+Con cada PIN se hace un código de recuperación de dieciséis cifras al azar, que se muestra una vez y se guarda, como el PIN, solo como resumen PBKDF2; escrito en la calculadora con `=`, abre la bóveda, que pide un PIN nuevo. Tras cinco PIN o códigos equivocados seguidos, nada se comprueba durante cinco minutos desde el último, ni el PIN bueno, y nada lo avisa.
 
 ### La huella
 
@@ -38,36 +40,36 @@ Si se pide (en el menú de la bóveda, o al elegir el PIN), un PIN correcto abre
 
 ### Ocultar de nuevo
 
-Al abrir una app, un servicio en primer plano (de tipo `specialUse`) muestra una notificación y escucha el apagado de la pantalla; entonces oculta todo y se detiene. Un receptor hace lo mismo al arrancar el teléfono y al actualizarse la app.
+Al abrir una app, un servicio en primer plano (de tipo `specialUse`) muestra una notificación y escucha el apagado de la pantalla; entonces oculta todo y se detiene. Si se eligió un tiempo (1, 5, 10 o 30 minutos), hace lo mismo cuando pasa, con la pantalla encendida. La notificación es silenciosa, sin hora y nunca sale en la pantalla de bloqueo; Android no deja quitar su icono. Un receptor hace lo mismo al arrancar el teléfono y al actualizarse la app.
 
 ### Desinstalar
 
-Una app oculta no puede desinstalarse: la bóveda la muestra primero y pide a `PackageInstaller` que la quite, lo que Android hace sin preguntar a una propietaria del dispositivo. Si falla, la vuelve a ocultar.
+Una app oculta no puede desinstalarse: la bóveda la muestra antes y pide a `PackageInstaller` que la quite, sin preguntas por ser propietaria; si falla, la oculta de nuevo.
 
 ### Android 16
 
-Android 16 dibuja todas las apps de borde a borde: cada pantalla se aparta de las barras del sistema, sin barra de título, y el menú es un botón «⋮».
+Android 16 dibuja las apps de borde a borde: cada pantalla se aparta de las barras del sistema y el menú es un botón «⋮».
 
 ## Validación
 
-Hay 12 pruebas del código de Kotlin, en la JVM: diez de la calculadora (las operaciones, la precedencia y los paréntesis, el porcentaje, el formato de los resultados, los errores, como la división por cero o un número mal escrito, los paréntesis abiertos, los productos sin ×, las teclas científicas en grados y radianes, y qué textos cuentan como cuenta) y dos del PIN (qué textos valen y que la derivación dependa solo del PIN y de la sal). Otras 20, en Python, prueban la herramienta de Zenodo de la publicación. `tools/test.sh` las corre todas a la vez.
+Hay 25 pruebas del código de Kotlin, en la JVM: diez de la calculadora (las operaciones, la precedencia y los paréntesis, el porcentaje, el formato de los resultados, los errores, los paréntesis abiertos, los productos sin ×, las teclas científicas y qué textos cuentan como cuenta), dos del PIN, tres del código de recuperación, tres del límite a los PIN equivocados y siete de las reglas de la bóveda, con un teléfono en memoria (anotar antes de ocultar, olvidar la app que no se deja ocultar, abrir una y ocultar las demás, cerrar contando los fallos, renunciar a ser propietaria). Otras 20, en Python, prueban la herramienta de Zenodo de la publicación. `tools/test.sh` las corre todas a la vez.
 
 La app se probó además en el emulador de Android (Android 16, un teléfono de 1080 × 2400): el primer PIN y su comprobación, cuentas en la calculadora, una app ocultada (desapareció de la lista de paquetes y no pudo abrirse), abierta desde la bóveda y ocultada otra vez al apagarse la pantalla, la pantalla de la bóveda rechazada al abrirse desde fuera, las apps ocultas tras reiniciar, una app sacada de la bóveda, otra desinstalada desde ella, el papel de propietaria abandonado y la app desinstalada. Se fijó un PIN con puntos, cuyo campo rechazó letras y signos, y abrió la bóveda. Los mismos pasos se repitieron con el APK firmado y reducido con R8, en un emulador limpio. El autor la probó también en su emulador, y la instaló como propietaria del dispositivo en su teléfono.
 
-Para el aspecto nuevo, quietcalc y la Calculadora de Google se pusieron lado a lado en el emulador con la misma cuenta, y sus colores se compararon píxel por píxel, en claro y en oscuro. Con una huella virtual en el emulador, una huella equivocada no abrió la bóveda, cancelar dejó la calculadora y la huella buena la abrió.
+Para el aspecto nuevo, quietcalc y la Calculadora de Google se pusieron lado a lado en el emulador con la misma cuenta, y sus colores se compararon píxel por píxel, en claro y en oscuro. Con una huella virtual en el emulador, una huella equivocada no abrió la bóveda, cancelar dejó la calculadora y la huella buena la abrió. Después, con la app como propietaria en el emulador, se probaron el código de recuperación (abrió la bóveda y dejó de servir con el PIN nuevo), el reloj de un minuto, los cinco PIN equivocados y la espera, copiar y pegar, el giro de la pantalla, la letra junto a la de Google, y la bóveda reescrita, que leyó la lista guardada por la 1.1.
 
 ## Plataforma
 
 Funciona en Android 12 y posteriores, en cualquier procesador, pues no tiene código nativo. No necesita internet. Pide mostrar su notificación, ver las apps instaladas, pedir su desinstalación y usar la huella; lo demás lo puede por ser propietaria del dispositivo, que se nombra desde un computador con adb.
 
-Oculta las apps de quien usa el teléfono, no de quien lo conecta a un computador con la depuración por USB activada. Una app oculta no funciona en absoluto: no recibe notificaciones y sus alarmas no suenan. El PIN no se puede recuperar.
+Oculta las apps de quien usa el teléfono, no de quien lo conecta a un computador con la depuración por USB activada. Una app oculta no funciona en absoluto: no recibe notificaciones y sus alarmas no suenan. Sin el PIN ni el código de recuperación, las apps de la bóveda quedan ocultas hasta un restablecimiento de fábrica.
 
 ### Licencias
 
-Es software libre, bajo la Licencia Pública General de GNU, versión 3 o posterior. El APK lleva además la biblioteca estándar de Kotlin, bajo la Licencia Apache 2.0, que permite usarla en un programa bajo la GPL 3. Sus textos están en `LICENSES/`; `docs/TERCEROS_es.md` dice lo que se aprendió de Calculator-Hide-Files y de Hail (ambos bajo la GPL 3; no se copió código de ninguno) y lo que se tomó de los otros programas del autor.
+Es software libre, bajo la Licencia Pública General de GNU, versión 3 o posterior. El APK lleva además la biblioteca estándar de Kotlin, bajo la Licencia Apache 2.0, que permite usarla en un programa bajo la GPL 3, y la letra quietcalc Sans, recorte de Google Sans Flex, bajo la SIL Open Font License 1.1. Sus textos están en `LICENSES/`; `docs/TERCEROS_es.md` dice lo que se aprendió de Calculator-Hide-Files y de Hail (ambos bajo la GPL 3; no se copió código de ninguno) y lo que se tomó de los otros programas del autor.
 
 ## Ambiente
 
 Fue desarrollado en diciembre de 2026 en Fedora Linux, con el SDK de Android, Gradle y su emulador. El código está en GitHub (https://github.com/nivaca/quietcalc-android), y cada versión publica allí su APK firmado, con su firma OpenPGP, `SHA256SUMS` y la clave pública; también está en el repositorio de F-Droid del autor (https://nivaca.codeberg.page/fdroid/repo) y se puede seguir con Obtainium. Se instala abriendo el APK en el teléfono y nombrándola propietaria del dispositivo con `adb shell dpm set-device-owner io.github.nivaca.quietcalc/.AdminReceiver`, como explica el README; se compila con `./gradlew assembleRelease` o, para probarla, `./gradlew installDebug`.
 
-La lista de la bóveda y el resumen del PIN se guardan en las preferencias de la app, fuera de las copias de seguridad. El autor, Nicolas Vaughan, recibe comentarios en nicolasvaughan@proton.me.
+La lista de la bóveda, los resúmenes del PIN y del código de recuperación, la cuenta de errores y el reloj se guardan en las preferencias de la app, fuera de las copias de seguridad. El autor, Nicolas Vaughan, recibe comentarios en nicolasvaughan@proton.me.

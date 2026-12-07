@@ -8,12 +8,14 @@ g55 5G on Android 16), where some apps had to stay out of sight and still
 work as before; the current one is 1.1. The idea of a vault behind a
 working calculator came from Calculator-Hide-Files, by Binondi Borthakur,
 which hides files; the way of hiding apps came from Hail, by aistra0528.
-Here I explain how it was made, in nine stages.
+Here I explain how it was made, in ten stages.
 
 quietcalc is free software, under the GNU General Public License, version 3
 or later. It carries only the Kotlin standard library (Apache License 2.0);
-everything else it uses is part of Android. `docs/THIRD-PARTY.md` lists it,
-with the tools that build the app and the projects it learnt from.
+the letter of its calculator is a cut-down copy of Google Sans Flex (SIL
+Open Font License 1.1); everything else it uses is part of Android.
+`docs/THIRD-PARTY.md` lists them, with the tools that build the app and the
+projects it learnt from.
 
 Nicolas Vaughan is Associate Professor of Literature at the School of Arts
 and Humanities of the Universidad de los Andes, Bogotá, Colombia.
@@ -206,16 +208,68 @@ Without any fingerprint or screen lock left on the phone, the PIN alone
 opens it, since otherwise the vault would stay closed for ever.
 
 
+10. What a forgotten PIN would cost, and other gaps
+---------------------------------------------------
+
+With the app on the phone and the vault in daily use, I went through what
+could still go wrong, and the worst was simple: a forgotten PIN. A device
+owner cannot be removed from a computer, so the hidden apps would stay
+hidden until a reset to factory settings. Each new PIN now brings a
+recovery code of sixteen random digits, shown once and kept, like the PIN,
+only as a PBKDF2 hash. Typed in the calculator and followed by `=`, it opens
+the vault, which asks at once for a new PIN; a vault made before had no
+code, and offers to make one.
+
+Three smaller things followed. An app opened from the vault was hidden
+again only when the screen went off, so a phone handed over with the app in
+front kept it in view; a timer in the vault's menu now hides it after 1, 5,
+10 or 30 minutes. It is off at first, since it closes the app even in the
+middle of its use. The notification shown meanwhile said "Tap to lock",
+which no calculator says. I wanted it gone, but Android keeps the icon of
+any foreground service in the status bar, and quietcalc needs one to hear
+the screen go off; the notification is now silent, without the time, never
+on the lock screen, and says "Tap to close". And nothing stopped anyone
+from trying PINs one after another. After five wrong ones in a row the
+calculator stops checking for five minutes, even the right PIN, and says
+nothing: whoever guesses only sees numbers being calculated.
+
+The calculator gained what still gave it away beside the real one: holding
+the calculation offers Copy and Paste, holding the result copies it, and on
+its side it shows the scientific keys beside the keypad. The letter was the
+last visible difference, and here I had been wrong. Google made Google Sans
+Flex free in November 2025, under the SIL Open Font License, and Google's
+calculator carries that very family inside it. `tools/make_font.py`
+downloads it from a fixed commit of Google's font repository, checks it,
+keeps only the characters of the app, rounds it (the calculator uses its
+round form), leaves weight and optical size free and names it quietcalc
+Sans, since "Google Sans Flex" is a trademark that a modified copy may not
+carry. It weighs 218 KB in the APK. Side by side with Google's, the digits
+are now the same.
+
+The vault's logic, which the tests could not reach because it called
+Android directly, was moved into a class of its own that talks to a small
+interface; the app gives it Android, and the tests a phone in memory.
+
+I had also thought of moving `SHA256SUMS` and the signatures out of
+`dist/`, but my F-Droid repository reads them there for every app, so that
+waits for a change in all of them.
+
+
 Testing
 -------
 
-There are 12 tests of the Kotlin code, run on the JVM: ten of the
+There are 25 tests of the Kotlin code, run on the JVM: ten of the
 calculator (precedence, brackets, percentages, division by zero, the
 format of the results, the refusal of malformed numbers, brackets left
 open, products without ×, the scientific keys in radians and degrees and
-their errors, and which texts count as a calculation) and two of the
-PIN (which texts are valid, and that the derivation depends on the PIN and
-the salt and on nothing else). Twenty tests in Python check the Zenodo
+their errors, and which texts count as a calculation); two of the PIN
+(which texts are valid, and that the derivation depends on the PIN and the
+salt and on nothing else); three of the recovery code (its form, that
+codes do not repeat, how it is shown); three of the limit on wrong PINs;
+and seven of the vault (an app noted before it is hidden, one that cannot
+be hidden forgotten, the order of the list, taking out, opening one app
+while the others hide, locking with failures counted, giving up the device
+owner). Twenty tests in Python check the Zenodo
 tool of the release. `tools/test.sh` runs them all at once.
 
 The app was also tried in Android's emulator (Android 16, a phone of
@@ -239,7 +293,19 @@ switched on from the vault's menu; after the PIN, a wrong finger did not
 open the vault, a cancelled prompt left the calculator, and the right
 finger opened it.
 
+For the tenth stage, again in the emulator, now made device owner: a code
+was offered to the vault made before, opened the vault after the
+fingerprint, and stopped working once a new PIN brought a new one; with
+the timer at one minute, Calendar opened from the vault was hidden and its
+process gone a minute later, with the screen on; five wrong PINs left the
+right one calculated as a number, and the right one opened the vault once
+the wait had passed; a sum was copied and pasted; the calculator was
+turned on its side and back; the letter was compared with Google's on the
+same sum; and the vault, rewritten, still read the list saved by 1.1, and
+opened, locked, took out and added apps.
+
 Without the texts of `LICENSES/`, the documentation and Gradle's wrapper,
-quietcalc has 53 files of its own (code, resources, texts, build files,
-the store texts, tests and tools) with about 4,700 lines: 1,820 of Kotlin
-in the app, 150 in its tests and 2,090 in the tools.
+quietcalc has 63 files of its own (code, resources, texts, build files,
+the store texts, tests and tools) with about 6,200 lines: 2,230 of Kotlin
+in the app, 340 in its tests and 2,200 in the tools. The font is not
+counted.

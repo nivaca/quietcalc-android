@@ -1,9 +1,10 @@
 <p>quietcalc parece una calculadora corriente, y lo es. Detrás tiene una bóveda de apps: se escribe el PIN, se pulsa = y se abre una lista de apps instaladas que se mantienen ocultas. Una app oculta desaparece del lanzador y de la lista de apps de Ajustes, y no puede ejecutarse; pero sigue instalada en su sitio, con sus datos, sus permisos y su acceso a la SIM, de modo que un banco que comprueba el número de teléfono por SMS la sigue reconociendo.</p>
 
 <ul>
-<li>Una calculadora que funciona: + − × ÷ %, paréntesis y el resultado a la vista mientras se escribe. Un PIN equivocado se calcula como cualquier otro número.</li>
-<li>Un PIN de 4 a 16 caracteres, cifras y puntos, del que solo se guarda su resumen PBKDF2 con sal.</li>
-<li>Se toca una app de la bóveda para abrirla; vuelve a ocultarse cuando se apaga la pantalla, cuando arranca el teléfono y cuando se toca la notificación.</li>
+<li>Una calculadora que funciona y se parece a la del teléfono: + − × ÷ %, paréntesis, teclas científicas, historial, copiar y pegar, y el resultado a la vista mientras se escribe. Un PIN equivocado se calcula como cualquier otro número.</li>
+<li>Un PIN de 4 a 16 caracteres, cifras y puntos, del que solo se guarda su resumen PBKDF2 con sal, y un código de recuperación por si se olvida. Tras cinco PIN equivocados, nada se comprueba durante cinco minutos.</li>
+<li>La huella (o el bloqueo de pantalla) después del PIN, si se quiere.</li>
+<li>Se toca una app de la bóveda para abrirla; vuelve a ocultarse cuando se apaga la pantalla, cuando pasa el tiempo elegido, cuando arranca el teléfono y cuando se toca la notificación.</li>
 <li>Las apps se añaden a la bóveda, se sacan de ella o se desinstalan desde ella.</li>
 <li>La bóveda no sale en las capturas de pantalla ni en las apps recientes.</li>
 <li>En inglés y en español.</li>
