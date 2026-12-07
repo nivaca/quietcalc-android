@@ -100,7 +100,7 @@
     <!-- El PIN señuelo, que abre la bóveda vacía -->
     <string name="vault_decoy">PIN señuelo…</string>
     <string name="decoy_title">PIN señuelo</string>
-    <string name="decoy_explain">Un segundo PIN que abre la bóveda vacía, por si alguien le obliga a abrirla. Se escribe en la calculadora como el de verdad, pero no muestra ninguna app, y su menú solo tiene Cerrar. Elija uno que pueda escribir sin pensar.</string>
+    <string name="decoy_explain">Un segundo PIN que abre la bóveda vacía, por si alguien le obliga a abrirla. Se escribe en la calculadora como el de verdad, pero no muestra ninguna app, y nada de lo que se haga desde su menú cambia la bóveda de verdad. Elija uno que pueda escribir sin pensar.</string>
     <string name="decoy_set_text">Hay un PIN señuelo. Escrito en la calculadora, abre la bóveda vacía.</string>
     <string name="decoy_change">Cambiar</string>
     <string name="decoy_remove">Quitar</string>
@@ -108,4 +108,5 @@
     <string name="decoy_removed">PIN señuelo quitado.</string>
     <string name="setup_is_vault_pin">Ese es el PIN de la bóveda. Elija otro.</string>
     <string name="setup_is_decoy">Ese es el PIN señuelo. Elija otro.</string>
+    <string name="release_failed">Esta app no pudo dejar de ser propietaria del dispositivo.</string>
 </resources>

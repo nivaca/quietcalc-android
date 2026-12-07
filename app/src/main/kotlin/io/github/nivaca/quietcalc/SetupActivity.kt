@@ -6,7 +6,8 @@
  * del sistema no siempre tiene el punto. Al final se muestra el código de
  * recuperación nuevo y, si el teléfono tiene una huella, se ofrece pedirla.
  * Con EXTRA_DECOY se elige en cambio el PIN señuelo, sin código ni huella.
- * Ninguno de los dos puede ser igual al otro.
+ * Ninguno de los dos puede ser igual al otro. Con EXTRA_PRETEND (desde la
+ * bóveda del señuelo) todo se ve igual, pero no se guarda nada.
  */
 package io.github.nivaca.quietcalc
 
@@ -27,9 +28,12 @@ class SetupActivity : Activity() {
     companion object {
         /** Choose the decoy PIN instead of the vault's. */
         const val EXTRA_DECOY = "decoy"
+        /** Opened from the decoy's vault: it looks the same, but saves nothing. */
+        const val EXTRA_PRETEND = "pretend"
     }
 
     private val decoy by lazy { intent.getBooleanExtra(EXTRA_DECOY, false) }
+    private val pretend by lazy { intent.getBooleanExtra(EXTRA_PRETEND, false) }
 
     private val worker = Executors.newSingleThreadExecutor()
     private lateinit var palette: Palette
@@ -149,6 +153,13 @@ class SetupActivity : Activity() {
         done.isEnabled = false
         // La derivación tarda: fuera del hilo de la ventana. Cada PIN nuevo
         // trae un código de recuperación nuevo, que se muestra una vez
+        // Fingido: los mismos avisos, y un código al azar, sin guardar nada ni
+        // comparar con el otro PIN, que delataría que existe
+        if (pretend) {
+            Toast.makeText(this, if (decoy) R.string.decoy_saved else R.string.setup_saved, Toast.LENGTH_SHORT).show()
+            if (decoy) finish() else showRecoveryCode(Recovery.random()) { finish() }
+            return
+        }
         worker.execute {
             // El otro PIN, si lo hay, no puede ser este: se abriría la bóveda equivocada
             if (Pin.check(this, pin, decoy = !decoy)) {

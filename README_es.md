@@ -118,9 +118,12 @@ En la bóveda:
   de vez en cuando, abra la tienda, actualícelas y apague la pantalla.
 - **⋮ > PIN señuelo…** elige un segundo PIN, por si alguien le obliga a
   abrir la bóveda. Se escribe en la calculadora como el de verdad (y luego
-  la huella, si la pidió), y abre la bóveda vacía, con solo Cerrar en el
-  menú; las apps ocultas siguen ocultas. Los dos PIN nunca pueden ser
-  iguales. La misma opción lo cambia o lo quita.
+  la huella, si la pidió), y abre la bóveda vacía; las apps ocultas siguen
+  ocultas. Su menú es el mismo que el de verdad, pero cada opción solo
+  finge: añadir una app dice que no se pudo ocultar, un PIN o un código de
+  recuperación nuevos se muestran pero no se guardan, y dejar de ser
+  propietaria dice que falló. Los dos PIN nunca pueden ser iguales. La
+  misma opción lo cambia o lo quita.
 - **⋮ > Dejar de ser propietaria del dispositivo** hace visibles de nuevo
   todas las apps y renuncia a ese papel, para que quietcalc pueda
   desinstalarse como cualquier otra app. Sin ese paso, Android no deja

@@ -99,7 +99,7 @@
     <!-- The decoy PIN, which opens an empty vault -->
     <string name="vault_decoy">Decoy PIN…</string>
     <string name="decoy_title">Decoy PIN</string>
-    <string name="decoy_explain">A second PIN that opens the vault empty, for when someone makes you open it. Typed in the calculator like the real one, it shows no apps, and its menu only has Lock. Choose one you can type without thinking.</string>
+    <string name="decoy_explain">A second PIN that opens the vault empty, for when someone makes you open it. Typed in the calculator like the real one, it shows no apps, and nothing done from its menu changes the real vault. Choose one you can type without thinking.</string>
     <string name="decoy_set_text">There is a decoy PIN. Typed in the calculator, it opens the vault empty.</string>
     <string name="decoy_change">Change</string>
     <string name="decoy_remove">Remove</string>
@@ -107,4 +107,5 @@
     <string name="decoy_removed">Decoy PIN removed.</string>
     <string name="setup_is_vault_pin">That is the vault\'s PIN. Choose another.</string>
     <string name="setup_is_decoy">That is the decoy PIN. Choose another.</string>
+    <string name="release_failed">This app could not stop being the device owner.</string>
 </resources>

@@ -9,6 +9,12 @@ ocultas. El código está en [GitHub](https://github.com/nivaca/quietcalc-androi
   la bóveda, con cuatro pruebas: cada uno abre solo lo suyo, uno nuevo no
   toca el otro, y quitar el señuelo deja el PIN. Las claves guardadas son
   las mismas.
+- La bóveda del señuelo tiene el mismo menú que la de verdad, y cada opción
+  finge: añadir una app dice que no se pudo ocultar, un PIN, un PIN señuelo
+  o un código de recuperación nuevos se muestran pero no se guardan, el
+  reloj y la huella no guardan nada, y dejar de ser propietaria dice que
+  falló. Nada de lo que se haga ahí cambia la bóveda de verdad, sus PIN ni
+  sus ajustes.
 
 ## 1.3 — 2026-12-07
 

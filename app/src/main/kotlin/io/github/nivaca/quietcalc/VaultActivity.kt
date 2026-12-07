@@ -6,7 +6,8 @@
  * cambia el PIN o el código de
  * recuperación, o renuncia a ser propietaria del dispositivo.
  * Se cierra sola en cuanto deja de verse, así que para volver hace falta el PIN.
- * Abierta con el PIN señuelo, se ve vacía y su menú solo cierra.
+ * Abierta con el PIN señuelo, se ve vacía; su menú es el mismo, pero cada
+ * opción solo finge: nada cambia la bóveda de verdad, sus PIN ni sus ajustes.
  */
 package io.github.nivaca.quietcalc
 
@@ -40,7 +41,7 @@ class VaultActivity : Activity() {
         const val EXTRA_DECOY = "decoy"
     }
 
-    // Opened with the decoy PIN: an empty vault, whose menu only locks
+    // Opened with the decoy PIN: an empty vault, whose menu only pretends
     private val decoy by lazy { intent.getBooleanExtra(EXTRA_DECOY, false) }
 
     // The apps of the vault, or none at all for the decoy
@@ -153,13 +154,6 @@ class VaultActivity : Activity() {
     private fun showMenu(anchor: View) {
         val owner = Owner.isOwner(this)
         val popup = PopupMenu(this, anchor)
-        // La bóveda del señuelo solo se cierra
-        if (decoy) {
-            popup.menu.add(0, 2, 0, R.string.vault_lock)
-            popup.setOnMenuItemClickListener { lockNow(); true }
-            popup.show()
-            return
-        }
         popup.menu.add(0, 1, 0, R.string.vault_add).isEnabled = owner
         popup.menu.add(0, 2, 1, R.string.vault_lock).isEnabled = owner
         popup.menu.add(0, 8, 2, R.string.vault_update).isEnabled = owner && Vault.entries(this).isNotEmpty()
@@ -176,7 +170,7 @@ class VaultActivity : Activity() {
             when (item.itemId) {
                 1 -> chooseApp()
                 2 -> lockNow()
-                3 -> startActivity(Intent(this, SetupActivity::class.java))
+                3 -> startActivity(Intent(this, SetupActivity::class.java).putExtra(SetupActivity.EXTRA_PRETEND, decoy))
                 4 -> confirmRelease()
                 5 -> toggleFingerprint()
                 6 -> confirmRecoveryCode()
@@ -193,6 +187,18 @@ class VaultActivity : Activity() {
 
     // Encenderla pide la huella una vez, para saber que funciona; apagarla, no.
     private fun toggleFingerprint() {
+        // In the decoy, the same answers, but nothing is saved
+        if (decoy) {
+            when {
+                Fingerprint.isOn(this) -> Toast.makeText(this, R.string.fingerprint_off, Toast.LENGTH_SHORT).show()
+                !Fingerprint.enrolled(this) ->
+                    Toast.makeText(this, R.string.fingerprint_none, Toast.LENGTH_LONG).show()
+                else -> Fingerprint.ask(this) { given ->
+                    if (given) Toast.makeText(this, R.string.fingerprint_on, Toast.LENGTH_SHORT).show()
+                }
+            }
+            return
+        }
         when {
             Fingerprint.isOn(this) -> {
                 Fingerprint.set(this, false)
@@ -219,8 +225,8 @@ class VaultActivity : Activity() {
         AlertDialog.Builder(this)
             .setTitle(R.string.vault_timer)
             .setSingleChoiceItems(names, choices.indexOf(VaultService.timerMinutes(this))) { dialog, which ->
-                // Counts from the next app opened
-                VaultService.setTimerMinutes(this, choices[which])
+                // Counts from the next app opened; the decoy keeps nothing
+                if (!decoy) VaultService.setTimerMinutes(this, choices[which])
                 dialog.dismiss()
             }
             .setNegativeButton(R.string.cancel, null)
@@ -239,6 +245,8 @@ class VaultActivity : Activity() {
 
     // PBKDF2 tarda: el código se hace fuera del hilo de la ventana.
     private fun newRecoveryCode() {
+        // El señuelo enseña un código al azar que no se guarda: el de verdad sigue
+        if (decoy) { showRecoveryCode(Recovery.random()); return }
         Thread {
             val code = Recovery.create(this)
             runOnUiThread { if (!isFinishing) showRecoveryCode(code) }
@@ -259,8 +267,11 @@ class VaultActivity : Activity() {
 
     // Sin señuelo, se elige uno; con él, se cambia o se quita.
     private fun decoyPin() {
-        val choose = Intent(this, SetupActivity::class.java).putExtra(SetupActivity.EXTRA_DECOY, true)
-        if (!Pin.isSet(this, decoy = true)) { startActivity(choose); return }
+        val choose = Intent(this, SetupActivity::class.java)
+            .putExtra(SetupActivity.EXTRA_DECOY, true)
+            .putExtra(SetupActivity.EXTRA_PRETEND, decoy)
+        // Desde el señuelo, como si aún no hubiera ninguno
+        if (decoy || !Pin.isSet(this, decoy = true)) { startActivity(choose); return }
         AlertDialog.Builder(this)
             .setTitle(R.string.decoy_title)
             .setMessage(R.string.decoy_set_text)
@@ -333,7 +344,8 @@ class VaultActivity : Activity() {
         AlertDialog.Builder(this)
             .setMessage(getString(R.string.add_confirm, label))
             .setPositiveButton(R.string.hide) { _, _ ->
-                if (!Vault.add(this, pkg, label)) {
+                // El señuelo no oculta nada: dice que no pudo
+                if (decoy || !Vault.add(this, pkg, label)) {
                     Toast.makeText(this, getString(R.string.add_failed, label), Toast.LENGTH_LONG).show()
                 }
                 refresh()
@@ -369,6 +381,11 @@ class VaultActivity : Activity() {
         AlertDialog.Builder(this)
             .setMessage(R.string.release_text)
             .setPositiveButton(R.string.vault_release) { _, _ ->
+                // The decoy must not show the hidden apps: it says it failed
+                if (decoy) {
+                    Toast.makeText(this, R.string.release_failed, Toast.LENGTH_LONG).show()
+                    return@setPositiveButton
+                }
                 // Primero se muestran las apps: sin propietaria ya no se podría
                 Vault.releaseAll(this)
                 VaultService.lock(this)

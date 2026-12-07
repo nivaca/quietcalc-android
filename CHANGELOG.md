@@ -9,6 +9,11 @@ apps. The source is on [GitHub](https://github.com/nivaca/quietcalc-android).
   those of the vault, with four tests: each opens only its own, a new one of
   either leaves the other alone, and removing the decoy leaves the PIN. The
   stored keys are the same.
+- The decoy's vault has the same menu as the real one, and every item
+  pretends: adding an app says it could not be hidden, a new PIN, decoy PIN
+  or recovery code is shown but not kept, the timer and the fingerprint keep
+  nothing, and giving up the device owner says it failed. Nothing done there
+  changes the real vault, its PINs or its settings.
 
 ## 1.3 — 2026-12-07
 

@@ -8,7 +8,7 @@ g55 5G on Android 16), where some apps had to stay out of sight and still
 work as before; the current one is 1.3. The idea of a vault behind a
 working calculator came from Calculator-Hide-Files, by Binondi Borthakur,
 which hides files; the way of hiding apps came from Hail, by aistra0528.
-Here I explain how it was made, in twelve stages.
+Here I explain how it was made, in thirteen stages.
 
 quietcalc is free software, under the GNU General Public License, version 3
 or later. It carries only the Kotlin standard library (Apache License 2.0);
@@ -295,6 +295,27 @@ fingerprint is asked after the PIN, it is asked after the decoy too, so
 that the two look the same. Neither PIN may be chosen equal to the other.
 
 
+13. A decoy that pretends
+-------------------------
+
+The decoy's menu, with Lock alone, was the one thing that set it apart
+from the real vault, for anyone who had seen quietcalc before. Now it has
+the same items, and each of them pretends. Adding an app goes as far as
+the confirmation, and then says that the app could not be hidden, which
+also happens in the real vault. Changing the PIN, or the decoy PIN, takes
+both PINs and says they were saved; the first even shows a recovery code,
+made at random and kept nowhere. The timer and the fingerprint answer as
+usual and keep nothing, and giving up the device owner says it failed,
+since doing it would show every hidden app. None of it compares a PIN with
+the other one, because the refusal ("That is the vault's PIN") would give
+the real vault away.
+
+At the same time the rules of the PIN went into `PinCore`, apart from
+Android behind a small store of keys, as those of the vault had before, so
+that the PIN and the decoy could be tested with a store in memory. The
+keys on the phone are the same.
+
+
 Testing
 -------
 
@@ -362,6 +383,13 @@ was refused as a decoy, and the decoy as a new real PIN. Typed in the
 calculator, the decoy asked for the fingerprint and opened the vault
 empty, with only Lock in its menu, while Calendar and Google's calculator
 stayed hidden; the real PIN still opened the vault with both.
+
+For the thirteenth, every item of the decoy's menu was used: Chrome was
+not hidden, the timer stayed at one minute, the vault kept its two apps,
+and quietcalc stayed device owner. Afterwards the real PIN and the decoy
+opened what they opened before, while the PINs typed in the decoy's menu,
+and the recovery code it showed, opened nothing. The PINs saved by 1.3
+were read by the new code.
 
 Without the texts of `LICENSES/`, the documentation and Gradle's wrapper,
 quietcalc has 67 files of its own (code, resources, texts, build files,

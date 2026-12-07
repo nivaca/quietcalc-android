@@ -114,9 +114,12 @@ In the vault:
   them, and turn off the screen.
 - **⋮ > Decoy PIN…** chooses a second PIN, for when someone makes you open
   the vault. Typed in the calculator like the real one (and followed by the
-  fingerprint, if you asked for it), it opens the vault empty, with only
-  Lock in its menu; the hidden apps stay hidden. The two PINs can never be
-  the same. The same item changes or removes it.
+  fingerprint, if you asked for it), it opens the vault empty; the hidden
+  apps stay hidden. Its menu is the same as the real one, but every item
+  only pretends: adding an app says it could not be hidden, a new PIN or
+  recovery code is shown but not kept, and giving up the device owner
+  says it failed. The two PINs can never be the same. The same item
+  changes or removes it.
 - **⋮ > Stop being device owner** makes every app visible again and gives
   up the device owner, so that quietcalc can be uninstalled like any other
   app. Without that step, Android does not let it be uninstalled.
