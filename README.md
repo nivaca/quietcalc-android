@@ -195,7 +195,10 @@ keys under the arrows above the keypad (√, π, ^, !, sin, cos, tan, ln, log,
 e; Inv and Rad/Deg), which are always there when the phone is on its side.
 Numbers are grouped by thousands, as the phone's language writes them
 (`1,234,567`), with fifteen significant digits. After `+` or `−`, a percentage is of the number before it, so `50+10%` is
-55, as on a shop's receipt. Holding the calculation offers Copy and Paste; holding the live result
+55, as on a shop's receipt. The calculator's **⋮** menu clears the history, chooses the theme, and
+chooses the **language**: the phone's, English or Spanish (on Android 13
+and later, the same as Settings > Apps > Calculator > Language).
+Holding the calculation offers Copy and Paste; holding the live result
 copies it. To open the vault, type the PIN and press `=`. A wrong PIN is
 calculated as any other number, so nothing shows that there is a vault.
 After five wrong PINs in a row, nothing typed is checked for five minutes,

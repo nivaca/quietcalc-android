@@ -8,7 +8,7 @@ g55 5G on Android 16), where some apps had to stay out of sight and still
 work as before; the current one is 1.4. The idea of a vault behind a
 working calculator came from Calculator-Hide-Files, by Binondi Borthakur,
 which hides files; the way of hiding apps came from Hail, by aistra0528.
-Here I explain how it was made, in fourteen stages.
+Here I explain how it was made, in fifteen stages.
 
 quietcalc is free software, under the GNU General Public License, version 3
 or later. It carries only the Kotlin standard library (Apache License 2.0);
@@ -337,6 +337,20 @@ three risks that matter most there. Help is also in the decoy's menu,
 since the real one has it.
 
 
+15. A language of its own
+-------------------------
+
+quietcalc followed the phone's language, and nothing else. Now the
+calculator's menu has a Language item too: the phone's, English or
+Spanish, each named in its own language. From Android 13 on, Android keeps
+a language for each app, also chosen in Settings, and quietcalc uses that,
+so the two places always agree and the open screens are drawn again by
+Android itself. On Android 12 the app keeps the choice, and each screen,
+the service and the receiver that tells of an uninstall put it on as they
+start. Since the separator of thousands follows the language, Spanish
+groups with a narrow space, as any language that writes a decimal comma.
+
+
 Testing
 -------
 
@@ -417,6 +431,11 @@ vault. To see the screen before the first PIN, the PIN's file was set
 aside for a moment; the app, started again by Android, wrote the empty
 one over it when it came back, so the emulator's PIN, code and decoy had
 to be chosen again, which went through the new screen in its real order.
+
+For the fifteenth, the calculator was switched to Spanish from its menu:
+Android recorded the choice as the app's language, what was typed stayed,
+and the vault, its menu and Help were in Spanish; switching back to the
+phone's language cleared it. Android 12 itself was not tried.
 
 Without the texts of `LICENSES/`, the documentation and Gradle's wrapper,
 quietcalc has 67 files of its own (code, resources, texts, build files,

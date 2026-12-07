@@ -23,6 +23,9 @@ import android.os.Looper
 
 class VaultService : Service() {
 
+    // En Android 12, el idioma elegido en el menú; después lo pone el sistema
+    override fun attachBaseContext(newBase: Context) = super.attachBaseContext(Language.wrap(newBase))
+
     companion object {
         private const val ACTION_LOCK = "io.github.nivaca.quietcalc.LOCK"
         // Un canal nuevo: la importancia de uno ya creado no se puede bajar

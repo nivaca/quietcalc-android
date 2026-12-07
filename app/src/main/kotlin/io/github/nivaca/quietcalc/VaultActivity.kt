@@ -34,6 +34,9 @@ import android.widget.Toast
 
 class VaultActivity : Activity() {
 
+    // En Android 12, el idioma elegido en el menú; después lo pone el sistema
+    override fun attachBaseContext(newBase: Context) = super.attachBaseContext(Language.wrap(newBase))
+
     companion object {
         /** Set when the vault was opened with the recovery code, not the PIN. */
         const val EXTRA_RECOVERED = "recovered"

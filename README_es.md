@@ -207,7 +207,10 @@ teclas científicas bajo las flechas que hay sobre el teclado (√, π, ^, !,
 sin, cos, tan, ln, log, e; Inv y Rad/Deg), que están siempre a la vista con
 el teléfono de lado. Las cifras se agrupan de tres en tres, como en el idioma del teléfono
 (`1,234,567`), con quince cifras significativas. Tras `+` o `−`, un porcentaje es del número anterior:
-`50+10%` da 55, como en la cuenta de una tienda. Mantener pulsada la cuenta ofrece Copiar y Pegar;
+`50+10%` da 55, como en la cuenta de una tienda. El menú **⋮** de la calculadora borra el historial, elige el tema y elige
+el **idioma**: el del teléfono, inglés o español (en Android 13 y
+posteriores, lo mismo que Ajustes > Apps > Calculadora > Idioma).
+Mantener pulsada la cuenta ofrece Copiar y Pegar;
 mantener pulsado el resultado en curso lo copia. Para abrir la bóveda,
 escriba el PIN y pulse `=`. Un PIN equivocado se calcula como cualquier
 otro número, así que nada delata que haya una bóveda. Tras cinco PIN

@@ -12,6 +12,7 @@
  */
 package io.github.nivaca.quietcalc
 
+import android.content.Context
 import android.app.Activity
 import android.app.AlertDialog
 import android.graphics.drawable.ColorDrawable
@@ -25,6 +26,9 @@ import android.widget.Toast
 import java.util.concurrent.Executors
 
 class SetupActivity : Activity() {
+
+    // En Android 12, el idioma elegido en el menú; después lo pone el sistema
+    override fun attachBaseContext(newBase: Context) = super.attachBaseContext(Language.wrap(newBase))
 
     companion object {
         /** Choose the decoy PIN instead of the vault's. */

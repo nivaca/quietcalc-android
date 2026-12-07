@@ -60,6 +60,8 @@
     <string name="theme_system">System default</string>
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
+    <string name="choose_language">Language</string>
+    <string name="language_system">System default</string>
 
     <!-- La huella después del PIN -->
     <string name="fingerprint_title">Calculator</string>

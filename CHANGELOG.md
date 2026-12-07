@@ -17,6 +17,9 @@ apps. The source is on [GitHub](https://github.com/nivaca/quietcalc-android).
   Before the first PIN, a short screen reminds of the three risks that
   matter most: the recovery code, hidden apps that do not run, and what an
   expert can still see.
+- A Language item in the calculator's menu: the phone's language, English or
+  Spanish. From Android 13 on it is the app's language that Android keeps,
+  the same one chosen in Settings > Apps.
 
 ## 1.4 — 2026-12-07
 

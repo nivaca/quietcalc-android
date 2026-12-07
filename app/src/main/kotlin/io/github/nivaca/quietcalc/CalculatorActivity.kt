@@ -7,6 +7,7 @@
  */
 package io.github.nivaca.quietcalc
 
+import android.content.Context
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.UiModeManager
@@ -35,6 +36,9 @@ import android.widget.Toast
 import java.util.concurrent.Executors
 
 class CalculatorActivity : Activity() {
+
+    // En Android 12, el idioma elegido en el menú; después lo pone el sistema
+    override fun attachBaseContext(newBase: Context) = super.attachBaseContext(Language.wrap(newBase))
 
     companion object {
         // Puesto por la calculadora tras el PIN y gastado por la bóveda: solo
@@ -556,14 +560,29 @@ class CalculatorActivity : Activity() {
         val popup = PopupMenu(this, anchor)
         popup.menu.add(0, 1, 0, R.string.clear_history)
         popup.menu.add(0, 2, 1, R.string.choose_theme)
+        popup.menu.add(0, 3, 2, R.string.choose_language)
         popup.setOnMenuItemClickListener { item ->
             when (item.itemId) {
                 1 -> { History.clear(this); historyPanel.visibility = View.GONE }
                 2 -> chooseTheme()
+                3 -> chooseLanguage()
             }
             true
         }
         popup.show()
+    }
+
+    // El del teléfono, inglés o español; cada idioma se nombra en sí mismo.
+    private fun chooseLanguage() {
+        val names = arrayOf(getString(R.string.language_system), "English", "Español")
+        val current = Language.TAGS.indexOf(Language.current(this)).coerceAtLeast(0)
+        android.app.AlertDialog.Builder(this)
+            .setTitle(R.string.choose_language)
+            .setSingleChoiceItems(names, current) { dialog, which ->
+                dialog.dismiss()
+                if (which != current) Language.set(this, Language.TAGS[which])
+            }
+            .show()
     }
 
     // Claro, oscuro o como el sistema: Android lo recuerda para esta app.

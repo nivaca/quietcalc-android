@@ -32,13 +32,13 @@ class UninstallReceiver : BroadcastReceiver() {
             }
             PackageInstaller.STATUS_SUCCESS -> {
                 Vault.forget(context, pkg)
-                Toast.makeText(context, context.getString(R.string.uninstalled, label), Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, Language.wrap(context).getString(R.string.uninstalled, label), Toast.LENGTH_SHORT).show()
             }
             else -> {
                 // Falló o se canceló: la app vuelve a ocultarse
                 Owner.setHidden(context, pkg, true)
                 val why = intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE) ?: ""
-                Toast.makeText(context, context.getString(R.string.uninstall_failed, label, why), Toast.LENGTH_LONG).show()
+                Toast.makeText(context, Language.wrap(context).getString(R.string.uninstall_failed, label, why), Toast.LENGTH_LONG).show()
             }
         }
         context.sendBroadcast(Intent(ACTION_CHANGED).setPackage(context.packageName))

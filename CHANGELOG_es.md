@@ -18,6 +18,9 @@ ocultas. El código está en [GitHub](https://github.com/nivaca/quietcalc-androi
   la guía completa. Antes del primer PIN, una pantalla breve recuerda los
   tres riesgos que más importan: el código de recuperación, las apps ocultas
   que no funcionan y lo que aún ve un experto.
+- Un elemento Idioma en el menú de la calculadora: el del teléfono, inglés o
+  español. Desde Android 13 es el idioma de la app que guarda Android, el
+  mismo que se elige en Ajustes > Apps.
 
 ## 1.4 — 2026-12-07
 

@@ -7,7 +7,7 @@
 <li>Tap an app of the vault to open it; it is hidden again when the screen goes off, after the time you choose, when the phone starts and when the notification is touched.</li>
 <li>Add apps to the vault, take them out, or uninstall them from it.</li>
 <li>The vault does not show in screenshots or in the recent apps.</li>
-<li>In English and Spanish.</li>
+<li>In English and Spanish, following the phone's language or the one chosen in the menu.</li>
 </ul>
 
 <p><b>Setup:</b> the app must be made the device owner once, from a computer, with <tt>adb shell dpm set-device-owner io.github.nivaca.quietcalc/.AdminReceiver</tt>, while the phone has no accounts and no other users or profiles (the accounts can be added again afterwards). The README explains it step by step. To uninstall it, first use "Stop being device owner" in the vault's menu.</p>
