@@ -16,6 +16,10 @@ apps. The source is on [GitHub](https://github.com/nivaca/quietcalc-android).
 - The notification shown while an app is out of the vault is quieter:
   silent, without the time, never on the lock screen, and it says "Tap to
   close" instead of "Tap to lock".
+- A silent limit on wrong PINs: after five in a row, nothing typed is
+  checked for five minutes from the last one; even the right PIN is
+  calculated as a number, with no message. Then one more try is allowed, and
+  another wrong PIN waits again.
 
 ## 1.1 — 2026-12-06
 

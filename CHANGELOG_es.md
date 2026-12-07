@@ -17,6 +17,10 @@ ocultas. El código está en [GitHub](https://github.com/nivaca/quietcalc-androi
 - La notificación que se ve mientras una app está fuera de la bóveda es más
   discreta: silenciosa, sin la hora, nunca en la pantalla de bloqueo, y dice
   «Toque para cerrar».
+- Un límite callado a los PIN equivocados: tras cinco seguidos, nada de lo
+  que se escriba se comprueba durante cinco minutos desde el último; hasta
+  el PIN bueno se calcula como un número, sin aviso. Luego se permite un
+  intento más, y otro PIN equivocado vuelve a esperar.
 
 ## 1.1 — 2026-12-06
 

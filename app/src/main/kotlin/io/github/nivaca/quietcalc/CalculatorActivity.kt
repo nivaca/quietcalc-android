@@ -358,9 +358,12 @@ class CalculatorActivity : Activity() {
         // lo demás se calcula sin más
         if (!Pin.isValid(typed) && !Recovery.looksLike(typed)) { compute(typed); return }
         worker.execute {
+            // Tras muchos errores, ni se comprueba: se calcula, sin aviso
+            if (Throttle.isBlocked(this)) { runOnUiThread { compute(typed) }; return@execute }
             val pin = Pin.check(this, typed)
             val recovered = !pin && Recovery.check(this, typed)
             val ok = pin || recovered
+            if (ok) Throttle.succeeded(this) else Throttle.failed(this)
             runOnUiThread { if (ok) unlock(recovered) else compute(typed) }
         }
     }
