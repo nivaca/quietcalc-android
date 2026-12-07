@@ -3,7 +3,7 @@
 Los cambios de quietcalc, una calculadora que guarda una bóveda de apps
 ocultas. El código está en [GitHub](https://github.com/nivaca/quietcalc-android).
 
-## Sin publicar
+## 1.2 — 2026-12-07
 
 - Un código de recuperación: dieciséis cifras, que se muestran una vez al
   elegir el PIN (o se hacen de nuevo desde el menú de la bóveda), y que

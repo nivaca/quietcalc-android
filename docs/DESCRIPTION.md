@@ -5,7 +5,7 @@ quietcalc is an Android app that looks and works like a calculator and
 keeps, behind it, a vault of installed apps that are hidden until its PIN is
 typed. Nicolas Vaughan made it in December 2026, for his own phone (a moto
 g55 5G on Android 16), where some apps had to stay out of sight and still
-work as before; the current one is 1.1. The idea of a vault behind a
+work as before; the current one is 1.2. The idea of a vault behind a
 working calculator came from Calculator-Hide-Files, by Binondi Borthakur,
 which hides files; the way of hiding apps came from Hail, by aistra0528.
 Here I explain how it was made, in ten stages.
