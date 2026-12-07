@@ -3,6 +3,17 @@
 Los cambios de quietcalc, una calculadora que guarda una bóveda de apps
 ocultas. El código está en [GitHub](https://github.com/nivaca/quietcalc-android).
 
+## Sin publicar
+
+- Los README explican la instalación paso a paso (copias de seguridad,
+  quitar todos los perfiles y las cuentas, las cuentas que vuelven o no se
+  dejan quitar, los errores de adb y lo que significan, devolver todo a su
+  sitio, una primera prueba) y tienen una sección nueva sobre los riesgos:
+  lo que puede hacer la propietaria del dispositivo, un PIN y un código
+  olvidados, las apps ocultas que no funcionan ni se actualizan, el aviso de
+  teléfono administrado, lo que aún ve un experto y cómo quitar quietcalc.
+  Los textos de la tienda remiten a ellos.
+
 ## 1.4 — 2026-12-07
 
 - Las reglas del PIN y del señuelo (PinCore) aparte de Android, como las de

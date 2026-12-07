@@ -3,6 +3,16 @@
 All notable changes to quietcalc, a calculator that keeps a vault of hidden
 apps. The source is on [GitHub](https://github.com/nivaca/quietcalc-android).
 
+## Unreleased
+
+- The READMEs explain the setup step by step (backups, removing every
+  profile and account, accounts that come back or cannot be removed, the
+  errors of adb and what they mean, putting everything back, a first test)
+  and have a new section on the risks: what the device owner may do, a
+  forgotten PIN and code, hidden apps that do not run or update, the notice
+  of a managed phone, what an expert can still see, and how to remove
+  quietcalc. The store texts point to them.
+
 ## 1.4 — 2026-12-07
 
 - The rules of the PIN and the decoy PIN (PinCore) apart from Android, as

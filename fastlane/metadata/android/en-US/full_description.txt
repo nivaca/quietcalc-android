@@ -12,4 +12,6 @@
 
 <p><b>Setup:</b> the app must be made the device owner once, from a computer, with <tt>adb shell dpm set-device-owner io.github.nivaca.quietcalc/.AdminReceiver</tt>, while the phone has no accounts and no other users or profiles (the accounts can be added again afterwards). The README explains it step by step. To uninstall it, first use "Stop being device owner" in the vault's menu.</p>
 
+<p><b>Risks:</b> read them in the README before setting it up. Without the PIN or the recovery code, only a factory reset opens the vault, and that erases the phone. A hidden app gets no notifications and its alarms do not ring. The phone shows that it is managed, and someone with a computer and USB debugging can list the hidden apps.</p>
+
 <p>It needs Android 12 or newer and does not use the internet. It is free software, under the GNU General Public License, version 3 or later.</p>

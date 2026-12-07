@@ -12,4 +12,6 @@
 
 <p><b>Instalación:</b> hay que nombrar la app, una vez, propietaria del dispositivo desde un computador, con <tt>adb shell dpm set-device-owner io.github.nivaca.quietcalc/.AdminReceiver</tt>, mientras el teléfono no tenga cuentas ni otros usuarios o perfiles (las cuentas pueden añadirse de nuevo después). El README lo explica paso por paso. Para desinstalarla, use antes «Dejar de ser propietaria del dispositivo» en el menú de la bóveda.</p>
 
+<p><b>Riesgos:</b> léalos en el README antes de instalarla. Sin el PIN ni el código de recuperación, solo restablecer el teléfono abre la bóveda, y eso lo borra. Una app oculta no recibe notificaciones y sus alarmas no suenan. El teléfono muestra que está administrado, y alguien con un computador y la depuración por USB activa puede ver la lista de apps ocultas.</p>
+
 <p>Necesita Android 12 o posterior y no usa internet. Es software libre, bajo la Licencia Pública General de GNU, versión 3 o posterior.</p>

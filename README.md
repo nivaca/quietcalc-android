@@ -13,7 +13,10 @@ phone number by SMS still recognises it. From the vault you open one of
 them for a while; when the screen goes off, it is hidden again.
 
 It needs Android 12 or newer, and it must be made the *device owner* of the
-phone once, from a computer (see below). It does not use the internet.
+phone once, from a computer, while the phone has no accounts and no other
+profiles. It does not use the internet. Read "Risks" before setting it up:
+the setup asks you to remove every account for a while, and some of its
+effects cannot be undone.
 
 quietcalc is free software, under the GNU General Public License, version 3
 or later. By Nicolas Vaughan (nicolasvaughan@proton.me).
@@ -35,36 +38,152 @@ that the device owner can only be set from a computer, with adb, on a phone
 that has no accounts at that moment.
 
 
-Installing
-----------
+Risks
+-----
 
-1. Download `quietcalc-VERSION.apk` from the
-   [releases](https://github.com/nivaca/quietcalc-android/releases) and open
-   it on the phone. It is also in my F-Droid repository,
-   `https://nivaca.codeberg.page/fdroid/repo`, and Obtainium can follow this
-   repository. <a href="https://github.com/ImranR98/Obtainium"><img
-   src="docs/img/badge_obtainium.png" alt="Get it on Obtainium"
-   height="40"></a>
-2. On the phone, remove for a while every account (in Settings, under
-   Passwords and accounts: Google, e-mail, messaging apps, and so on) and
-   every other user or profile (a work profile, a Secure folder, Private
-   Space, guest users). Android refuses a device owner while any of them is
-   there. Removing an account only signs it out: the apps keep their data.
-   Removing a profile, on the other hand, deletes the apps inside it, with
-   their data; move out of it first what you need.
-3. Turn on USB debugging (Settings > System > Developer options), connect
-   the phone to a computer with
-   [adb](https://developer.android.com/tools/releases/platform-tools), and
-   run:
+Read this before setting it up. quietcalc does one thing well, hiding apps
+in their place, but the way it does it has costs, and some of them cannot
+be undone.
 
-       adb shell dpm set-device-owner io.github.nivaca.quietcalc/.AdminReceiver
+- **The device owner can do anything to the phone.** It is the strongest
+  role Android gives to an app: it may hide or block any app, change
+  settings, even erase the phone. quietcalc uses it only to hide and show
+  apps, it has no permission to use the internet, and its code is public;
+  but install it only from the releases or the F-Droid repository named
+  below, and check the signatures (see "Releases and signing"). Never make
+  device owner an app you do not trust.
+- **A forgotten PIN and a lost recovery code mean a factory reset.** The
+  hidden apps stay hidden, and no one, me included, can open the vault. A
+  reset to factory settings erases the whole phone, the hidden apps with
+  their data. Write the recovery code down when it is shown, away from the
+  phone.
+- **A hidden app does not run at all.** It gets no notifications, its
+  alarms do not ring, it does not sync and it makes no backup of its own.
+  Do not hide an app you need to get into the phone or into your accounts:
+  the messages app, the phone app, an authenticator, a password manager.
+  A code sent by SMS still arrives in the messages app.
+- **Hidden apps may fall behind on updates.** To other apps, a hidden app
+  looks uninstalled, so an app store may not update it. Use **Show all for
+  updating** in the vault now and then.
+- **Setting it up means removing every account and every other profile
+  from the phone for a while.** Removing an account only signs it out; but
+  removing a profile (Private Space, a Secure folder, a work profile, a
+  second user) deletes the apps inside it with their data. To add your
+  accounts back you need their passwords and second factors. Back up first
+  (see the steps below).
+- **The phone shows that it is managed.** Android lists quietcalc among the
+  device admin apps in Settings, and on many phones a line such as "This
+  device belongs to your organization" appears on the lock screen, at the
+  foot of the quick settings, or in Settings. Someone who knows what that
+  means will know that some app is the device owner, though not which apps
+  it hides.
+- **It hides apps from someone who uses the phone, not from an expert.**
+  Nothing is encrypted or moved: with USB debugging on, `adb shell pm list
+  packages -u` lists the hidden apps, and anyone who knows quietcalc knows
+  that a calculator may be a vault, and that a vault may have a decoy PIN.
+  In a dangerous situation, your safety matters more than what the phone
+  keeps.
+- **Some things change while quietcalc is device owner.** Android may not
+  let you add a work profile or a Private Space, and some apps, mostly
+  those of companies, may act differently on a managed phone. Check, right
+  after the setup, that the apps you need (your bank's, above all) work.
+- **Removing it takes a step first.** Android does not let a device owner
+  be uninstalled: first use **Stop being device owner** in the vault's menu.
+  From a computer, adb cannot take the role away from it either; if
+  quietcalc could no longer give it up, only a factory reset would.
+- **There is no warranty.** quietcalc is free software, given as it is
+  (see "License"). I use it on my own phone, but your phone and your apps
+  may behave differently.
 
-   It answers `Success: Device owner set to package …`.
-4. Add the accounts again. You can turn off USB debugging now.
-5. Open Calculator (that is its name on the phone) and choose a PIN: 4 to
-   16 characters, digits and, if you like, points (`3.1.4159`).
 
-Write the PIN down somewhere safe: there is no way to recover it.
+Setting it up, step by step
+---------------------------
+
+It takes about half an hour, a computer and a USB cable. The order
+matters: Android accepts a device owner only on a phone with no accounts
+and no other users or profiles, and only once.
+
+**What you need.** A computer with
+[adb](https://developer.android.com/tools/releases/platform-tools) (the
+Android SDK Platform Tools, for Linux, macOS or Windows); the phone's USB
+cable; the passwords, and the second factors, of every account on the
+phone, since you will add them again.
+
+**1. Back up.** Make the backups you would want if something went wrong:
+your chats (WhatsApp's chat backup, for instance), photos, the recovery
+codes of your two-step logins. Move out of any profile (Private Space, a
+Secure folder, a work profile) the files and apps you want to keep, since
+the profile will be deleted.
+
+**2. Install quietcalc.** Download `quietcalc-VERSION.apk` from the
+[releases](https://github.com/nivaca/quietcalc-android/releases) and open it
+on the phone. It is also in my F-Droid repository,
+`https://nivaca.codeberg.page/fdroid/repo`, and Obtainium can follow this
+repository. <a href="https://github.com/ImranR98/Obtainium"><img
+src="docs/img/badge_obtainium.png" alt="Get it on Obtainium"
+height="40"></a> Do not choose the PIN yet; that comes at the end.
+
+**3. Remove the other profiles and users.** In Settings, delete Private
+Space, a maker's Secure folder (Samsung's, Motorola's...), a work profile,
+other users and the guest user. Each phone puts them in a different place:
+look under Security, Privacy, or System > Users.
+
+**4. Remove every account.** In Settings, under Passwords and accounts (or
+Accounts), remove each one: every Google account, e-mail, WhatsApp,
+Telegram, Microsoft, the maker's account, and any other. The apps keep
+their data; they are only signed out. Two things often get in the way:
+
+- *An app adds its account again by itself* (WhatsApp does). Remove that
+  account last, just before step 6; disabling the app does not help.
+- *An account that Settings cannot remove*, put there by the maker. On some
+  Motorola phones, for instance, the contacts app makes two accounts out of
+  the SIM's service numbers. Take the SIM out, then, with the computer
+  connected (step 5), find the app that owns them and remove it for a
+  while, only for this user:
+
+      adb shell dumpsys account
+      adb shell pm uninstall --user 0 PACKAGE.NAME
+
+  After step 6, `adb shell cmd package install-existing PACKAGE.NAME`
+  brings it back, and the SIM can go back in.
+
+`adb shell dumpsys account` must show no accounts before you go on.
+
+**5. Connect the phone to the computer.** Turn on Developer options (tap
+Build number seven times, in Settings > About phone), then USB debugging
+inside them. Connect the cable, accept the computer on the phone, and check
+that `adb devices` lists it.
+
+**6. Make quietcalc the device owner:**
+
+    adb shell dpm set-device-owner io.github.nivaca.quietcalc/.AdminReceiver
+
+It answers `Success: Device owner set to package …`. If it does not, the
+message says why:
+
+- `…already some accounts on the device` or `Non test-only owner can't be
+  installed with existing accounts`: an account is left (step 4).
+- `…already several users on the device`: a profile or user is left (step 3).
+- `…device owner is already set`: another app is the device owner, as on
+  phones given by a company. quietcalc cannot be set up there.
+- `Unknown admin`: quietcalc is not installed (step 2).
+
+**7. Put everything back.** Put the SIM back, add your accounts again,
+restore any app removed in step 4, and open WhatsApp and the like to check
+that they are still signed in.
+
+**8. Turn off USB debugging**, and Developer options too if you like. While
+it is on, anyone with a computer can list the hidden apps.
+
+**9. Choose the PIN.** Open Calculator (that is its name on the phone) and
+choose a PIN: 4 to 16 characters, digits and, if you like, points
+(`3.1.4159`). Then write down the recovery code it shows, away from the
+phone. You can add the fingerprint now, and later, from the vault's menu,
+a decoy PIN and a timer.
+
+**10. Try it before trusting it.** Hide an app that does not matter, open
+it from the vault, and turn the screen off: it should be gone again. Then
+check that the apps you need, your bank's above all, still work.
 
 
 Using it
@@ -127,16 +246,19 @@ In the vault:
 The apps are hidden again also when the phone starts and when quietcalc is
 updated.
 
-What to keep in mind:
+Before relying on it, read "Risks" above: above all, that a hidden app
+does not run, and that without the PIN or the recovery code only a factory
+reset opens the vault. The vault itself is kept out of screenshots and of
+the list of recent apps.
 
-- While it is hidden, an app does not run at all: it gets no
-  notifications, its alarms do not ring and it does not sync. A code sent
-  by SMS while it is hidden still arrives in the messages app.
-- It hides the apps from someone who uses the phone, not from someone who
-  connects it to a computer with USB debugging on: `adb shell pm list
-  packages -u` still lists them. Turn off USB debugging after the setup.
-- The vault is kept out of screenshots and of the list of recent apps.
-- A reset to factory settings removes the device owner, and everything else.
+
+Removing quietcalc
+------------------
+
+In the vault, **⋮ > Stop being device owner** makes every app of the vault
+visible again and gives up the role; after that, quietcalc is uninstalled
+like any other app, and the phone is as it was before step 6. A factory
+reset also removes it, with everything else.
 
 
 Building
