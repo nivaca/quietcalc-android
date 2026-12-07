@@ -22,7 +22,7 @@ Está escrito en Kotlin 2.2, sin código nativo, sin AndroidX y sin otra bibliot
 
 ### La calculadora
 
-Un analizador descendente recursivo calcula `+ − × ÷ %` y paréntesis, y acepta también `-`, `*` y `/`; con las teclas científicas, √, π, e, potencias, factorial, ln, log y las funciones trigonométricas y sus inversas, en grados o en radianes. Un paréntesis abierto al final se da por cerrado, y 2π o 3(4+1) multiplican sin ×. El resultado se muestra mientras se escribe, con diez cifras significativas, y en notación científica si no cabe. El historial solo guarda cuentas con alguna operación: un número solo, como un PIN, nunca entra. Mantener pulsada la cuenta ofrece copiarla o pegar otra (solo si es una cuenta); de lado, las teclas científicas van siempre a la izquierda del teclado.
+Un analizador descendente recursivo calcula `+ − × ÷ %`, paréntesis y las teclas científicas (√, π, e, potencias, factorial, logaritmos y trigonometría, en grados o radianes). Un paréntesis abierto al final se da por cerrado, y 2π o 3(4+1) multiplican sin ×. El resultado se muestra mientras se escribe, con diez cifras significativas, y en notación científica si no cabe. El historial solo guarda cuentas con alguna operación: un número solo, como un PIN, nunca entra. Mantener pulsada la cuenta ofrece copiarla o pegar otra (solo si es una cuenta); de lado, las teclas científicas van siempre a la izquierda del teclado.
 
 ### El aspecto
 
@@ -40,27 +40,23 @@ Si se pide (en el menú de la bóveda, o al elegir el PIN), un PIN correcto abre
 
 ### Ocultar de nuevo
 
-Al abrir una app, un servicio en primer plano (de tipo `specialUse`) muestra una notificación y escucha el apagado de la pantalla; entonces oculta todo y se detiene. Si se eligió un tiempo (1, 5, 10 o 30 minutos), hace lo mismo cuando pasa, con la pantalla encendida. La notificación es silenciosa, sin hora y nunca sale en la pantalla de bloqueo; Android no deja quitar su icono. Un receptor hace lo mismo al arrancar el teléfono y al actualizarse la app.
+Al abrir una app, un servicio en primer plano (de tipo `specialUse`) muestra una notificación y escucha el apagado de la pantalla; entonces oculta todo y se detiene. Si se eligió un tiempo (1, 5, 10 o 30 minutos), hace lo mismo cuando pasa, con la pantalla encendida. La notificación es silenciosa, sin hora y nunca sale en la pantalla de bloqueo; Android no deja quitar su icono. Para que una tienda las actualice (a las demás apps, una oculta les parece desinstalada), el menú las muestra todas hasta que se apague la pantalla, sin que cuente el reloj. Un receptor hace lo mismo al arrancar el teléfono y al actualizarse la app.
 
 ### Desinstalar
 
 Una app oculta no puede desinstalarse: la bóveda la muestra antes y pide a `PackageInstaller` que la quite, sin preguntas por ser propietaria; si falla, la oculta de nuevo.
 
-### Android 16
-
-Android 16 dibuja las apps de borde a borde: cada pantalla se aparta de las barras del sistema y el menú es un botón «⋮».
-
 ## Validación
 
-Hay 25 pruebas del código de Kotlin, en la JVM: diez de la calculadora (las operaciones, la precedencia y los paréntesis, el porcentaje, el formato de los resultados, los errores, los paréntesis abiertos, los productos sin ×, las teclas científicas y qué textos cuentan como cuenta), dos del PIN, tres del código de recuperación, tres del límite a los PIN equivocados y siete de las reglas de la bóveda, con un teléfono en memoria (anotar antes de ocultar, olvidar la app que no se deja ocultar, abrir una y ocultar las demás, cerrar contando los fallos, renunciar a ser propietaria). Otras 20, en Python, prueban la herramienta de Zenodo de la publicación. `tools/test.sh` las corre todas a la vez.
+Hay 26 pruebas del código de Kotlin, en la JVM: diez de la calculadora (las operaciones, la precedencia y los paréntesis, el porcentaje, el formato de los resultados, los errores, los paréntesis abiertos, los productos sin ×, las teclas científicas y qué textos cuentan como cuenta), dos del PIN, tres del código de recuperación, tres del límite a los PIN equivocados y ocho de las reglas de la bóveda, con un teléfono en memoria (anotar antes de ocultar, olvidar la app que no se deja ocultar, abrir una y ocultar las demás, mostrarlas todas sin olvidarlas, cerrar contando los fallos, renunciar a ser propietaria). Otras 20, en Python, prueban la herramienta de Zenodo de la publicación. `tools/test.sh` las corre todas a la vez.
 
 La app se probó además en el emulador de Android (Android 16, un teléfono de 1080 × 2400): el primer PIN y su comprobación, cuentas en la calculadora, una app ocultada (desapareció de la lista de paquetes y no pudo abrirse), abierta desde la bóveda y ocultada otra vez al apagarse la pantalla, la pantalla de la bóveda rechazada al abrirse desde fuera, las apps ocultas tras reiniciar, una app sacada de la bóveda, otra desinstalada desde ella, el papel de propietaria abandonado y la app desinstalada. Se fijó un PIN con puntos, cuyo campo rechazó letras y signos, y abrió la bóveda. Los mismos pasos se repitieron con el APK firmado y reducido con R8, en un emulador limpio. El autor la probó también en su emulador, y la instaló como propietaria del dispositivo en su teléfono.
 
-Para el aspecto nuevo, quietcalc y la Calculadora de Google se pusieron lado a lado en el emulador con la misma cuenta, y sus colores se compararon píxel por píxel, en claro y en oscuro. Con una huella virtual en el emulador, una huella equivocada no abrió la bóveda, cancelar dejó la calculadora y la huella buena la abrió. Después, con la app como propietaria en el emulador, se probaron el código de recuperación (abrió la bóveda y dejó de servir con el PIN nuevo), el reloj de un minuto, los cinco PIN equivocados y la espera, copiar y pegar, el giro de la pantalla, la letra junto a la de Google, y la bóveda reescrita, que leyó la lista guardada por la 1.1.
+Para el aspecto nuevo, quietcalc y la Calculadora de Google se pusieron lado a lado en el emulador con la misma cuenta, y sus colores se compararon píxel por píxel, en claro y en oscuro. Con una huella virtual en el emulador, una huella equivocada no abrió la bóveda, cancelar dejó la calculadora y la huella buena la abrió. Después, con la app como propietaria en el emulador, se probaron el código de recuperación (abrió la bóveda y dejó de servir con el PIN nuevo), el reloj de un minuto, los cinco PIN equivocados y la espera, copiar y pegar, el giro de la pantalla, la letra junto a la de Google, y la bóveda reescrita, que leyó la lista guardada por la 1.1. Mostrar todas para actualizar dejó dos apps a la vista más allá del reloj de un minuto y las ocultó al apagar la pantalla; la Play Store no se pudo probar, por no tener el emulador cuenta de Google.
 
 ## Plataforma
 
-Funciona en Android 12 y posteriores, en cualquier procesador, pues no tiene código nativo. No necesita internet. Pide mostrar su notificación, ver las apps instaladas, pedir su desinstalación y usar la huella; lo demás lo puede por ser propietaria del dispositivo, que se nombra desde un computador con adb.
+Funciona en Android 12 y posteriores, en cualquier procesador, pues no tiene código nativo. No necesita internet. Pide mostrar su notificación, ver las apps instaladas, pedir su desinstalación y usar la huella; lo demás lo puede por ser propietaria del dispositivo, que se nombra desde un computador con adb. Como Android 16 dibuja las apps de borde a borde, cada pantalla se aparta de las barras del sistema y el menú es un botón «⋮».
 
 Oculta las apps de quien usa el teléfono, no de quien lo conecta a un computador con la depuración por USB activada. Una app oculta no funciona en absoluto: no recibe notificaciones y sus alarmas no suenan. Sin el PIN ni el código de recuperación, las apps de la bóveda quedan ocultas hasta un restablecimiento de fábrica.
 

@@ -110,6 +110,10 @@ En la bóveda:
   Pedir la huella después del PIN** enciende o apaga la huella; **⋮ >
   Cerrar tras…** pone el reloj (apagado al principio); **⋮ > Código de
   recuperación nuevo** hace un código nuevo, y el anterior deja de servir.
+- **⋮ > Mostrar todas para actualizar** muestra todas las apps de la bóveda
+  hasta que se apague la pantalla. Para las demás apps, una app oculta
+  parece desinstalada, así que una tienda puede no actualizarla: use esto
+  de vez en cuando, abra la tienda, actualícelas y apague la pantalla.
 - **⋮ > Dejar de ser propietaria del dispositivo** hace visibles de nuevo
   todas las apps y renuncia a ese papel, para que quietcalc pueda
   desinstalarse como cualquier otra app. Sin ese paso, Android no deja

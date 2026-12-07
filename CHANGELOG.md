@@ -3,6 +3,13 @@
 All notable changes to quietcalc, a calculator that keeps a vault of hidden
 apps. The source is on [GitHub](https://github.com/nivaca/quietcalc-android).
 
+## Unreleased
+
+- Show all for updating, in the vault's menu: to other apps a hidden app
+  looks uninstalled, so an app store may not update it. This shows every app
+  of the vault until the screen goes off (the lock timer does not count
+  meanwhile), so that the store can update them.
+
 ## 1.2 — 2026-12-07
 
 - A recovery code: sixteen digits, shown once when the PIN is chosen (or

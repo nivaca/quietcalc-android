@@ -88,4 +88,11 @@
     </plurals>
 
     <string name="copied">Copied</string>
+
+    <!-- Showing every app of the vault, so that a store can update them -->
+    <string name="vault_update">Show all for updating</string>
+    <string name="update_text">To other apps, a hidden app looks uninstalled, so an app store may not update it. This shows every app of the vault until the screen goes off: open your store and update them, then turn off the screen, or touch the notification, to hide them again.</string>
+    <string name="update_show">Show them</string>
+    <string name="update_shown">The vault\'s apps are visible until the screen goes off.</string>
+    <string name="update_failed">%d apps could not be shown.</string>
 </resources>

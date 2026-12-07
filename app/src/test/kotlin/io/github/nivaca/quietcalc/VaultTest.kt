@@ -100,6 +100,19 @@ class VaultTest {
     }
 
     @Test
+    fun showAllKeepsTheList() {
+        val phone = FakeBackend()
+        val vault = VaultCore(phone)
+        vault.add("a", "A"); vault.add("b", "B")
+        assertEquals(0, vault.showAll())
+        assertTrue(phone.hidden.isEmpty())
+        // Siguen en la bóveda, para ocultarlas de nuevo al cerrar
+        assertEquals(listOf("A", "B"), vault.entries().map { it.label })
+        assertEquals(0, vault.lockAll())
+        assertEquals(setOf("a", "b"), phone.hidden)
+    }
+
+    @Test
     fun releaseAllShowsEverything() {
         val phone = FakeBackend()
         val vault = VaultCore(phone)

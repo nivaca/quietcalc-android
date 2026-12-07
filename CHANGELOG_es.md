@@ -3,6 +3,14 @@
 Los cambios de quietcalc, una calculadora que guarda una bóveda de apps
 ocultas. El código está en [GitHub](https://github.com/nivaca/quietcalc-android).
 
+## Sin publicar
+
+- Mostrar todas para actualizar, en el menú de la bóveda: para las demás
+  apps, una app oculta parece desinstalada, así que una tienda puede no
+  actualizarla. Esto muestra todas las apps de la bóveda hasta que se apague
+  la pantalla (el reloj no cuenta mientras tanto), para que la tienda las
+  actualice.
+
 ## 1.2 — 2026-12-07
 
 - Un código de recuperación: dieciséis cifras, que se muestran una vez al

@@ -106,6 +106,10 @@ In the vault:
   for the fingerprint after the PIN** switches the fingerprint on or off;
   **⋮ > Lock after…** sets the timer (off at first); **⋮ > New recovery
   code** makes a new code, and the old one stops working.
+- **⋮ > Show all for updating** shows every app of the vault until the
+  screen goes off. To other apps a hidden app looks uninstalled, so an app
+  store may not update it: use this now and then, open the store, update
+  them, and turn off the screen.
 - **⋮ > Stop being device owner** makes every app visible again and gives
   up the device owner, so that quietcalc can be uninstalled like any other
   app. Without that step, Android does not let it be uninstalled.

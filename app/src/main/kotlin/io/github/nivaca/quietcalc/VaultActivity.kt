@@ -2,7 +2,8 @@
 /*
  * La bóveda: la lista de las apps ocultas. Tocar una la muestra, oculta las
  * demás y la abre; mantenerla pulsada la saca de la bóveda o la desinstala. El
- * menú añade apps, cierra la bóveda, cambia el PIN o el código de
+ * menú añade apps, cierra la bóveda, las muestra todas para actualizarlas,
+ * cambia el PIN o el código de
  * recuperación, o renuncia a ser propietaria del dispositivo.
  * Se cierra sola en cuanto deja de verse, así que para volver hace falta el PIN.
  */
@@ -143,6 +144,7 @@ class VaultActivity : Activity() {
         val popup = PopupMenu(this, anchor)
         popup.menu.add(0, 1, 0, R.string.vault_add).isEnabled = owner
         popup.menu.add(0, 2, 1, R.string.vault_lock).isEnabled = owner
+        popup.menu.add(0, 8, 2, R.string.vault_update).isEnabled = owner && Vault.entries(this).isNotEmpty()
         popup.menu.add(0, 3, 2, R.string.vault_change_pin)
         popup.menu.add(0, 5, 3, R.string.vault_fingerprint).apply {
             isCheckable = true
@@ -160,6 +162,7 @@ class VaultActivity : Activity() {
                 5 -> toggleFingerprint()
                 6 -> confirmRecoveryCode()
                 7 -> chooseTimer()
+                8 -> confirmShowAll()
             }
             true
         }
@@ -232,6 +235,24 @@ class VaultActivity : Activity() {
         VaultService.start(this)
         startActivity(intent)
         finish()
+    }
+
+    // Todas a la vista hasta que se apague la pantalla, para que la tienda las actualice.
+    private fun confirmShowAll() {
+        AlertDialog.Builder(this)
+            .setTitle(R.string.vault_update)
+            .setMessage(R.string.update_text)
+            .setPositiveButton(R.string.update_show) { _, _ ->
+                val failed = Vault.showAll(this)
+                VaultService.start(this, updating = true)
+                val text = if (failed == 0) getString(R.string.update_shown)
+                else getString(R.string.update_failed, failed)
+                Toast.makeText(this, text, Toast.LENGTH_LONG).show()
+                // The vault itself closes: the store comes next
+                finish()
+            }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
     }
 
     private fun lockNow() {

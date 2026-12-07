@@ -89,4 +89,11 @@
     </plurals>
 
     <string name="copied">Copiado</string>
+
+    <!-- Mostrar todas las apps de la bóveda, para que una tienda las actualice -->
+    <string name="vault_update">Mostrar todas para actualizar</string>
+    <string name="update_text">Para las demás apps, una app oculta parece desinstalada, así que una tienda puede no actualizarla. Esto muestra todas las apps de la bóveda hasta que se apague la pantalla: abra su tienda y actualícelas; luego apague la pantalla, o toque la notificación, para ocultarlas de nuevo.</string>
+    <string name="update_show">Mostrarlas</string>
+    <string name="update_shown">Las apps de la bóveda se ven hasta que se apague la pantalla.</string>
+    <string name="update_failed">%d apps no se pudieron mostrar.</string>
 </resources>

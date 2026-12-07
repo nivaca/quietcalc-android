@@ -8,7 +8,7 @@ g55 5G on Android 16), where some apps had to stay out of sight and still
 work as before; the current one is 1.2. The idea of a vault behind a
 working calculator came from Calculator-Hide-Files, by Binondi Borthakur,
 which hides files; the way of hiding apps came from Hail, by aistra0528.
-Here I explain how it was made, in ten stages.
+Here I explain how it was made, in eleven stages.
 
 quietcalc is free software, under the GNU General Public License, version 3
 or later. It carries only the Kotlin standard library (Apache License 2.0);
@@ -255,10 +255,21 @@ I had also thought of moving `SHA256SUMS` and the signatures out of
 waits for a change in all of them.
 
 
+11. Updating what is hidden
+---------------------------
+
+A hidden app looks uninstalled to every other app, the stores included,
+and I could not be sure that the Play Store would update one it cannot
+see. So the vault's menu has now "Show all for updating": every app of the
+vault is shown at once, without leaving the vault, until the screen goes
+off or the notification is touched. The lock timer does not count
+meanwhile, since hiding an app in the middle of its update could break it.
+
+
 Testing
 -------
 
-There are 25 tests of the Kotlin code, run on the JVM: ten of the
+There are 26 tests of the Kotlin code, run on the JVM: ten of the
 calculator (precedence, brackets, percentages, division by zero, the
 format of the results, the refusal of malformed numbers, brackets left
 open, products without ×, the scientific keys in radians and degrees and
@@ -266,10 +277,10 @@ their errors, and which texts count as a calculation); two of the PIN
 (which texts are valid, and that the derivation depends on the PIN and the
 salt and on nothing else); three of the recovery code (its form, that
 codes do not repeat, how it is shown); three of the limit on wrong PINs;
-and seven of the vault (an app noted before it is hidden, one that cannot
+and eight of the vault (an app noted before it is hidden, one that cannot
 be hidden forgotten, the order of the list, taking out, opening one app
-while the others hide, locking with failures counted, giving up the device
-owner). Twenty tests in Python check the Zenodo
+while the others hide, showing all of them without forgetting them,
+locking with failures counted, giving up the device owner). Twenty tests in Python check the Zenodo
 tool of the release. `tools/test.sh` runs them all at once.
 
 The app was also tried in Android's emulator (Android 16, a phone of
@@ -303,6 +314,11 @@ the wait had passed; a sum was copied and pasted; the calculator was
 turned on its side and back; the letter was compared with Google's on the
 same sum; and the vault, rewritten, still read the list saved by 1.1, and
 opened, locked, took out and added apps.
+
+For the eleventh, Calendar and Google's calculator in the vault were shown
+together, stayed visible past a lock timer of one minute, and were hidden
+again when the screen went off. The Play Store itself could not be tried,
+since the emulator has no Google account.
 
 Without the texts of `LICENSES/`, the documentation and Gradle's wrapper,
 quietcalc has 63 files of its own (code, resources, texts, build files,

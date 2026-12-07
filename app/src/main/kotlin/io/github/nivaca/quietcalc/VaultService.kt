@@ -29,10 +29,16 @@ class VaultService : Service() {
         private const val CHANNEL = "quiet"
         private const val OLD_CHANNEL = "vault"
         private const val NOTIFICATION_ID = 1
+        private const val EXTRA_UPDATING = "updating"
 
-        /** Called when an app of the vault has just been shown. */
-        fun start(context: Context) {
-            context.startForegroundService(Intent(context, VaultService::class.java))
+        /**
+         * Called when an app of the vault has just been shown, or all of them
+         * (UPDATING), so that a store can update them.
+         */
+        fun start(context: Context, updating: Boolean = false) {
+            context.startForegroundService(
+                Intent(context, VaultService::class.java).putExtra(EXTRA_UPDATING, updating)
+            )
         }
 
         /** The choices of the lock timer, in minutes; 0 is never. */
@@ -75,8 +81,12 @@ class VaultService : Service() {
         }
         startForeground(NOTIFICATION_ID, notification(), ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
         handler.removeCallbacks(timeUp)
+        // Mientras se actualizan, el reloj no cuenta: ocultar una app a media
+        // instalación la estropearía. Solo el apagado de la pantalla las cierra
         val minutes = timerMinutes(this)
-        if (minutes > 0) handler.postDelayed(timeUp, minutes * 60_000L)
+        if (minutes > 0 && !intent.getBooleanExtra(EXTRA_UPDATING, false)) {
+            handler.postDelayed(timeUp, minutes * 60_000L)
+        }
         return START_STICKY
     }
 

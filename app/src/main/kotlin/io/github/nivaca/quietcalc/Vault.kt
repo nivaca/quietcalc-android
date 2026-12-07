@@ -75,6 +75,19 @@ class VaultCore(private val backend: Backend) {
         return !backend.isHidden(pkg)
     }
 
+    /**
+     * Shows every app of the vault, without forgetting them, so that a store
+     * can update them; the number still hidden.
+     */
+    fun showAll(): Int {
+        var failed = 0
+        for (pkg in backend.load().keys) {
+            backend.setHidden(pkg, false)
+            if (backend.isHidden(pkg)) failed++
+        }
+        return failed
+    }
+
     /** Shows every app again and empties the vault (before giving up device owner). */
     fun releaseAll() {
         for (pkg in backend.load().keys) backend.setHidden(pkg, false)
@@ -118,6 +131,7 @@ object Vault {
     fun forget(context: Context, pkg: String) = core(context).forget(pkg)
     fun label(context: Context, pkg: String) = core(context).label(pkg)
     fun lockAll(context: Context) = core(context).lockAll()
+    fun showAll(context: Context) = core(context).showAll()
     fun releaseAll(context: Context) = core(context).releaseAll()
 
     // Desinstala PKG; la respuesta de Android llega a UninstallReceiver.
