@@ -10,6 +10,9 @@ apps. The source is on [GitHub](https://github.com/nivaca/quietcalc-android).
   calculator and followed by =, like the PIN. The vault then asks for a new
   PIN. A vault without a code (as one made with 1.0 or 1.1) offers to make
   one.
+- A lock timer, in the vault's menu (Lock after…): an app opened from the
+  vault is hidden again after 1, 5, 10 or 30 minutes, even with the screen
+  on. It is off by default; the vault still locks when the screen goes off.
 
 ## 1.1 — 2026-12-06
 

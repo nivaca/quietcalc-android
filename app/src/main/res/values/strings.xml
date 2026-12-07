@@ -78,4 +78,12 @@
     <string name="recovery_new_confirm">Make a new recovery code? The one you have now will stop working.</string>
     <string name="recovery_offer">There is no recovery code yet. Without one, a forgotten PIN leaves the vault\'s apps hidden for good. Make one now?</string>
     <string name="recovered_text">The vault was opened with the recovery code. Choose a new PIN now: a new recovery code comes with it.</string>
+
+    <!-- The lock timer -->
+    <string name="vault_timer">Lock after…</string>
+    <string name="timer_never">Only when the screen goes off</string>
+    <plurals name="timer_minutes">
+        <item quantity="one">%d minute</item>
+        <item quantity="other">%d minutes</item>
+    </plurals>
 </resources>

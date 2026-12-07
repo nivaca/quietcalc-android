@@ -78,4 +78,13 @@
     <string name="recovery_new_confirm">¿Hacer un código de recuperación nuevo? El que tiene ahora dejará de servir.</string>
     <string name="recovery_offer">Aún no hay código de recuperación. Sin él, si olvida el PIN, las apps de la bóveda quedan ocultas para siempre. ¿Hacer uno ahora?</string>
     <string name="recovered_text">La bóveda se abrió con el código de recuperación. Elija ahora un PIN nuevo: con él viene un código de recuperación nuevo.</string>
+
+    <!-- El reloj de la bóveda -->
+    <string name="vault_timer">Cerrar tras…</string>
+    <string name="timer_never">Solo al apagar la pantalla</string>
+    <plurals name="timer_minutes">
+        <item quantity="one">%d minuto</item>
+        <item quantity="many">%d minutos</item>
+        <item quantity="other">%d minutos</item>
+    </plurals>
 </resources>

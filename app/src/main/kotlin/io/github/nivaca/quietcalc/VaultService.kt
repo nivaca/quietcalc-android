@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 /*
  * Mientras una app de la bóveda está a la vista, este servicio en primer plano
- * espera a que se apague la pantalla para volver a ocultarla. Su notificación,
- * discreta («Calculadora — Toque para cerrar»), cierra la bóveda a mano.
+ * espera a que se apague la pantalla para volver a ocultarla, o a que pase el
+ * tiempo elegido en el menú de la bóveda. Su notificación, discreta
+ * («Calculadora — Toque para cerrar»), cierra la bóveda a mano.
  */
 package io.github.nivaca.quietcalc
 
@@ -16,7 +17,9 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.ServiceInfo
+import android.os.Handler
 import android.os.IBinder
+import android.os.Looper
 
 class VaultService : Service() {
 
@@ -30,6 +33,18 @@ class VaultService : Service() {
             context.startForegroundService(Intent(context, VaultService::class.java))
         }
 
+        /** The choices of the lock timer, in minutes; 0 is never. */
+        val TIMER_CHOICES = intArrayOf(0, 1, 5, 10, 30)
+
+        // Los minutos tras los que se cierra la bóveda; 0, solo al apagar la pantalla
+        fun timerMinutes(context: Context) =
+            context.getSharedPreferences("settings", Context.MODE_PRIVATE).getInt("lock_minutes", 0)
+
+        fun setTimerMinutes(context: Context, minutes: Int) {
+            context.getSharedPreferences("settings", Context.MODE_PRIVATE).edit()
+                .putInt("lock_minutes", minutes).apply()
+        }
+
         /** Hides every app of the vault and stops the service. */
         fun lock(context: Context) {
             context.startService(Intent(context, VaultService::class.java).setAction(ACTION_LOCK))
@@ -39,6 +54,10 @@ class VaultService : Service() {
     private val screenOff = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) = lockAndStop()
     }
+
+    // El reloj de la bóveda: vuelve a contar cada vez que se abre una app
+    private val handler = Handler(Looper.getMainLooper())
+    private val timeUp = Runnable { lockAndStop() }
 
     override fun onCreate() {
         super.onCreate()
@@ -53,10 +72,14 @@ class VaultService : Service() {
             return START_NOT_STICKY
         }
         startForeground(NOTIFICATION_ID, notification(), ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
+        handler.removeCallbacks(timeUp)
+        val minutes = timerMinutes(this)
+        if (minutes > 0) handler.postDelayed(timeUp, minutes * 60_000L)
         return START_STICKY
     }
 
     private fun lockAndStop() {
+        handler.removeCallbacks(timeUp)
         Vault.lockAll(this)
         stopForeground(STOP_FOREGROUND_REMOVE)
         stopSelf()
@@ -83,6 +106,7 @@ class VaultService : Service() {
     }
 
     override fun onDestroy() {
+        handler.removeCallbacks(timeUp)
         unregisterReceiver(screenOff)
         super.onDestroy()
     }

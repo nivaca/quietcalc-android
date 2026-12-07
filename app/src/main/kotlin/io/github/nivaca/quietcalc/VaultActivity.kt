@@ -148,8 +148,9 @@ class VaultActivity : Activity() {
             isCheckable = true
             isChecked = Fingerprint.isOn(this@VaultActivity)
         }
-        popup.menu.add(0, 6, 4, R.string.vault_recovery)
-        popup.menu.add(0, 4, 5, R.string.vault_release).isEnabled = owner
+        popup.menu.add(0, 7, 4, R.string.vault_timer).isEnabled = owner
+        popup.menu.add(0, 6, 5, R.string.vault_recovery)
+        popup.menu.add(0, 4, 6, R.string.vault_release).isEnabled = owner
         popup.setOnMenuItemClickListener { item ->
             when (item.itemId) {
                 1 -> chooseApp()
@@ -158,6 +159,7 @@ class VaultActivity : Activity() {
                 4 -> confirmRelease()
                 5 -> toggleFingerprint()
                 6 -> confirmRecoveryCode()
+                7 -> chooseTimer()
             }
             true
         }
@@ -182,6 +184,24 @@ class VaultActivity : Activity() {
                 }
             }
         }
+    }
+
+    // Tras cuántos minutos se cierra la bóveda, además de al apagar la pantalla.
+    private fun chooseTimer() {
+        val choices = VaultService.TIMER_CHOICES
+        val names = choices.map {
+            if (it == 0) getString(R.string.timer_never)
+            else resources.getQuantityString(R.plurals.timer_minutes, it, it)
+        }.toTypedArray()
+        AlertDialog.Builder(this)
+            .setTitle(R.string.vault_timer)
+            .setSingleChoiceItems(names, choices.indexOf(VaultService.timerMinutes(this))) { dialog, which ->
+                // Counts from the next app opened
+                VaultService.setTimerMinutes(this, choices[which])
+                dialog.dismiss()
+            }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
     }
 
     // A new code makes the old one useless: ask first, if there is one.
