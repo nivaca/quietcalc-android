@@ -254,6 +254,9 @@ En la bóveda:
   recuperación nuevos se muestran pero no se guardan, y dejar de ser
   propietaria dice que falló. Los dos PIN nunca pueden ser iguales. La
   misma opción lo cambia o lo quita.
+- **⋮ > Ayuda** resume, dentro de la app, cómo funciona la bóveda y los
+  riesgos de más abajo. Antes del primer PIN, una pantalla breve recuerda
+  además los tres que más importan.
 - **⋮ > Dejar de ser propietaria del dispositivo** hace visibles de nuevo
   todas las apps y renuncia a ese papel, para que quietcalc pueda
   desinstalarse como cualquier otra app. Sin ese paso, Android no deja

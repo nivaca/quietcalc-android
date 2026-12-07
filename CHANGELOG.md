@@ -12,6 +12,11 @@ apps. The source is on [GitHub](https://github.com/nivaca/quietcalc-android).
   forgotten PIN and code, hidden apps that do not run or update, the notice
   of a managed phone, what an expert can still see, and how to remove
   quietcalc. The store texts point to them.
+- Help in the vault's menu (also in the decoy's): how the vault works and
+  its risks, in a window over the vault, with a link to the full guide.
+  Before the first PIN, a short screen reminds of the three risks that
+  matter most: the recovery code, hidden apps that do not run, and what an
+  expert can still see.
 
 ## 1.4 — 2026-12-07
 

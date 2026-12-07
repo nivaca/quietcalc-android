@@ -8,7 +8,7 @@ g55 5G on Android 16), where some apps had to stay out of sight and still
 work as before; the current one is 1.4. The idea of a vault behind a
 working calculator came from Calculator-Hide-Files, by Binondi Borthakur,
 which hides files; the way of hiding apps came from Hail, by aistra0528.
-Here I explain how it was made, in thirteen stages.
+Here I explain how it was made, in fourteen stages.
 
 quietcalc is free software, under the GNU General Public License, version 3
 or later. It carries only the Kotlin standard library (Apache License 2.0);
@@ -316,6 +316,27 @@ that the PIN and the decoy could be tested with a store in memory. The
 keys on the phone are the same.
 
 
+14. Telling the risks
+---------------------
+
+quietcalc asks a lot of whoever sets it up: every account and every
+profile removed for a while, a role that Android does not let go of
+easily, and a vault that, without the PIN or the code, only a factory
+reset opens. The README said little of this. Its setup became ten steps,
+in the order that matters, with what got in my own way on the phone: an
+app that adds its account again, the accounts a maker puts there and
+Settings cannot remove, and the meaning of each error of adb. A new
+section on the risks comes before it: what the device owner may do, the
+apps that do not run or update while hidden, the notice of a managed
+phone, what an expert still sees, and how to remove the app.
+
+The app itself now says the same, in short. A Help item in the vault's
+menu opens a scrolling window over the vault, so that reading it does not
+close the vault, and a smaller one comes before the first PIN with the
+three risks that matter most there. Help is also in the decoy's menu,
+since the real one has it.
+
+
 Testing
 -------
 
@@ -390,6 +411,12 @@ and quietcalc stayed device owner. Afterwards the real PIN and the decoy
 opened what they opened before, while the PINs typed in the decoy's menu,
 and the recovery code it showed, opened nothing. The PINs saved by 1.3
 were read by the new code.
+
+For the fourteenth, Help was opened from the vault and closed, back to the
+vault. To see the screen before the first PIN, the PIN's file was set
+aside for a moment; the app, started again by Android, wrote the empty
+one over it when it came back, so the emulator's PIN, code and decoy had
+to be chosen again, which went through the new screen in its real order.
 
 Without the texts of `LICENSES/`, the documentation and Gradle's wrapper,
 quietcalc has 67 files of its own (code, resources, texts, build files,

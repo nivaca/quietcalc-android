@@ -166,6 +166,7 @@ class VaultActivity : Activity() {
         popup.menu.add(0, 6, 5, R.string.vault_recovery)
         popup.menu.add(0, 9, 5, R.string.vault_decoy)
         popup.menu.add(0, 4, 6, R.string.vault_release).isEnabled = owner
+        popup.menu.add(0, 10, 7, R.string.help_title)
         popup.setOnMenuItemClickListener { item ->
             when (item.itemId) {
                 1 -> chooseApp()
@@ -177,6 +178,8 @@ class VaultActivity : Activity() {
                 7 -> chooseTimer()
                 8 -> confirmShowAll()
                 9 -> decoyPin()
+                // La ayuda es la misma en la bóveda del señuelo
+                10 -> showLongText(R.string.help_title, R.string.help_text, R.string.close)
             }
             true
         }

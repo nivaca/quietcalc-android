@@ -108,4 +108,22 @@
     <string name="setup_is_vault_pin">That is the vault\'s PIN. Choose another.</string>
     <string name="setup_is_decoy">That is the decoy PIN. Choose another.</string>
     <string name="release_failed">This app could not stop being the device owner.</string>
+
+    <!-- Help in the vault, and the risks before the first PIN -->
+    <string name="help_title">Help</string>
+    <string name="close">Close</string>
+    <string name="help_text"><![CDATA[<p><b>How it works.</b> An app in the vault stays installed, with its data, but it is hidden: it is gone from the launcher and from Settings, and it does not run. Tap it in the vault to open it; it is hidden again when the screen goes off, when you touch the notification, when the time in <i>Lock after…</i> has passed, and when the phone starts.</p>
+<p><b>While hidden, an app does not run.</b> It gets no notifications, its alarms do not ring, it does not sync and makes no backup. Do not hide an app you need to get into the phone or your accounts: messages, phone, an authenticator, a password manager.</p>
+<p><b>Updates.</b> To an app store, a hidden app looks uninstalled. Now and then use <i>Show all for updating</i>, update them in the store, and turn the screen off.</p>
+<p><b>The PIN and the recovery code.</b> The recovery code, typed in the calculator with =, opens the vault if you forget the PIN. Without both, only a factory reset opens it, and that erases the whole phone. <i>New recovery code</i> makes a new one. After five wrong PINs in a row, nothing is checked for five minutes, and nothing says so.</p>
+<p><b>The decoy PIN</b> opens the vault empty, for when someone makes you open it. Its menu looks the same, but nothing done there changes anything.</p>
+<p><b>What it does not hide.</b> With USB debugging on, a computer can list the hidden apps; keep it off. The phone may say that it is managed by an organization. Anyone who knows quietcalc knows that a calculator may be a vault, and that a vault may have a decoy. If you are in danger, your safety comes before what the phone keeps.</p>
+<p><b>Removing it.</b> First <i>Stop being device owner</i>: the apps become visible again, and the calculator can be uninstalled like any other app. Android does not let it be uninstalled before that.</p>
+<p>The full guide, with the setup step by step: <a href="https://github.com/nivaca/quietcalc-android">https://github.com/nivaca/quietcalc-android</a></p>]]></string>
+    <string name="risks_title">Before choosing the PIN</string>
+    <string name="risks_understood">I understand</string>
+    <string name="risks_text"><![CDATA[<p><b>Write down the recovery code</b> that comes after the PIN, away from the phone. Without the PIN and the code, no one can open the vault, and only a factory reset, which erases the whole phone, shows its apps again.</p>
+<p><b>A hidden app does not run</b>: no notifications, no alarms, no sync. Do not hide an app you need to get into the phone or your accounts.</p>
+<p><b>It hides apps from someone who uses the phone, not from an expert</b>: keep USB debugging off. The phone may say that it is managed.</p>
+<p>All of this, and more, is under Help in the vault\'s menu.</p>]]></string>
 </resources>

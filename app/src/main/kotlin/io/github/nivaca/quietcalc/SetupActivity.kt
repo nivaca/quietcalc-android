@@ -6,7 +6,8 @@
  * del sistema no siempre tiene el punto. Al final se muestra el código de
  * recuperación nuevo y, si el teléfono tiene una huella, se ofrece pedirla.
  * Con EXTRA_DECOY se elige en cambio el PIN señuelo, sin código ni huella.
- * Ninguno de los dos puede ser igual al otro. Con EXTRA_PRETEND (desde la
+ * Ninguno de los dos puede ser igual al otro. Antes del primer PIN se
+ * muestran los riesgos. Con EXTRA_PRETEND (desde la
  * bóveda del señuelo) todo se ve igual, pero no se guarda nada.
  */
 package io.github.nivaca.quietcalc
@@ -102,6 +103,10 @@ class SetupActivity : Activity() {
         root.addView(done, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(64))
             .apply { setMargins(dp(4), dp(8), dp(4), 0) })
         setContentView(root)
+        // Antes del primer PIN, una vez por apertura: lo que no tiene vuelta atrás
+        if (savedInstanceState == null && !decoy && !Pin.isSet(this)) {
+            showLongText(R.string.risks_title, R.string.risks_text, R.string.risks_understood)
+        }
     }
 
     private fun text(value: String, sp: Float, colour: Int) = TextView(this).apply {

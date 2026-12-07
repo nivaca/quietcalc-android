@@ -239,6 +239,9 @@ In the vault:
   recovery code is shown but not kept, and giving up the device owner
   says it failed. The two PINs can never be the same. The same item
   changes or removes it.
+- **⋮ > Help** sums up, inside the app, how the vault works and the risks
+  below. Before the first PIN, a short screen also reminds of the three
+  that matter most.
 - **⋮ > Stop being device owner** makes every app visible again and gives
   up the device owner, so that quietcalc can be uninstalled like any other
   app. Without that step, Android does not let it be uninstalled.

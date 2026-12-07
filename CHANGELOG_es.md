@@ -13,6 +13,11 @@ ocultas. El código está en [GitHub](https://github.com/nivaca/quietcalc-androi
   olvidados, las apps ocultas que no funcionan ni se actualizan, el aviso de
   teléfono administrado, lo que aún ve un experto y cómo quitar quietcalc.
   Los textos de la tienda remiten a ellos.
+- Ayuda en el menú de la bóveda (también en el del señuelo): cómo funciona
+  la bóveda y sus riesgos, en una ventana sobre la bóveda, con un enlace a
+  la guía completa. Antes del primer PIN, una pantalla breve recuerda los
+  tres riesgos que más importan: el código de recuperación, las apps ocultas
+  que no funcionan y lo que aún ve un experto.
 
 ## 1.4 — 2026-12-07
 

@@ -109,4 +109,22 @@
     <string name="setup_is_vault_pin">Ese es el PIN de la bóveda. Elija otro.</string>
     <string name="setup_is_decoy">Ese es el PIN señuelo. Elija otro.</string>
     <string name="release_failed">Esta app no pudo dejar de ser propietaria del dispositivo.</string>
+
+    <!-- La ayuda de la bóveda, y los riesgos antes del primer PIN -->
+    <string name="help_title">Ayuda</string>
+    <string name="close">Cerrar</string>
+    <string name="help_text"><![CDATA[<p><b>Cómo funciona.</b> Una app de la bóveda sigue instalada, con sus datos, pero oculta: desaparece del lanzador y de Ajustes, y no funciona. Tóquela en la bóveda para abrirla; vuelve a ocultarse al apagarse la pantalla, al tocar la notificación, cuando pasa el tiempo de <i>Cerrar tras…</i> y al arrancar el teléfono.</p>
+<p><b>Mientras está oculta, una app no funciona.</b> No recibe notificaciones, sus alarmas no suenan, no se sincroniza ni hace copias de seguridad. No oculte una app que necesite para entrar en el teléfono o en sus cuentas: la de mensajes, la de teléfono, un autenticador, un gestor de contraseñas.</p>
+<p><b>Actualizaciones.</b> Para una tienda de apps, una app oculta parece desinstalada. De vez en cuando use <i>Mostrar todas para actualizar</i>, actualícelas en la tienda y apague la pantalla.</p>
+<p><b>El PIN y el código de recuperación.</b> El código de recuperación, escrito en la calculadora con =, abre la bóveda si olvida el PIN. Sin los dos, solo la abre restablecer el teléfono a los valores de fábrica, y eso lo borra entero. <i>Código de recuperación nuevo</i> hace uno nuevo. Tras cinco PIN equivocados seguidos, nada se comprueba durante cinco minutos, y nada lo avisa.</p>
+<p><b>El PIN señuelo</b> abre la bóveda vacía, por si alguien le obliga a abrirla. Su menú se ve igual, pero nada de lo que se haga ahí cambia nada.</p>
+<p><b>Lo que no oculta.</b> Con la depuración por USB activa, un computador puede ver la lista de apps ocultas; manténgala desactivada. El teléfono puede decir que lo administra una organización. Quien conozca quietcalc sabe que una calculadora puede ser una bóveda, y que una bóveda puede tener un señuelo. Si está en peligro, su seguridad va antes que lo que guarde el teléfono.</p>
+<p><b>Quitarla.</b> Primero <i>Dejar de ser propietaria del dispositivo</i>: las apps vuelven a verse, y la calculadora se desinstala como cualquier otra app. Antes de eso, Android no deja desinstalarla.</p>
+<p>La guía completa, con la instalación paso a paso: <a href="https://github.com/nivaca/quietcalc-android">https://github.com/nivaca/quietcalc-android</a></p>]]></string>
+    <string name="risks_title">Antes de elegir el PIN</string>
+    <string name="risks_understood">Entendido</string>
+    <string name="risks_text"><![CDATA[<p><b>Anote el código de recuperación</b> que viene tras el PIN, lejos del teléfono. Sin el PIN ni el código, nadie puede abrir la bóveda, y solo restablecer el teléfono, que lo borra entero, vuelve a mostrar sus apps.</p>
+<p><b>Una app oculta no funciona</b>: ni notificaciones, ni alarmas, ni sincronización. No oculte una app que necesite para entrar en el teléfono o en sus cuentas.</p>
+<p><b>Oculta las apps de quien usa el teléfono, no de un experto</b>: mantenga desactivada la depuración por USB. El teléfono puede decir que está administrado.</p>
+<p>Todo esto, y más, está en Ayuda, en el menú de la bóveda.</p>]]></string>
 </resources>
