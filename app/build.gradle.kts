@@ -8,7 +8,13 @@ plugins {
 // La clave de firma está fuera de git, en keystore.properties (véase el
 // README).  Sin ese archivo, como en el servidor de F-Droid, que firma con
 // su propia clave, la versión release sale sin firmar.
-val keystoreFile = rootProject.file("keystore.properties")
+// It is looked for in the project, then in $QUIETCALC_KEYS, then in
+// ~/Dropbox/quietcalc-keys; storeFile is relative to the file's folder.
+val keystoreFile = listOfNotNull(
+    rootProject.file("keystore.properties"),
+    System.getenv("QUIETCALC_KEYS")?.takeIf { it.isNotBlank() }?.let { file(it).resolve("keystore.properties") },
+    file(System.getProperty("user.home")).resolve("Dropbox/quietcalc-keys/keystore.properties"),
+).firstOrNull { it.isFile } ?: rootProject.file("keystore.properties")
 val keystore = Properties().apply {
     if (keystoreFile.isFile) keystoreFile.inputStream().use { load(it) }
 }
@@ -28,7 +34,7 @@ android {
     signingConfigs {
         if (keystoreFile.isFile) {
             create("release") {
-                storeFile = rootProject.file(keystore.getProperty("storeFile"))
+                storeFile = keystoreFile.parentFile.resolve(keystore.getProperty("storeFile"))
                 storePassword = keystore.getProperty("storePassword")
                 keyAlias = keystore.getProperty("keyAlias")
                 keyPassword = keystore.getProperty("keyPassword")

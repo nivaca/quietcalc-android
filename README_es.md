@@ -139,9 +139,11 @@ Versiones y firmas
 
 `./gradlew assembleRelease` hace el APK de la versión, reducido con R8, y
 lo copia a `dist/quietcalc-VERSIÓN.apk`, en lugar de los anteriores. Solo
-sale firmado si existe el archivo `keystore.properties` en la raíz del
-proyecto, con las claves `storeFile`, `storePassword`, `keyAlias` y
-`keyPassword`; la clave y ese archivo no están en git.
+sale firmado si hay un archivo `keystore.properties`, con las claves
+`storeFile`, `storePassword`, `keyAlias` y `keyPassword`; se busca en la
+raíz del proyecto, luego en la carpeta que indique `$QUIETCALC_KEYS` y
+luego en `~/Dropbox/quietcalc-keys/`, y `storeFile` es relativo a la
+carpeta donde está. La clave y ese archivo no están en git.
 
 La copia de `dist/` lleva también una firma OpenPGP,
 `dist/quietcalc-VERSIÓN.apk.asc`, si gpg tiene la clave secreta del

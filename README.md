@@ -132,9 +132,11 @@ Releases and signing
 
 `./gradlew assembleRelease` makes the release APK, shrunk with R8, and
 copies it to `dist/quietcalc-VERSION.apk`, replacing the older ones there.
-It is signed only if the file `keystore.properties` exists in the root of
-the project, with the keys `storeFile`, `storePassword`, `keyAlias` and
-`keyPassword`; the key and that file are not in git. Without them, the
+It is signed only if there is a file `keystore.properties`, with the keys
+`storeFile`, `storePassword`, `keyAlias` and `keyPassword`; it is looked
+for in the root of the project, then in the folder named by
+`$QUIETCALC_KEYS`, then in `~/Dropbox/quietcalc-keys/`, and `storeFile` is
+relative to the folder where it is. The key and that file are not in git. Without them, the
 release APK comes out unsigned, as on F-Droid's build server.
 
 The copy in `dist/` is also signed with OpenPGP, as

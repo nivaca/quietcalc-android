@@ -229,7 +229,14 @@ class Release:
         for tool in ('git', 'gh', 'gpg'):
             if not shutil.which(tool):
                 sys.exit(f'release: {tool} is not installed')
-        if not os.path.isfile(os.path.join(ROOT, 'keystore.properties')):
+        # Los mismos sitios en que lo busca app/build.gradle.kts
+        places = [os.path.join(ROOT, 'keystore.properties'),
+                  os.path.join(os.path.expanduser('~'), 'Dropbox',
+                               'quietcalc-keys', 'keystore.properties')]
+        if os.environ.get('QUIETCALC_KEYS', '').strip():
+            places.insert(1, os.path.join(os.environ['QUIETCALC_KEYS'],
+                                          'keystore.properties'))
+        if not any(os.path.isfile(p) for p in places):
             sys.exit('release: there is no keystore.properties, so the APK '
                      'would not be signed (see the README)')
         self.key = signing_key()
