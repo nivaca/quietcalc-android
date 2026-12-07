@@ -68,4 +68,14 @@
     <string name="fingerprint_on">The vault will also ask for your fingerprint.</string>
     <string name="fingerprint_off">The PIN alone opens the vault again.</string>
     <string name="fingerprint_none">This phone has no fingerprint set up. Add one in the phone\'s settings first.</string>
+
+    <!-- The recovery code -->
+    <string name="recovery_title">Recovery code</string>
+    <string name="recovery_text">Write this code down and keep it somewhere safe, away from the phone. If you forget the PIN, type it in the calculator and press = to open the vault. It is shown only now.</string>
+    <string name="recovery_written">I have written it down</string>
+    <string name="vault_recovery">New recovery code</string>
+    <string name="recovery_new">Make a new one</string>
+    <string name="recovery_new_confirm">Make a new recovery code? The one you have now will stop working.</string>
+    <string name="recovery_offer">There is no recovery code yet. Without one, a forgotten PIN leaves the vault\'s apps hidden for good. Make one now?</string>
+    <string name="recovered_text">The vault was opened with the recovery code. Choose a new PIN now: a new recovery code comes with it.</string>
 </resources>

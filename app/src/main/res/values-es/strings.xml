@@ -68,4 +68,14 @@
     <string name="fingerprint_on">La bóveda pedirá también su huella.</string>
     <string name="fingerprint_off">El PIN solo vuelve a abrir la bóveda.</string>
     <string name="fingerprint_none">Este teléfono no tiene ninguna huella. Añada una antes en los ajustes del teléfono.</string>
+
+    <!-- El código de recuperación -->
+    <string name="recovery_title">Código de recuperación</string>
+    <string name="recovery_text">Anote este código y guárdelo en un sitio seguro, lejos del teléfono. Si olvida el PIN, escríbalo en la calculadora y pulse = para abrir la bóveda. Solo se muestra ahora.</string>
+    <string name="recovery_written">Ya lo anoté</string>
+    <string name="vault_recovery">Código de recuperación nuevo</string>
+    <string name="recovery_new">Hacer uno nuevo</string>
+    <string name="recovery_new_confirm">¿Hacer un código de recuperación nuevo? El que tiene ahora dejará de servir.</string>
+    <string name="recovery_offer">Aún no hay código de recuperación. Sin él, si olvida el PIN, las apps de la bóveda quedan ocultas para siempre. ¿Hacer uno ahora?</string>
+    <string name="recovered_text">La bóveda se abrió con el código de recuperación. Elija ahora un PIN nuevo: con él viene un código de recuperación nuevo.</string>
 </resources>

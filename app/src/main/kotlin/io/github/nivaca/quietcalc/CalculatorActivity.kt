@@ -354,24 +354,27 @@ class CalculatorActivity : Activity() {
 
     private fun equals() {
         val typed = expression
-        // Solo cifras y puntos pueden ser el PIN; lo demás se calcula sin más
-        if (!Pin.isValid(typed)) { compute(typed); return }
+        // Solo cifras y puntos pueden ser el PIN (o el código de recuperación);
+        // lo demás se calcula sin más
+        if (!Pin.isValid(typed) && !Recovery.looksLike(typed)) { compute(typed); return }
         worker.execute {
-            val ok = Pin.check(this, typed)
-            runOnUiThread { if (ok) unlock() else compute(typed) }
+            val pin = Pin.check(this, typed)
+            val recovered = !pin && Recovery.check(this, typed)
+            val ok = pin || recovered
+            runOnUiThread { if (ok) unlock(recovered) else compute(typed) }
         }
     }
 
-    // El PIN es bueno: la huella, si se pidió, y luego la bóveda.
-    private fun unlock() {
+    // El PIN (o el código) es bueno: la huella, si se pidió, y luego la bóveda.
+    private fun unlock(recovered: Boolean) {
         clearAll()
-        if (!Fingerprint.needed(this)) { openVault(); return }
-        Fingerprint.ask(this) { given -> if (given) openVault() }
+        if (!Fingerprint.needed(this)) { openVault(recovered); return }
+        Fingerprint.ask(this) { given -> if (given) openVault(recovered) }
     }
 
-    private fun openVault() {
+    private fun openVault(recovered: Boolean) {
         unlocked = true
-        startActivity(Intent(this, VaultActivity::class.java))
+        startActivity(Intent(this, VaultActivity::class.java).putExtra(VaultActivity.EXTRA_RECOVERED, recovered))
     }
 
     private fun compute(text: String) {

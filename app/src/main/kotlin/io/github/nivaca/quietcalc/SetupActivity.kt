@@ -3,8 +3,8 @@
  * Elegir el PIN de la bóveda: la primera vez, desde la calculadora, y después
  * desde la bóveda misma (que ya pidió el PIN anterior para abrirse). El PIN
  * se escribe dos veces con un teclado propio, como el de la calculadora: el
- * del sistema no siempre tiene el punto. Al final, si el teléfono tiene una
- * huella, se ofrece pedirla también.
+ * del sistema no siempre tiene el punto. Al final se muestra el código de
+ * recuperación nuevo y, si el teléfono tiene una huella, se ofrece pedirla.
  */
 package io.github.nivaca.quietcalc
 
@@ -135,12 +135,14 @@ class SetupActivity : Activity() {
 
     private fun save(pin: String) {
         done.isEnabled = false
-        // La derivación tarda: fuera del hilo de la ventana
+        // La derivación tarda: fuera del hilo de la ventana. Cada PIN nuevo
+        // trae un código de recuperación nuevo, que se muestra una vez
         worker.execute {
             Pin.save(this, pin)
+            val code = Recovery.create(this)
             runOnUiThread {
                 Toast.makeText(this, R.string.setup_saved, Toast.LENGTH_SHORT).show()
-                offerFingerprint()
+                showRecoveryCode(code) { offerFingerprint() }
             }
         }
     }

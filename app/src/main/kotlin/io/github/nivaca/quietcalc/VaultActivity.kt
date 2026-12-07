@@ -2,8 +2,8 @@
 /*
  * La bóveda: la lista de las apps ocultas. Tocar una la muestra, oculta las
  * demás y la abre; mantenerla pulsada la saca de la bóveda o la desinstala. El
- * menú añade apps, cierra la bóveda, cambia el PIN o renuncia a ser
- * propietaria del dispositivo.
+ * menú añade apps, cierra la bóveda, cambia el PIN o el código de
+ * recuperación, o renuncia a ser propietaria del dispositivo.
  * Se cierra sola en cuanto deja de verse, así que para volver hace falta el PIN.
  */
 package io.github.nivaca.quietcalc
@@ -30,6 +30,11 @@ import android.widget.TextView
 import android.widget.Toast
 
 class VaultActivity : Activity() {
+
+    companion object {
+        /** Set when the vault was opened with the recovery code, not the PIN. */
+        const val EXTRA_RECOVERED = "recovered"
+    }
 
     private lateinit var list: ListView
     private lateinit var message: TextView
@@ -83,6 +88,24 @@ class VaultActivity : Activity() {
             requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1)
         }
         refresh()
+        when {
+            // Opened with the recovery code: a new PIN, now
+            savedInstanceState == null && intent.getBooleanExtra(EXTRA_RECOVERED, false) ->
+                AlertDialog.Builder(this)
+                    .setMessage(R.string.recovered_text)
+                    .setPositiveButton(R.string.vault_change_pin) { _, _ ->
+                        startActivity(Intent(this, SetupActivity::class.java))
+                    }
+                    .setNegativeButton(R.string.cancel, null)
+                    .show()
+            // De la 1.1 o antes: aún no hay código, se ofrece uno
+            savedInstanceState == null && !Recovery.isSet(this) ->
+                AlertDialog.Builder(this)
+                    .setMessage(R.string.recovery_offer)
+                    .setPositiveButton(R.string.yes) { _, _ -> newRecoveryCode() }
+                    .setNegativeButton(R.string.no, null)
+                    .show()
+        }
     }
 
     // UninstallReceiver avisa cuando cambia la lista
@@ -125,7 +148,8 @@ class VaultActivity : Activity() {
             isCheckable = true
             isChecked = Fingerprint.isOn(this@VaultActivity)
         }
-        popup.menu.add(0, 4, 4, R.string.vault_release).isEnabled = owner
+        popup.menu.add(0, 6, 4, R.string.vault_recovery)
+        popup.menu.add(0, 4, 5, R.string.vault_release).isEnabled = owner
         popup.setOnMenuItemClickListener { item ->
             when (item.itemId) {
                 1 -> chooseApp()
@@ -133,6 +157,7 @@ class VaultActivity : Activity() {
                 3 -> startActivity(Intent(this, SetupActivity::class.java))
                 4 -> confirmRelease()
                 5 -> toggleFingerprint()
+                6 -> confirmRecoveryCode()
             }
             true
         }
@@ -157,6 +182,24 @@ class VaultActivity : Activity() {
                 }
             }
         }
+    }
+
+    // A new code makes the old one useless: ask first, if there is one.
+    private fun confirmRecoveryCode() {
+        if (!Recovery.isSet(this)) { newRecoveryCode(); return }
+        AlertDialog.Builder(this)
+            .setMessage(R.string.recovery_new_confirm)
+            .setPositiveButton(R.string.recovery_new) { _, _ -> newRecoveryCode() }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
+    }
+
+    // PBKDF2 tarda: el código se hace fuera del hilo de la ventana.
+    private fun newRecoveryCode() {
+        Thread {
+            val code = Recovery.create(this)
+            runOnUiThread { if (!isFinishing) showRecoveryCode(code) }
+        }.start()
     }
 
     private fun open(entry: Vault.Entry) {
