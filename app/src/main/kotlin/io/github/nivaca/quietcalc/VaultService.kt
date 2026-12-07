@@ -25,7 +25,9 @@ class VaultService : Service() {
 
     companion object {
         private const val ACTION_LOCK = "io.github.nivaca.quietcalc.LOCK"
-        private const val CHANNEL = "vault"
+        // Un canal nuevo: la importancia de uno ya creado no se puede bajar
+        private const val CHANNEL = "quiet"
+        private const val OLD_CHANNEL = "vault"
         private const val NOTIFICATION_ID = 1
 
         /** Called when an app of the vault has just been shown. */
@@ -87,9 +89,14 @@ class VaultService : Service() {
 
     private fun notification(): Notification {
         val manager = getSystemService(NotificationManager::class.java)
-        // Importancia baja: sin sonido ni ventana emergente
+        // Importancia mínima: sin sonido y plegada en el panel. Android la sube
+        // a baja en un servicio en primer plano, cuyo icono no se puede quitar
+        manager.deleteNotificationChannel(OLD_CHANNEL)
         manager.createNotificationChannel(
-            NotificationChannel(CHANNEL, getString(R.string.notif_channel), NotificationManager.IMPORTANCE_LOW)
+            NotificationChannel(CHANNEL, getString(R.string.notif_channel), NotificationManager.IMPORTANCE_MIN).apply {
+                lockscreenVisibility = Notification.VISIBILITY_SECRET
+                setShowBadge(false)
+            }
         )
         val lockIntent = PendingIntent.getService(
             this, 0,
@@ -102,6 +109,9 @@ class VaultService : Service() {
             .setContentText(getString(R.string.notif_text))
             .setContentIntent(lockIntent)
             .setOngoing(true)
+            // Ni la hora ni nada en la pantalla de bloqueo
+            .setShowWhen(false)
+            .setVisibility(Notification.VISIBILITY_SECRET)
             .build()
     }
 

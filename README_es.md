@@ -89,8 +89,11 @@ En la bóveda:
 - **⋮ > Añadir una app** oculta una app del teléfono y la pone en la
   bóveda.
 - **Toque** una app para abrirla. Las demás siguen ocultas, y mientras está
-  abierta queda una notificación («Toque para cerrar»). Cuando se apaga la
-  pantalla, o se toca la notificación, vuelve a ocultarse.
+  abierta queda una notificación («Toque para cerrar», silenciosa y nunca en
+  la pantalla de bloqueo); Android no deja quitarle su pequeño icono en la
+  barra de estado. Cuando se apaga la pantalla,
+  cuando se toca la notificación o cuando pasa el tiempo elegido en **⋮ >
+  Cerrar tras…**, vuelve a ocultarse.
 - **Mantenga pulsada** una app para sacarla de la bóveda (vuelve a verse,
   como antes) o para desinstalarla, con sus datos.
 - **⋮ > Cerrar** lo oculta todo de una vez; **⋮ > Cambiar el PIN**; **⋮ >

@@ -43,7 +43,7 @@
     <string name="release_done">Done: the apps are visible, and this app is no longer the device owner.</string>
 
     <string name="notif_channel">Calculator</string>
-    <string name="notif_text">Tap to lock</string>
+    <string name="notif_text">Tap to close</string>
 
     <string name="next">Next</string>
     <string name="yes">Yes</string>

@@ -14,6 +14,9 @@ ocultas. El código está en [GitHub](https://github.com/nivaca/quietcalc-androi
   bóveda vuelve a ocultarse tras 1, 5, 10 o 30 minutos, aunque la pantalla
   siga encendida. Viene apagado; la bóveda sigue cerrándose al apagar la
   pantalla.
+- La notificación que se ve mientras una app está fuera de la bóveda es más
+  discreta: silenciosa, sin la hora, nunca en la pantalla de bloqueo, y dice
+  «Toque para cerrar».
 
 ## 1.1 — 2026-12-06
 

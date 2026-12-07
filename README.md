@@ -87,8 +87,11 @@ In the vault:
 
 - **⋮ > Add an app** hides an app of the phone and puts it in the vault.
 - **Tap** an app to open it. The others stay hidden, and a notification
-  ("Tap to lock") stays while it is open. When the screen goes off, or the
-  notification is touched, it is hidden again.
+  ("Tap to close", silent and never on the lock screen) stays while it is
+  open; Android does not let it go without its small icon in the status
+  bar. When the screen goes off, when the
+  notification is touched, or when the time chosen in **⋮ > Lock after…**
+  has passed, it is hidden again.
 - **Hold** an app to take it out of the vault (it is visible again, as
   before) or to uninstall it, with its data.
 - **⋮ > Lock** hides everything at once; **⋮ > Change the PIN**; **⋮ > Ask

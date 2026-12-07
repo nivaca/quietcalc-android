@@ -13,6 +13,9 @@ apps. The source is on [GitHub](https://github.com/nivaca/quietcalc-android).
 - A lock timer, in the vault's menu (Lock after…): an app opened from the
   vault is hidden again after 1, 5, 10 or 30 minutes, even with the screen
   on. It is off by default; the vault still locks when the screen goes off.
+- The notification shown while an app is out of the vault is quieter:
+  silent, without the time, never on the lock screen, and it says "Tap to
+  close" instead of "Tap to lock".
 
 ## 1.1 — 2026-12-06
 
