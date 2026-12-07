@@ -18,7 +18,7 @@ Unas cuantas decisiones lo ordenan todo. Una app se anota en la bóveda antes de
 
 ## Implementación
 
-Está escrito en Kotlin 2.2, sin código nativo, sin AndroidX y sin otra biblioteca que la estándar de Kotlin; las pantallas se construyen en código, sin archivos de diseño. Se compila con Gradle 9.9 y el complemento de Android 9.5, para la plataforma 36, desde Android 12. La app tiene unas 2440 líneas de Kotlin; sus pruebas, unas 410.
+Está escrito en Kotlin 2.2, sin código nativo, sin AndroidX y sin otra biblioteca que la estándar de Kotlin; las pantallas se construyen en código, sin archivos de diseño. Se compila con Gradle 9.9 y el complemento de Android 9.5, para la plataforma 36, desde Android 12. La app tiene unas 2650 líneas de Kotlin; sus pruebas, unas 490.
 
 ### La calculadora
 

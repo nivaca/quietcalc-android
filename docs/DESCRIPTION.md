@@ -438,7 +438,7 @@ and the vault, its menu and Help were in Spanish; switching back to the
 phone's language cleared it. Android 12 itself was not tried.
 
 Without the texts of `LICENSES/`, the documentation and Gradle's wrapper,
-quietcalc has 67 files of its own (code, resources, texts, build files,
-the store texts, tests and tools) with about 6,500 lines: 2,440 of Kotlin
-in the app, 410 in its tests and 2,200 in the tools. The font is not
+quietcalc has 77 files of its own (code, resources, texts, build files,
+the store texts, tests and tools) with about 6,850 lines: 2,650 of Kotlin
+in the app, 490 in its tests and 2,200 in the tools. The font is not
 counted.
