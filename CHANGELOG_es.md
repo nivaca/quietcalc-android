@@ -3,6 +3,25 @@
 Los cambios de quietcalc, una calculadora que guarda una bóveda de apps
 ocultas. El código está en [GitHub](https://github.com/nivaca/quietcalc-android).
 
+## Sin publicar
+
+- La calculadora tiene el aspecto de la calculadora del propio teléfono:
+  teclas redondas con los colores del teléfono (Material You), en claro o en
+  oscuro, que se vuelven cuadradas de esquinas redondas al pulsarlas; la
+  expresión grande, con su cursor, y el resultado en curso debajo; un
+  historial de las cuentas; la elección del tema.
+- Teclas científicas, bajo las flechas que hay sobre el teclado: √, π, ^, !,
+  sin, cos, tan, ln, log y e, con Inv para sus inversas y Rad/Deg para la
+  unidad de los ángulos. Un paréntesis abierto al final se da por cerrado,
+  y 2π o 3(4+1) multiplican sin ×.
+- La huella después del PIN, si se pide (en el menú de la bóveda, o al
+  elegir el PIN): un PIN correcto abre entonces la bóveda solo tras la
+  huella, o tras el bloqueo de pantalla del teléfono si la huella no se
+  puede usar.
+- El PIN se elige con un teclado propio, como el de la calculadora. El
+  teclado del teléfono no ofrecía el punto para un PIN, así que un PIN con
+  puntos no se podía escribir.
+
 ## 1.0 — 2026-12-06
 
 - La primera versión. Una calculadora (`+ − × ÷ %`, paréntesis, el

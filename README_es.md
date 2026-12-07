@@ -71,10 +71,18 @@ Anote el PIN en un lugar seguro: no hay manera de recuperarlo.
 Uso
 ---
 
-Es una calculadora: `+ − × ÷ %` y paréntesis, con el resultado a la vista
-mientras se escribe. Para abrir la bóveda, escriba el PIN y pulse `=`. Un
-PIN equivocado se calcula como cualquier otro número, así que nada delata
-que haya una bóveda.
+Es una calculadora, con el aspecto de la del propio teléfono: `+ − × ÷ %` y
+paréntesis, con el resultado a la vista mientras se escribe, un historial y
+teclas científicas bajo las flechas que hay sobre el teclado (√, π, ^, !,
+sin, cos, tan, ln, log, e; Inv y Rad/Deg). Para abrir la bóveda, escriba el
+PIN y pulse `=`. Un PIN equivocado se calcula como cualquier otro número,
+así que nada delata que haya una bóveda.
+
+La bóveda puede pedir además su huella después del PIN: active **⋮ > Pedir
+la huella después del PIN** en la bóveda (también se ofrece al elegir el
+PIN). Si la huella no se puede usar, sirve el bloqueo de pantalla del
+teléfono. Un PIN correcto seguido de una huella cancelada lo deja en la
+calculadora.
 
 En la bóveda:
 
@@ -85,7 +93,8 @@ En la bóveda:
   pantalla, o se toca la notificación, vuelve a ocultarse.
 - **Mantenga pulsada** una app para sacarla de la bóveda (vuelve a verse,
   como antes) o para desinstalarla, con sus datos.
-- **⋮ > Cerrar** lo oculta todo de una vez; **⋮ > Cambiar el PIN**.
+- **⋮ > Cerrar** lo oculta todo de una vez; **⋮ > Cambiar el PIN**; **⋮ >
+  Pedir la huella después del PIN** enciende o apaga la huella.
 - **⋮ > Dejar de ser propietaria del dispositivo** hace visibles de nuevo
   todas las apps y renuncia a ese papel, para que quietcalc pueda
   desinstalarse como cualquier otra app. Sin ese paso, Android no deja

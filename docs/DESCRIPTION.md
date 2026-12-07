@@ -8,7 +8,7 @@ g55 5G on Android 16), where some apps had to stay out of sight and still
 work as before; the current one is 1.0. The idea of a vault behind a
 working calculator came from Calculator-Hide-Files, by Binondi Borthakur,
 which hides files; the way of hiding apps came from Hail, by aistra0528.
-Here I explain how it was made, in eight stages.
+Here I explain how it was made, in nine stages.
 
 quietcalc is free software, under the GNU General Public License, version 3
 or later. It carries only the Kotlin standard library (Apache License 2.0);
@@ -163,12 +163,54 @@ the first time R8 had touched the app, and the receivers and the device
 policy are the kind of thing a shrinker may break. Nothing was broken.
 
 
+9. The phone's own calculator, and a fingerprint
+------------------------------------------------
+
+On the phone, the first thing I wanted was for the disguise to be complete:
+quietcalc had to look exactly like the calculator the phone already has,
+Google's Calculator. That app is not free, so nothing could be taken from
+it. I installed it in the emulator, looked at its screens in light and dark,
+with its scientific keys, its history and its menu, and measured its
+colours. They are not its own: they are the phone's Material You palette
+(`system_accent1`, `accent2`, `accent3`, `neutral1` and, from Android 14,
+the surface colour), which any app may use. So quietcalc's keys take the
+same roles from the same palette, and the colours came out equal to the
+pixel; on another phone, with another wallpaper, both change together.
+
+The keys are a small view of my own: a round key that becomes a rounded
+square while it is pressed, as there. The keypad is as tall as five rows of
+round keys, and the scientific rows, when opened, make all the keys
+flatter in the same space. The expression is large, with a blinking cursor
+and no keyboard, and shrinks to fit; the live result is under it, and
+after `=` the result takes its place. The five small icons are from
+Google's open Material Icons. The letters are the phone's own font, since
+Google's is not free; that is the one difference that remains.
+
+A real calculator needed what that one has: √, π, ^, !, the trigonometric
+functions in degrees or radians, ln and log, with Inv for the inverses, a
+bracket that closes itself at the end, and products without ×, as in 2π.
+The evaluator grew for them. The history keeps only calculations with an
+operation, so that a PIN, a bare number, never enters it.
+
+Two things came from the first days on the phone. The PIN could not have
+its points: the phone's keyboard shows, for a PIN field, a keypad without
+the point. The screen of the PIN now has a keypad of its own, like the
+calculator's, and does not depend on the keyboard at all. And the vault may
+now ask for the fingerprint after the PIN, with the phone's screen lock in
+its place if the fingerprint cannot be used (too many tries, a wet finger);
+it is switched on in the vault's menu, and offered when the PIN is chosen.
+Without any fingerprint or screen lock left on the phone, the PIN alone
+opens it, since otherwise the vault would stay closed for ever.
+
+
 Testing
 -------
 
-There are 7 tests of the Kotlin code, run on the JVM: five of the
+There are 12 tests of the Kotlin code, run on the JVM: ten of the
 calculator (precedence, brackets, percentages, division by zero, the
-format of the results and the refusal of malformed numbers) and two of the
+format of the results, the refusal of malformed numbers, brackets left
+open, products without ×, the scientific keys in radians and degrees and
+their errors, and which texts count as a calculation) and two of the
 PIN (which texts are valid, and that the derivation depends on the PIN and
 the salt and on nothing else). Twenty tests in Python check the Zenodo
 tool of the release. `tools/test.sh` runs them all at once.
@@ -182,10 +224,19 @@ again after a restart, an app taken out, an app uninstalled from the
 vault, the device owner given up and the app uninstalled. A PIN with
 points was set, with stray letters and signs refused by its field, and
 opened the vault. Then the same steps were done with the signed release
-APK on a clean emulator. The setup on the real phone, with its accounts
-removed and added again, is left to its owner.
+APK on a clean emulator. Then quietcalc was set up on the real phone, as
+the README says, and made device owner there.
+
+For the new look, quietcalc and Google's Calculator were shown side by side
+in the emulator with the same calculation, and their colours compared pixel
+by pixel; the scientific keys, Inv, the dark theme and the history were
+looked at the same way. A PIN with points was set on the new keypad. A
+virtual fingerprint was enrolled in the emulator: the fingerprint was
+switched on from the vault's menu; after the PIN, a wrong finger did not
+open the vault, a cancelled prompt left the calculator, and the right
+finger opened it.
 
 Without the texts of `LICENSES/`, the documentation and Gradle's wrapper,
-quietcalc has 43 files of its own (code, resources, texts, build files,
-the store texts, tests and tools) with about 3,700 lines: 990 of Kotlin in
-the app, 90 in its tests and 2,090 in the tools.
+quietcalc has 53 files of its own (code, resources, texts, build files,
+the store texts, tests and tools) with about 4,700 lines: 1,820 of Kotlin
+in the app, 150 in its tests and 2,090 in the tools.

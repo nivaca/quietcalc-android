@@ -70,9 +70,18 @@ Write the PIN down somewhere safe: there is no way to recover it.
 Using it
 --------
 
-It is a calculator: `+ − × ÷ %` and brackets, with the result shown while
-you type. To open the vault, type the PIN and press `=`. A wrong PIN is
-calculated as any other number, so nothing shows that there is a vault.
+It is a calculator, made to look like the phone's own: `+ − × ÷ %` and
+brackets, with the result shown while you type, a history, and scientific
+keys under the arrows above the keypad (√, π, ^, !, sin, cos, tan, ln, log,
+e; Inv and Rad/Deg). To open the vault, type the PIN and press `=`. A wrong
+PIN is calculated as any other number, so nothing shows that there is a
+vault.
+
+The vault can also ask for your fingerprint after the PIN: switch on
+**⋮ > Ask for the fingerprint after the PIN** in the vault (it is also
+offered when the PIN is chosen). If the fingerprint cannot be used, the
+phone's screen lock does instead. A correct PIN followed by a cancelled
+fingerprint leaves you in the calculator.
 
 In the vault:
 
@@ -82,7 +91,8 @@ In the vault:
   notification is touched, it is hidden again.
 - **Hold** an app to take it out of the vault (it is visible again, as
   before) or to uninstall it, with its data.
-- **⋮ > Lock** hides everything at once; **⋮ > Change the PIN**.
+- **⋮ > Lock** hides everything at once; **⋮ > Change the PIN**; **⋮ > Ask
+  for the fingerprint after the PIN** switches the fingerprint on or off.
 - **⋮ > Stop being device owner** makes every app visible again and gives
   up the device owner, so that quietcalc can be uninstalled like any other
   app. Without that step, Android does not let it be uninstalled.

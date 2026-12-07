@@ -5,11 +5,11 @@
 
     <string name="setup_title">The vault\'s PIN</string>
     <string name="setup_explain">Choose a PIN of 4 to 16 characters: digits, and points if you like (for example 3.1.4159). To open the vault, type it in the calculator and press =.</string>
-    <string name="setup_pin">PIN</string>
-    <string name="setup_again">The same PIN again</string>
+    <string name="setup_pin">Type a PIN</string>
+    <string name="setup_again">Type it again</string>
     <string name="save">Save</string>
     <string name="setup_invalid">The PIN must have 4 to 16 characters, digits or points, with at least one digit.</string>
-    <string name="setup_mismatch">The two PINs are not the same.</string>
+    <string name="setup_mismatch">The two PINs are not the same. Start again.</string>
     <string name="setup_saved">PIN saved.</string>
 
     <string name="vault_title">Vault</string>
@@ -44,4 +44,28 @@
 
     <string name="notif_channel">Calculator</string>
     <string name="notif_text">Tap to lock</string>
+
+    <string name="next">Next</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+
+    <!-- La calculadora: lo que dice como cualquier otra -->
+    <string name="history">History</string>
+    <string name="no_history">No history yet</string>
+    <string name="clear_history">Clear history</string>
+    <string name="more_options">More options</string>
+    <string name="expand">More keys</string>
+    <string name="backspace">Delete</string>
+    <string name="choose_theme">Choose theme</string>
+    <string name="theme_system">System default</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+
+    <!-- La huella después del PIN -->
+    <string name="fingerprint_title">Calculator</string>
+    <string name="vault_fingerprint">Ask for the fingerprint after the PIN</string>
+    <string name="fingerprint_offer">Ask also for your fingerprint after the PIN? If the fingerprint cannot be used, the phone\'s screen lock will do instead.</string>
+    <string name="fingerprint_on">The vault will also ask for your fingerprint.</string>
+    <string name="fingerprint_off">The PIN alone opens the vault again.</string>
+    <string name="fingerprint_none">This phone has no fingerprint set up. Add one in the phone\'s settings first.</string>
 </resources>

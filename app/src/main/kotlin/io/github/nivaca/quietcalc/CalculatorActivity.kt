@@ -1,116 +1,355 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 /*
- * La cara visible de la app: una calculadora corriente. Si lo que se escribe
- * antes de = es el PIN, abre la bóveda en lugar de calcular; si no, calcula.
- * La primera vez, sin PIN, pide elegirlo.
+ * La cara visible de la app: una calculadora corriente, con el aspecto de la
+ * del sistema. Si lo que se escribe antes de = es el PIN, abre la bóveda (tras
+ * la huella, si se pidió) en lugar de calcular; si no, calcula. La primera
+ * vez, sin PIN, pide elegirlo.
  */
 package io.github.nivaca.quietcalc
 
+import android.annotation.SuppressLint
 import android.app.Activity
+import android.app.UiModeManager
 import android.content.Intent
-import android.graphics.Typeface
+import android.graphics.Paint
+import android.graphics.drawable.ColorDrawable
+import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
+import android.text.InputType
+import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
-import android.widget.Button
-import android.widget.GridLayout
+import android.widget.EditText
+import android.widget.FrameLayout
+import android.widget.ImageButton
 import android.widget.LinearLayout
+import android.widget.PopupMenu
+import android.widget.ScrollView
 import android.widget.TextView
 import java.util.concurrent.Executors
 
 class CalculatorActivity : Activity() {
 
     companion object {
-        // The keys, row by row; "=" takes the whole last row
-        private val KEYS = listOf(
-            "C", "(", ")", "÷",
-            "7", "8", "9", "×",
-            "4", "5", "6", "−",
-            "1", "2", "3", "+",
-            "%", "0", ".", "⌫",
-        )
-
         // Puesto por la calculadora tras el PIN y gastado por la bóveda: solo
         // se abre una vez por PIN, aunque algo intente lanzarla de nuevo
         @Volatile
         var unlocked = false
+
+        // The keys, row by row; ⌫ is drawn with an icon
+        private val BASIC = listOf(
+            "AC", "( )", "%", "÷",
+            "7", "8", "9", "×",
+            "4", "5", "6", "−",
+            "1", "2", "3", "+",
+            "0", ".", "⌫", "=",
+        )
+        private val SCIENTIFIC = listOf(
+            "√", "π", "^", "!",
+            "Rad", "sin", "cos", "tan",
+            "Inv", "e", "ln", "log",
+        )
+        // Con Inv, estas teclas hacen lo contrario
+        private val INVERSE = mapOf(
+            "√" to "x²", "sin" to "sin⁻¹", "cos" to "cos⁻¹", "tan" to "tan⁻¹",
+            "ln" to "eˣ", "log" to "10ˣ",
+        )
+        private const val OPERATORS = "+−×÷^"
+        // Expression text sizes, in sp: the largest, and the smallest before scrolling
+        private const val BIG = 72f
+        private const val SMALL = 40f
     }
 
-    private lateinit var display: TextView
+    private lateinit var palette: Palette
+    private lateinit var display: EditText
     private lateinit var preview: TextView
+    private lateinit var grid: KeyGrid
+    private lateinit var expand: ImageButton
+    private lateinit var historyPanel: ScrollView
+    private val keys = mutableMapOf<String, Key>()
+    private val scientific = mutableListOf<Key>()
+
     private var expression = ""
+    // After =, the display shows a result: a digit starts a new calculation
+    private var showingResult = false
+    private var degrees = true
+    private var inverse = false
     // PBKDF2 is slow on purpose: the PIN is checked off the main thread
     private val worker = Executors.newSingleThreadExecutor()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        palette = Palette(this)
+        window.setBackgroundDrawable(ColorDrawable(palette.background))
+        darkBarIcons(!palette.dark)
         setContentView(buildUi())
+        // Lo escrito sobrevive al giro del teléfono
+        savedInstanceState?.let {
+            expression = it.getString("expression", "")
+            showingResult = it.getBoolean("result")
+            degrees = it.getBoolean("degrees", true)
+            showScientific(it.getBoolean("scientific"))
+        }
+        update()
         // Sin PIN todavía: lo primero es elegirlo
         if (!Pin.isSet(this)) startActivity(Intent(this, SetupActivity::class.java))
     }
 
+    override fun onSaveInstanceState(state: Bundle) {
+        super.onSaveInstanceState(state)
+        state.putString("expression", expression)
+        state.putBoolean("result", showingResult)
+        state.putBoolean("degrees", degrees)
+        state.putBoolean("scientific", scientific.first().visibility == View.VISIBLE)
+    }
+
+    // La ventana -----------------------------------------------------------
+
     private fun buildUi(): View {
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            padForSystemBars(dp(16))
+            setBackgroundColor(palette.background)
+            padForSystemBars(0)
         }
-        display = TextView(this).apply {
-            textSize = 40f
-            gravity = Gravity.END
-            maxLines = 2
-            text = "0"
-        }
-        preview = TextView(this).apply {
-            textSize = 22f
-            gravity = Gravity.END
-            alpha = 0.6f
-        }
-        root.addView(display, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f))
-        root.addView(preview, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
 
-        // Cuatro columnas iguales; las filas reparten el alto
-        val grid = GridLayout(this).apply { columnCount = 4 }
-        val rows = KEYS.size / 4 + 1
-        KEYS.forEachIndexed { index, key ->
-            grid.addView(key(key), cell(index / 4, index % 4, 1))
+        // Arriba, el historial a la izquierda y el menú a la derecha
+        val bar = FrameLayout(this)
+        bar.addView(iconButton(R.drawable.ic_history, R.string.history) { toggleHistory() },
+            FrameLayout.LayoutParams(dp(56), dp(56), Gravity.START or Gravity.CENTER_VERTICAL)
+                .apply { marginStart = dp(4) })
+        val more = iconButton(R.drawable.ic_more, R.string.more_options) {}
+        more.setOnClickListener { showMenu(it) }
+        bar.addView(more, FrameLayout.LayoutParams(dp(56), dp(56), Gravity.END or Gravity.CENTER_VERTICAL)
+            .apply { marginEnd = dp(4) })
+        root.addView(bar, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(64)))
+
+        // The display: the expression, the live result, the key to expand
+        val screen = FrameLayout(this)
+        val column = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(16), dp(8), dp(24), 0)
         }
-        grid.addView(key("="), cell(rows - 1, 0, 4))
-        root.addView(grid, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 2f))
+        display = expressionField()
+        column.addView(display, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT,
+            LinearLayout.LayoutParams.WRAP_CONTENT))
+        preview = TextView(this).apply {
+            textSize = 36f
+            typeface = Palette.font
+            gravity = Gravity.END
+            setTextColor(palette.result)
+            setPadding(0, dp(8), 0, 0)
+        }
+        column.addView(preview, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT,
+            LinearLayout.LayoutParams.WRAP_CONTENT))
+        screen.addView(column, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT,
+            FrameLayout.LayoutParams.MATCH_PARENT))
+        expand = iconButton(R.drawable.ic_unfold_more, R.string.expand) {
+            showScientific(scientific.first().visibility != View.VISIBLE)
+        }
+        screen.addView(expand, FrameLayout.LayoutParams(dp(56), dp(56), Gravity.START or Gravity.BOTTOM)
+            .apply { marginStart = dp(8) })
+        historyPanel = ScrollView(this).apply {
+            visibility = View.GONE
+            setBackgroundColor(palette.panel)
+        }
+        screen.addView(historyPanel, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT,
+            FrameLayout.LayoutParams.MATCH_PARENT))
+        root.addView(screen, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f))
+
+        // El teclado: las filas científicas, ocultas, y las de siempre
+        grid = KeyGrid(this)
+        for (label in SCIENTIFIC) {
+            val key = makeKey(label)
+            key.textSp = 26f
+            key.visibility = View.GONE
+            scientific += key
+            grid.addView(key)
+        }
+        for (label in BASIC) grid.addView(makeKey(label).apply {
+            textSp = labelSize(label)
+            // The signs of the operations, thin as on the system's calculator
+            if (label in "×÷−+=") weight = 300
+        })
+        root.addView(grid, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT,
+            LinearLayout.LayoutParams.WRAP_CONTENT).apply { bottomMargin = dp(2) })
+        paintKeys()
         return root
     }
 
-    private fun cell(row: Int, column: Int, span: Int) = GridLayout.LayoutParams(
-        GridLayout.spec(row, 1f),
-        GridLayout.spec(column, span, 1f),
-    ).apply {
-        width = 0
-        height = 0
+    // El campo de la expresión: un cursor que parpadea al final, sin teclado del sistema.
+    @SuppressLint("ClickableViewAccessibility")
+    private fun expressionField() = EditText(this).apply {
+        background = null
+        typeface = Palette.font
+        gravity = Gravity.END or Gravity.CENTER_VERTICAL
+        setTextColor(palette.text)
+        isSingleLine = true
+        inputType = InputType.TYPE_NULL or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+        showSoftInputOnFocus = false
+        textCursorDrawable = GradientDrawable().apply {
+            setColor(palette.cursor)
+            setSize(dp(2), 1)
+        }
+        // Tapping the text does not move the cursor: it stays at the end
+        setOnTouchListener { _, _ -> true }
+        setTextSize(TypedValue.COMPLEX_UNIT_SP, BIG)
+        requestFocus()
     }
 
-    private fun key(label: String) = Button(this).apply {
-        text = label
-        textSize = 24f
-        isAllCaps = false
-        if (label == "=") setTypeface(typeface, Typeface.BOLD)
-        setOnClickListener { press(label) }
+    private fun iconButton(icon: Int, description: Int, action: () -> Unit) = ImageButton(this).apply {
+        setImageResource(icon)
+        imageTintList = android.content.res.ColorStateList.valueOf(palette.icon)
+        contentDescription = getString(description)
+        // A round ripple, as on the system's icon buttons
+        val attrs = obtainStyledAttributes(intArrayOf(android.R.attr.selectableItemBackgroundBorderless))
+        background = attrs.getDrawable(0)
+        attrs.recycle()
+        setOnClickListener { action() }
     }
+
+    private fun makeKey(label: String): Key {
+        val key = if (label == "⌫") Key(this, label, getDrawable(R.drawable.ic_backspace)!!.mutate())
+        else Key(this, label)
+        if (label == "⌫") {
+            key.contentDescription = getString(R.string.backspace)
+            // Holding it down clears everything
+            key.setOnLongClickListener { clearAll(); true }
+        }
+        key.setOnClickListener { press(key.label) }
+        keys[label] = key
+        return key
+    }
+
+    // Los colores de cada tecla, según su papel (Inv, encendida, va como AC).
+    private fun paintKeys() {
+        for ((label, key) in keys) {
+            when {
+                label == "AC" || (label == "Inv" && inverse) -> key.colours(palette.strong, palette.onStrong)
+                label == "=" -> key.colours(palette.equals, palette.onEquals)
+                label.length == 1 && (label[0].isDigit() || label == "." || label == "⌫") ->
+                    key.colours(palette.digit, palette.onDigit)
+                else -> key.colours(palette.operation, palette.onOperation)
+            }
+        }
+    }
+
+    private fun showScientific(on: Boolean) {
+        for (key in scientific) key.visibility = if (on) View.VISIBLE else View.GONE
+        grid.rows = if (on) 8 else 5
+        // Flatter keys take a smaller label
+        for (label in BASIC) keys[label]?.textSp = labelSize(label) * if (on) 0.72f else 1f
+        expand.setImageResource(if (on) R.drawable.ic_unfold_less else R.drawable.ic_unfold_more)
+    }
+
+    // Los signos de las operaciones, finos en esta letra, van más grandes.
+    private fun labelSize(label: String) = when (label) {
+        "×", "÷", "−", "+", "=" -> 58f
+        "AC", "( )" -> 40f
+        else -> 46f
+    }
+
+    // Las teclas -------------------------------------------------------------
 
     private fun press(key: String) {
+        historyPanel.visibility = View.GONE
         when (key) {
-            "C" -> expression = ""
-            "⌫" -> expression = expression.dropLast(1)
+            "AC" -> { clearAll(); return }
+            "⌫" -> backspace()
             "=" -> { equals(); return }
-            else -> expression += key
+            "( )" -> append(bracket())
+            "Rad", "Deg" -> {
+                degrees = !degrees
+                keys["Rad"]?.label = if (degrees) "Rad" else "Deg"
+            }
+            "Inv" -> {
+                inverse = !inverse
+                for ((plain, inv) in INVERSE) keys[plain]?.label = if (inverse) inv else plain
+                paintKeys()
+            }
+            "sin", "cos", "tan", "ln", "log", "sin⁻¹", "cos⁻¹", "tan⁻¹" -> start("$key(")
+            "eˣ" -> start("e^")
+            "10ˣ" -> start("10^")
+            "x²" -> append("^2")
+            "√", "π", "e" -> start(key)
+            else -> if (key[0].isDigit() || key == ".") start(key) else operator(key)
         }
         update()
     }
 
+    // What begins a number or a term: after a result, a new calculation.
+    private fun start(text: String) {
+        if (showingResult) { expression = ""; showingResult = false }
+        expression += text
+    }
+
+    private fun append(text: String) {
+        showingResult = false
+        expression += text
+    }
+
+    // An operator after another replaces it; a minus may follow × ÷ and ^.
+    private fun operator(op: String) {
+        showingResult = false
+        val last = expression.lastOrNull()
+        when {
+            expression.isEmpty() && op != "−" -> return
+            last != null && last in OPERATORS && !(op == "−" && last in "×÷^") ->
+                expression = expression.dropLast(1) + op
+            else -> expression += op
+        }
+    }
+
+    // ( ) abre un paréntesis, o cierra uno abierto si ya hay algo que cerrar.
+    private fun bracket(): String {
+        val open = expression.count { it == '(' } - expression.count { it == ')' }
+        val last = expression.lastOrNull()
+        val closes = open > 0 && last != null && (last.isDigit() || last in ")%!πe.")
+        return if (closes) ")" else "("
+    }
+
+    private fun backspace() {
+        showingResult = false
+        // A function goes whole, with its bracket: sin⁻¹( is one key
+        val name = listOf("sin⁻¹(", "cos⁻¹(", "tan⁻¹(", "sin(", "cos(", "tan(", "ln(", "log(")
+            .firstOrNull { expression.endsWith(it) }
+        expression = if (name != null) expression.dropLast(name.length) else expression.dropLast(1)
+    }
+
+    private fun clearAll() {
+        expression = ""
+        showingResult = false
+        historyPanel.visibility = View.GONE
+        update()
+    }
+
+    // La pantalla ------------------------------------------------------------
+
     private fun update() {
-        display.text = expression.ifEmpty { "0" }
-        // The running result, only once there is an operation to show
-        preview.text = if (expression.any { it in "+−×÷%" }) {
-            try { Evaluator.format(Evaluator.evaluate(expression)) } catch (_: Evaluator.Error) { "" }
+        display.setText(expression)
+        display.setTextColor(if (showingResult) palette.result else palette.text)
+        fit()
+        display.setSelection(expression.length)
+        // The live result, once there is an operation to show
+        preview.text = if (!showingResult && Evaluator.hasOperation(expression)) {
+            try {
+                Evaluator.format(Evaluator.evaluate(expression, degrees))
+                    .takeIf { it != expression }.orEmpty()
+            } catch (_: Evaluator.Error) { "" }
         } else ""
+    }
+
+    // El tamaño mayor que quepa en una línea; más largo, el campo se desplaza.
+    private fun fit() {
+        val room = display.width - display.paddingLeft - display.paddingRight
+        if (room <= 0) { display.post { fit() }; return }
+        val paint = Paint(display.paint)
+        var sp = BIG
+        while (sp > SMALL) {
+            paint.textSize = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, sp, resources.displayMetrics)
+            if (paint.measureText(expression) <= room) break
+            sp -= 2f
+        }
+        display.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp)
     }
 
     private fun equals() {
@@ -119,28 +358,113 @@ class CalculatorActivity : Activity() {
         if (!Pin.isValid(typed)) { compute(typed); return }
         worker.execute {
             val ok = Pin.check(this, typed)
-            runOnUiThread {
-                if (ok) {
-                    expression = ""
-                    update()
-                    unlocked = true
-                    startActivity(Intent(this, VaultActivity::class.java))
-                } else {
-                    compute(typed)
-                }
-            }
+            runOnUiThread { if (ok) unlock() else compute(typed) }
         }
     }
 
+    // El PIN es bueno: la huella, si se pidió, y luego la bóveda.
+    private fun unlock() {
+        clearAll()
+        if (!Fingerprint.needed(this)) { openVault(); return }
+        Fingerprint.ask(this) { given -> if (given) openVault() }
+    }
+
+    private fun openVault() {
+        unlocked = true
+        startActivity(Intent(this, VaultActivity::class.java))
+    }
+
     private fun compute(text: String) {
-        if (text.isEmpty()) return
+        if (text.isEmpty() || showingResult) return
         try {
-            expression = Evaluator.format(Evaluator.evaluate(text))
+            val result = Evaluator.format(Evaluator.evaluate(text, degrees))
+            History.add(this, text, result)
+            expression = result
+            showingResult = true
             update()
-            preview.text = ""
         } catch (_: Evaluator.Error) {
             preview.text = getString(R.string.error)
         }
+    }
+
+    // El historial y el menú --------------------------------------------------
+
+    private fun toggleHistory() {
+        if (historyPanel.visibility == View.VISIBLE) { historyPanel.visibility = View.GONE; return }
+        val list = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(24), dp(16), dp(24), dp(16))
+        }
+        val entries = History.entries(this)
+        if (entries.isEmpty()) {
+            list.addView(TextView(this).apply {
+                text = getString(R.string.no_history)
+                textSize = 20f
+                typeface = Palette.font
+                setTextColor(palette.icon)
+                gravity = Gravity.CENTER
+                setPadding(0, dp(48), 0, 0)
+            })
+        }
+        // Las más recientes abajo, junto a la cuenta en curso
+        for (entry in entries) {
+            val item = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                setPadding(0, dp(10), 0, dp(10))
+                setOnClickListener {
+                    // The result goes into the calculation
+                    start(entry.result)
+                    historyPanel.visibility = View.GONE
+                    update()
+                }
+            }
+            for ((text, colour) in listOf(entry.expression to palette.icon, entry.result to palette.text)) {
+                item.addView(TextView(this).apply {
+                    this.text = text
+                    textSize = 26f
+                    typeface = Palette.font
+                    gravity = Gravity.END
+                    setTextColor(colour)
+                })
+            }
+            list.addView(item)
+        }
+        historyPanel.removeAllViews()
+        historyPanel.addView(list)
+        historyPanel.visibility = View.VISIBLE
+        historyPanel.post { historyPanel.fullScroll(View.FOCUS_DOWN) }
+    }
+
+    private fun showMenu(anchor: View) {
+        val popup = PopupMenu(this, anchor)
+        popup.menu.add(0, 1, 0, R.string.clear_history)
+        popup.menu.add(0, 2, 1, R.string.choose_theme)
+        popup.setOnMenuItemClickListener { item ->
+            when (item.itemId) {
+                1 -> { History.clear(this); historyPanel.visibility = View.GONE }
+                2 -> chooseTheme()
+            }
+            true
+        }
+        popup.show()
+    }
+
+    // Claro, oscuro o como el sistema: Android lo recuerda para esta app.
+    private fun chooseTheme() {
+        val modes = intArrayOf(UiModeManager.MODE_NIGHT_AUTO, UiModeManager.MODE_NIGHT_NO, UiModeManager.MODE_NIGHT_YES)
+        val ui = getSystemService(UiModeManager::class.java)
+        // Android does not say which one this app has: it is kept here
+        val prefs = getSharedPreferences("calculator", MODE_PRIVATE)
+        val current = prefs.getInt("theme", 0)
+        android.app.AlertDialog.Builder(this)
+            .setTitle(R.string.choose_theme)
+            .setSingleChoiceItems(arrayOf(getString(R.string.theme_system), getString(R.string.theme_light),
+                getString(R.string.theme_dark)), current) { dialog, which ->
+                prefs.edit().putInt("theme", which).apply()
+                ui.setApplicationNightMode(modes[which])
+                dialog.dismiss()
+            }
+            .show()
     }
 
     override fun onDestroy() {

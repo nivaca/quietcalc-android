@@ -1,0 +1,189 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+/*
+ * Las teclas de la calculadora y sus colores. Los colores salen de la paleta
+ * del sistema (Material You, desde Android 12), la misma que usan las apps del
+ * teléfono, en claro o en oscuro. Cada tecla es redonda y, mientras se pulsa,
+ * se vuelve un cuadrado de esquinas redondas.
+ */
+package io.github.nivaca.quietcalc
+
+import android.animation.ValueAnimator
+import android.annotation.SuppressLint
+import android.content.Context
+import android.content.res.Configuration
+import android.graphics.Canvas
+import android.graphics.Paint
+import android.graphics.RectF
+import android.graphics.Typeface
+import android.graphics.drawable.Drawable
+import android.os.Build
+import android.util.TypedValue
+import android.view.HapticFeedbackConstants
+import android.view.MotionEvent
+import android.view.View
+import android.view.ViewGroup
+
+/** The colours of the calculator, light or dark as the phone is. */
+class Palette(context: Context) {
+    val dark = context.resources.configuration.uiMode and
+        Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
+    private val c = { light: Int, night: Int -> context.getColor(if (dark) night else light) }
+
+    // El fondo, el texto y los iconos; desde Android 14, el fondo es el de
+    // superficie del sistema, un punto más oscuro que el neutro más claro
+    val background = if (Build.VERSION.SDK_INT >= 34)
+        c(android.R.color.system_surface_light, android.R.color.system_surface_dark)
+    else c(android.R.color.system_neutral1_10, android.R.color.system_neutral1_900)
+    val panel = c(android.R.color.system_neutral1_50, android.R.color.system_neutral1_800)
+    val text = c(android.R.color.system_neutral1_900, android.R.color.system_neutral1_100)
+    val icon = c(android.R.color.system_neutral2_700, android.R.color.system_neutral2_200)
+    val result = c(android.R.color.system_accent3_600, android.R.color.system_accent3_200)
+    val cursor = c(android.R.color.system_accent1_600, android.R.color.system_accent1_200)
+
+    // Las cifras, en gris
+    val digit = c(android.R.color.system_neutral1_100, android.R.color.system_neutral1_800)
+    val onDigit = c(android.R.color.system_neutral1_900, android.R.color.system_neutral1_100)
+    // Operations and the scientific keys
+    val operation = c(android.R.color.system_accent2_100, android.R.color.system_accent2_700)
+    val onOperation = c(android.R.color.system_accent2_800, android.R.color.system_accent2_100)
+    // AC, and a key that is switched on (Inv)
+    val strong = c(android.R.color.system_accent1_100, android.R.color.system_accent1_700)
+    val onStrong = c(android.R.color.system_accent1_700, android.R.color.system_accent1_100)
+    // =
+    val equals = c(android.R.color.system_accent3_600, android.R.color.system_accent3_200)
+    val onEquals = c(android.R.color.system_accent3_0, android.R.color.system_accent3_800)
+
+    companion object {
+        // The phone's own rounded font when it has it; else the default one
+        val font: Typeface = Typeface.create("google-sans", Typeface.NORMAL)
+        // A weight of the same letter: 300 is light, 400 regular
+        fun weight(w: Int): Typeface = Typeface.create(font, w, false)
+    }
+}
+
+/** A key: its label (or an icon), drawn on a coloured, rounded background. */
+@SuppressLint("ViewConstructor")
+class Key(context: Context, label: String, val icon: Drawable? = null) : View(context) {
+    var label: String = label
+        set(value) { field = value; contentDescription = value; invalidate() }
+
+    private val fill = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val ink = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        textAlign = Paint.Align.CENTER
+        typeface = Palette.weight(400)
+    }
+    private val box = RectF()
+    // 1 = round; 0.56 = the rounded square of a pressed key
+    private var roundness = 1f
+    private var animator: ValueAnimator? = null
+
+    /** The weight of the label's letter: 300 light, 400 regular. */
+    var weight = 400
+        set(value) { field = value; ink.typeface = Palette.weight(value); invalidate() }
+
+    /** The size of the label, in sp. */
+    var textSp = 32f
+        set(value) { field = value; invalidate() }
+
+    init {
+        contentDescription = label
+        isClickable = true
+        isFocusable = true
+    }
+
+    fun colours(background: Int, foreground: Int) {
+        fill.color = background
+        ink.color = foreground
+        icon?.setTint(foreground)
+        invalidate()
+    }
+
+    override fun onDraw(canvas: Canvas) {
+        box.set(0f, 0f, width.toFloat(), height.toFloat())
+        val radius = minOf(width, height) / 2f * roundness
+        canvas.drawRoundRect(box, radius, radius, fill)
+        if (icon != null) {
+            // El icono, centrado, del tamaño de una cifra
+            val size = (px(textSp) * 0.95f).toInt()
+            val left = (width - size) / 2
+            val top = (height - size) / 2
+            icon.setBounds(left, top, left + size, top + size)
+            icon.draw(canvas)
+        } else {
+            ink.textSize = px(textSp)
+            // Centred on the height of the letters, not on the line
+            val y = height / 2f - (ink.descent() + ink.ascent()) / 2
+            canvas.drawText(label, width / 2f, y, ink)
+        }
+    }
+
+    @SuppressLint("ClickableViewAccessibility")
+    override fun onTouchEvent(event: MotionEvent): Boolean {
+        when (event.actionMasked) {
+            MotionEvent.ACTION_DOWN -> {
+                morph(0.56f)
+                performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
+            }
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> morph(1f)
+        }
+        return super.onTouchEvent(event)
+    }
+
+    private fun px(sp: Float) =
+        TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, sp, resources.displayMetrics)
+
+    // De redonda a cuadrada y de vuelta, en un instante
+    private fun morph(to: Float) {
+        animator?.cancel()
+        animator = ValueAnimator.ofFloat(roundness, to).apply {
+            duration = 120
+            addUpdateListener { roundness = it.animatedValue as Float; invalidate() }
+            start()
+        }
+    }
+}
+
+/**
+ * The keypad: rows of four keys. It is as tall as five rows of round keys;
+ * with more rows, as with the scientific ones, the keys become flatter.
+ */
+class KeyGrid(context: Context) : ViewGroup(context) {
+    var rows = 5
+        set(value) { field = value; requestLayout() }
+    // Como cuántas filas de teclas redondas es de alta
+    var tallAs = 5
+        set(value) { field = value; requestLayout() }
+
+    private val gap = context.dp(4)
+    private val edge = context.dp(4)
+
+    // El ancho de una tecla, y el alto de la cuadrícula de cinco filas redondas
+    private fun keyWidth(width: Int) = (width - 2 * edge - 3 * gap) / 4
+
+    override fun onMeasure(widthSpec: Int, heightSpec: Int) {
+        val width = MeasureSpec.getSize(widthSpec)
+        var height = tallAs * keyWidth(width) + (tallAs - 1) * gap + 2 * edge
+        // Landscape, or a short screen: never more than what is given
+        if (MeasureSpec.getMode(heightSpec) != MeasureSpec.UNSPECIFIED)
+            height = minOf(height, MeasureSpec.getSize(heightSpec))
+        setMeasuredDimension(width, height)
+    }
+
+    override fun onLayout(changed: Boolean, l: Int, t: Int, r: Int, b: Int) {
+        val w = keyWidth(r - l)
+        val h = (b - t - 2 * edge - (rows - 1) * gap) / rows
+        var index = 0
+        for (i in 0 until childCount) {
+            val child = getChildAt(i)
+            if (child.visibility == GONE) continue
+            val row = index / 4
+            val column = index % 4
+            val x = edge + column * (w + gap)
+            val y = edge + row * (h + gap)
+            child.measure(MeasureSpec.makeMeasureSpec(w, MeasureSpec.EXACTLY),
+                MeasureSpec.makeMeasureSpec(h, MeasureSpec.EXACTLY))
+            child.layout(x, y, x + w, y + h)
+            index++
+        }
+    }
+}

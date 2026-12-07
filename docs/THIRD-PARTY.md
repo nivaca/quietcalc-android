@@ -17,7 +17,13 @@ What the APK carries
 |---|---|---|---|---|
 | [Kotlin standard library](https://kotlinlang.org) | 2.2.10 | Apache-2.0 | © JetBrains s.r.o. and Kotlin contributors | The language of the app |
 
-The Apache License 2.0 allows its use in a program under the GPL 3. Its full
+Five small icons of the calculator (the history, the menu, the two arrows
+of the scientific keys and the delete key) are drawings of
+[Material Icons](https://github.com/google/material-design-icons), by
+Google, under the Apache License 2.0: their outlines were copied into
+`app/src/main/res/drawable/`.
+
+The Apache License 2.0 allows the use of both in a program under the GPL 3. Its full
 text, and that of the GPL, are in [`LICENSES/`](../LICENSES). Everything
 else the app uses (the device policy that hides the apps, the key
 derivation of the PIN, the window) is part of Android.
@@ -27,6 +33,13 @@ What it learnt from other projects
 ----------------------------------
 
 No code of these projects was copied into quietcalc.
+
+The look of the calculator follows that of Google's Calculator, the
+calculator of many Android phones, which is not free software. It was
+studied only from its screens, in an emulator: the layout, the shapes and
+the colours of the phone's palette that it uses. Nothing of it (code,
+images, layouts, its font) is in quietcalc, whose screens are drawn by its
+own code with the system's colours and font.
 
 | Project | Author | Licence | What was taken |
 |---|---|---|---|

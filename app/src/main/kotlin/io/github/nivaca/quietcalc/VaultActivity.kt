@@ -121,13 +121,18 @@ class VaultActivity : Activity() {
         popup.menu.add(0, 1, 0, R.string.vault_add).isEnabled = owner
         popup.menu.add(0, 2, 1, R.string.vault_lock).isEnabled = owner
         popup.menu.add(0, 3, 2, R.string.vault_change_pin)
-        popup.menu.add(0, 4, 3, R.string.vault_release).isEnabled = owner
+        popup.menu.add(0, 5, 3, R.string.vault_fingerprint).apply {
+            isCheckable = true
+            isChecked = Fingerprint.isOn(this@VaultActivity)
+        }
+        popup.menu.add(0, 4, 4, R.string.vault_release).isEnabled = owner
         popup.setOnMenuItemClickListener { item ->
             when (item.itemId) {
                 1 -> chooseApp()
                 2 -> lockNow()
                 3 -> startActivity(Intent(this, SetupActivity::class.java))
                 4 -> confirmRelease()
+                5 -> toggleFingerprint()
             }
             true
         }
@@ -135,6 +140,24 @@ class VaultActivity : Activity() {
     }
 
     // ----- Actions -----
+
+    // Encenderla pide la huella una vez, para saber que funciona; apagarla, no.
+    private fun toggleFingerprint() {
+        when {
+            Fingerprint.isOn(this) -> {
+                Fingerprint.set(this, false)
+                Toast.makeText(this, R.string.fingerprint_off, Toast.LENGTH_SHORT).show()
+            }
+            !Fingerprint.enrolled(this) ->
+                Toast.makeText(this, R.string.fingerprint_none, Toast.LENGTH_LONG).show()
+            else -> Fingerprint.ask(this) { given ->
+                if (given) {
+                    Fingerprint.set(this, true)
+                    Toast.makeText(this, R.string.fingerprint_on, Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+    }
 
     private fun open(entry: Vault.Entry) {
         val intent = Vault.open(this, entry.pkg)

@@ -6,9 +6,11 @@
  */
 package io.github.nivaca.quietcalc
 
+import android.app.Activity
 import android.content.Context
 import android.view.View
 import android.view.WindowInsets
+import android.view.WindowInsetsController
 import android.widget.TextView
 
 fun Context.dp(value: Int) = (value * resources.displayMetrics.density).toInt()
@@ -27,4 +29,11 @@ fun Context.titleView(text: String) = TextView(this).apply {
     this.text = text
     textSize = 22f
     setPadding(0, 0, 0, dp(12))
+}
+
+// Iconos oscuros en las barras del sistema sobre un fondo claro, y claros sobre uno oscuro.
+fun Activity.darkBarIcons(on: Boolean) {
+    val both = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or
+        WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS
+    window.decorView.post { window.insetsController?.setSystemBarsAppearance(if (on) both else 0, both) }
 }

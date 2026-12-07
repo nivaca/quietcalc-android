@@ -3,6 +3,23 @@
 All notable changes to quietcalc, a calculator that keeps a vault of hidden
 apps. The source is on [GitHub](https://github.com/nivaca/quietcalc-android).
 
+## Unreleased
+
+- The calculator looks like the phone's own calculator app: round keys in
+  the colours of the phone (Material You), light or dark, which turn into
+  rounded squares while pressed; a large expression with its cursor and the
+  live result under it; a history of the calculations; a choice of theme.
+- Scientific keys, under the arrows above the keypad: √, π, ^, !, sin, cos,
+  tan, ln, log and e, with Inv for their inverses and Rad/Deg for the unit
+  of angles. A bracket left open at the end counts as closed, and 2π or
+  3(4+1) multiply without ×.
+- The fingerprint after the PIN, if asked for (in the vault's menu, or when
+  the PIN is chosen): a correct PIN then opens the vault only after the
+  fingerprint, or the phone's screen lock if the fingerprint cannot be used.
+- The PIN is chosen with a keypad of its own, like the calculator's. The
+  phone's keyboard offered no point for a PIN, so a PIN with points could
+  not be typed.
+
 ## 1.0 — 2026-12-06
 
 - The first version. A calculator (`+ − × ÷ %`, brackets, the result shown

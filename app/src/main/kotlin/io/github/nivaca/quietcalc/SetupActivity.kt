@@ -1,18 +1,20 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 /*
  * Elegir el PIN de la bóveda: la primera vez, desde la calculadora, y después
- * desde la bóveda misma (que ya pidió el PIN anterior para abrirse).
+ * desde la bóveda misma (que ya pidió el PIN anterior para abrirse). El PIN
+ * se escribe dos veces con un teclado propio, como el de la calculadora: el
+ * del sistema no siempre tiene el punto. Al final, si el teléfono tiene una
+ * huella, se ofrece pedirla también.
  */
 package io.github.nivaca.quietcalc
 
 import android.app.Activity
+import android.app.AlertDialog
+import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
-import android.text.InputType
-import android.text.method.DigitsKeyListener
-import android.text.method.PasswordTransformationMethod
+import android.view.Gravity
+import android.view.View
 import android.view.WindowManager
-import android.widget.Button
-import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
@@ -21,60 +23,146 @@ import java.util.concurrent.Executors
 class SetupActivity : Activity() {
 
     private val worker = Executors.newSingleThreadExecutor()
+    private lateinit var palette: Palette
+    private lateinit var prompt: TextView
+    private lateinit var dots: TextView
+    private lateinit var message: TextView
+    private lateinit var done: Key
+
+    private var typed = ""
+    // The first PIN, while it is typed again; null before that
+    private var first: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // No screenshots, and nothing in the recent apps' preview
         window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        palette = Palette(this)
+        window.setBackgroundDrawable(ColorDrawable(palette.background))
+        darkBarIcons(!palette.dark)
 
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            padForSystemBars(dp(20))
+            setBackgroundColor(palette.background)
+            padForSystemBars(dp(16))
         }
-        root.addView(titleView(getString(R.string.setup_title)))
-        root.addView(TextView(this).apply {
-            text = getString(R.string.setup_explain)
-            textSize = 16f
+        root.addView(text(getString(R.string.setup_title), 26f, palette.text))
+        root.addView(text(getString(R.string.setup_explain), 16f, palette.icon).apply {
+            setPadding(0, dp(8), 0, 0)
         })
-        val pin = pinField(R.string.setup_pin)
-        val again = pinField(R.string.setup_again)
-        root.addView(pin)
-        root.addView(again)
-        val save = Button(this).apply { text = getString(R.string.save) }
-        root.addView(save)
-        setContentView(root)
+        // El paso, los puntos del PIN y los avisos, en el espacio de arriba
+        val middle = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER
+        }
+        prompt = text(getString(R.string.setup_pin), 20f, palette.text).apply { gravity = Gravity.CENTER }
+        dots = text("", 36f, palette.text).apply {
+            gravity = Gravity.CENTER
+            letterSpacing = 0.3f
+            setPadding(0, dp(12), 0, dp(12))
+        }
+        message = text("", 16f, palette.result).apply { gravity = Gravity.CENTER }
+        middle.addView(prompt)
+        middle.addView(dots)
+        middle.addView(message)
+        root.addView(middle, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f))
 
-        save.setOnClickListener {
-            val a = pin.text.toString()
-            val b = again.text.toString()
-            when {
-                !Pin.isValid(a) -> pin.error = getString(R.string.setup_invalid)
-                a != b -> again.error = getString(R.string.setup_mismatch)
-                else -> {
-                    save.isEnabled = false
-                    // La derivación tarda: fuera del hilo de la ventana
-                    worker.execute {
-                        Pin.save(this, a)
-                        runOnUiThread {
-                            Toast.makeText(this, R.string.setup_saved, Toast.LENGTH_SHORT).show()
-                            finish()
-                        }
-                    }
-                }
+        // Cifras, el punto y el borrado, en tres filas de teclas redondas
+        val grid = KeyGrid(this).apply { rows = 3; tallAs = 3 }
+        for (label in listOf("7", "8", "9", "⌫", "4", "5", "6", ".", "1", "2", "3", "0")) {
+            val key = if (label == "⌫") Key(this, label, getDrawable(R.drawable.ic_backspace)!!.mutate())
+            else Key(this, label)
+            key.colours(if (label == ".") palette.operation else palette.digit,
+                if (label == ".") palette.onOperation else palette.onDigit)
+            key.textSp = 36f
+            if (label == "⌫") key.contentDescription = getString(R.string.backspace)
+            key.setOnClickListener { press(label) }
+            grid.addView(key)
+        }
+        root.addView(grid, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT,
+            LinearLayout.LayoutParams.WRAP_CONTENT))
+        done = Key(this, getString(R.string.next)).apply {
+            textSp = 22f
+            colours(palette.equals, palette.onEquals)
+            setOnClickListener { next() }
+        }
+        root.addView(done, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(64))
+            .apply { setMargins(dp(4), dp(8), dp(4), 0) })
+        setContentView(root)
+    }
+
+    private fun text(value: String, sp: Float, colour: Int) = TextView(this).apply {
+        text = value
+        textSize = sp
+        typeface = Palette.font
+        setTextColor(colour)
+    }
+
+    private fun press(key: String) {
+        message.text = ""
+        typed = when (key) {
+            "⌫" -> typed.dropLast(1)
+            else -> if (typed.length < Pin.MAX_LENGTH) typed + key else typed
+        }
+        // One dot per character: the PIN itself is never shown
+        dots.text = "●".repeat(typed.length)
+    }
+
+    // El primer PIN, comprobado; luego el segundo, que debe ser igual.
+    private fun next() {
+        val before = first
+        when {
+            before == null && !Pin.isValid(typed) -> message.text = getString(R.string.setup_invalid)
+            before == null -> {
+                first = typed
+                typed = ""
+                dots.text = ""
+                prompt.text = getString(R.string.setup_again)
+                done.label = getString(R.string.save)
+            }
+            typed != before -> {
+                // Start again from the first one
+                message.text = getString(R.string.setup_mismatch)
+                first = null
+                typed = ""
+                dots.text = ""
+                prompt.text = getString(R.string.setup_pin)
+                done.label = getString(R.string.next)
+            }
+            else -> save(typed)
+        }
+    }
+
+    private fun save(pin: String) {
+        done.isEnabled = false
+        // La derivación tarda: fuera del hilo de la ventana
+        worker.execute {
+            Pin.save(this, pin)
+            runOnUiThread {
+                Toast.makeText(this, R.string.setup_saved, Toast.LENGTH_SHORT).show()
+                offerFingerprint()
             }
         }
     }
 
-    private fun pinField(hint: Int) = EditText(this).apply {
-        this.hint = getString(hint)
-        // Solo cifras y puntos, y tantos puntos como se quiera
-        keyListener = DigitsKeyListener.getInstance(Pin.ALLOWED)
-        // The number keyboard, with its point; then hide what is typed
-        setRawInputType(
-            InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL or
-                InputType.TYPE_NUMBER_VARIATION_PASSWORD
-        )
-        transformationMethod = PasswordTransformationMethod.getInstance()
+    // Con una huella en el teléfono y sin pedirla aún: se ofrece.
+    private fun offerFingerprint() {
+        if (Fingerprint.isOn(this) || !Fingerprint.enrolled(this)) { finish(); return }
+        AlertDialog.Builder(this)
+            .setMessage(R.string.fingerprint_offer)
+            .setPositiveButton(R.string.yes) { _, _ ->
+                // Asked once now, so that it is known to work
+                Fingerprint.ask(this) { given ->
+                    if (given) {
+                        Fingerprint.set(this, true)
+                        Toast.makeText(this, R.string.fingerprint_on, Toast.LENGTH_SHORT).show()
+                    }
+                    finish()
+                }
+            }
+            .setNegativeButton(R.string.no) { _, _ -> finish() }
+            .setOnCancelListener { finish() }
+            .show()
     }
 
     override fun onDestroy() {

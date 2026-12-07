@@ -5,11 +5,11 @@
 
     <string name="setup_title">El PIN de la bóveda</string>
     <string name="setup_explain">Elija un PIN de 4 a 16 caracteres: cifras y, si quiere, puntos (por ejemplo, 3.1.4159). Para abrir la bóveda, escríbalo en la calculadora y pulse =.</string>
-    <string name="setup_pin">PIN</string>
-    <string name="setup_again">El mismo PIN otra vez</string>
+    <string name="setup_pin">Escriba un PIN</string>
+    <string name="setup_again">Escríbalo otra vez</string>
     <string name="save">Guardar</string>
     <string name="setup_invalid">El PIN debe tener de 4 a 16 caracteres, cifras o puntos, con al menos una cifra.</string>
-    <string name="setup_mismatch">Los dos PIN no coinciden.</string>
+    <string name="setup_mismatch">Los dos PIN no coinciden. Empiece de nuevo.</string>
     <string name="setup_saved">PIN guardado.</string>
 
     <string name="vault_title">Bóveda</string>
@@ -44,4 +44,28 @@
 
     <string name="notif_channel">Calculadora</string>
     <string name="notif_text">Toque para cerrar</string>
+
+    <string name="next">Siguiente</string>
+    <string name="yes">Sí</string>
+    <string name="no">No</string>
+
+    <!-- La calculadora: lo que dice como cualquier otra -->
+    <string name="history">Historial</string>
+    <string name="no_history">Aún no hay historial</string>
+    <string name="clear_history">Borrar historial</string>
+    <string name="more_options">Más opciones</string>
+    <string name="expand">Más teclas</string>
+    <string name="backspace">Borrar</string>
+    <string name="choose_theme">Elegir tema</string>
+    <string name="theme_system">Predeterminado del sistema</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Oscuro</string>
+
+    <!-- La huella después del PIN -->
+    <string name="fingerprint_title">Calculadora</string>
+    <string name="vault_fingerprint">Pedir la huella después del PIN</string>
+    <string name="fingerprint_offer">¿Pedir también su huella después del PIN? Si la huella no se puede usar, servirá el bloqueo de pantalla del teléfono.</string>
+    <string name="fingerprint_on">La bóveda pedirá también su huella.</string>
+    <string name="fingerprint_off">El PIN solo vuelve a abrir la bóveda.</string>
+    <string name="fingerprint_none">Este teléfono no tiene ninguna huella. Añada una antes en los ajustes del teléfono.</string>
 </resources>

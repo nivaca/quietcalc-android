@@ -12,21 +12,29 @@ Las vías que Android ofrece primero no cumplían. El Espacio privado de Android
 
 La app se nombra una vez propietaria del dispositivo (device owner) con `adb shell dpm set-device-owner`, en un teléfono sin cuentas ni otros usuarios en ese momento. Como propietaria puede llamar a `setApplicationHidden` sobre cualquier app: la app sigue instalada, con sus datos, pero para el usuario es como si no lo estuviera, y no puede ejecutarse.
 
-Los módulos son pocos. `Evaluator.kt` es la calculadora; `Pin.kt`, el PIN; `Owner.kt`, el receptor de administración y lo que oculta, muestra y renuncia al papel de propietaria; `Vault.kt`, la lista de apps de la bóveda (nombres de paquete y etiquetas, en las preferencias de la app) y lo que se hace con ellas: añadir, sacar, abrir, cerrar todo, desinstalar. `CalculatorActivity.kt`, `SetupActivity.kt` y `VaultActivity.kt` son las tres pantallas; `VaultService.kt`, el servicio que vuelve a ocultar las apps, con el receptor del arranque; `UninstallReceiver.kt` recibe el resultado de una desinstalación.
+Los módulos son pocos. `Evaluator.kt` es la calculadora; `Pin.kt`, el PIN; `Owner.kt`, el receptor de administración y lo que oculta, muestra y renuncia al papel de propietaria; `Vault.kt`, la lista de apps de la bóveda (nombres de paquete y etiquetas, en las preferencias de la app) y lo que se hace con ellas: añadir, sacar, abrir, cerrar todo, desinstalar. `CalculatorActivity.kt`, `SetupActivity.kt` y `VaultActivity.kt` son las tres pantallas; `VaultService.kt`, el servicio que vuelve a ocultar las apps, con el receptor del arranque; `UninstallReceiver.kt` recibe el resultado de una desinstalación. `Keys.kt` dibuja las teclas y toma los colores del sistema; `History.kt` guarda el historial de la calculadora, y `Fingerprint.kt` pide la huella.
 
 Unas cuantas decisiones lo ordenan todo. Una app se anota en la bóveda antes de ocultarse, para que nunca quede una app oculta que la bóveda no conozca. Abrir una app oculta todas las demás. Al apagarse la pantalla, al arrancar el teléfono y al actualizarse quietcalc, todo vuelve a ocultarse. La pantalla de la bóveda no se exporta y solo se abre justo después de un PIN correcto.
 
 ## Implementación
 
-Está escrito en Kotlin 2.2, sin código nativo, sin AndroidX y sin otra biblioteca que la estándar de Kotlin; las pantallas se construyen en código, sin archivos de diseño. Se compila con Gradle 9.9 y el complemento de Android 9.5, para la plataforma 36, desde Android 12. La app tiene unas 990 líneas de Kotlin; sus pruebas, unas 90.
+Está escrito en Kotlin 2.2, sin código nativo, sin AndroidX y sin otra biblioteca que la estándar de Kotlin; las pantallas se construyen en código, sin archivos de diseño. Se compila con Gradle 9.9 y el complemento de Android 9.5, para la plataforma 36, desde Android 12. La app tiene unas 1820 líneas de Kotlin; sus pruebas, unas 150.
 
 ### La calculadora
 
-Un analizador descendente recursivo calcula `+ − × ÷ %` y paréntesis, y acepta también `-`, `*` y `/`. El resultado se muestra mientras se escribe, con diez cifras significativas, y en notación científica si no cabe.
+Un analizador descendente recursivo calcula `+ − × ÷ %` y paréntesis, y acepta también `-`, `*` y `/`; con las teclas científicas, √, π, e, potencias, factorial, ln, log y las funciones trigonométricas y sus inversas, en grados o en radianes. Un paréntesis abierto al final se da por cerrado, y 2π o 3(4+1) multiplican sin ×. El resultado se muestra mientras se escribe, con diez cifras significativas, y en notación científica si no cabe. El historial solo guarda cuentas con alguna operación: un número solo, como un PIN, nunca entra.
+
+### El aspecto
+
+Imita la Calculadora de Google, la del teléfono, que no es software libre: se estudió solo por sus pantallas, en un emulador, y nada de ella se copió. Sus colores son los de la paleta Material You del sistema, que cualquier app puede usar, y quietcalc los toma de ahí para los mismos papeles, de modo que coinciden al píxel y cambian con el fondo de pantalla. Las teclas son una vista propia: redondas, se vuelven cuadradas de esquinas redondas al pulsarlas; al abrir las filas científicas, todas se aplanan en el mismo espacio. Cinco iconos vienen de Material Icons (Apache 2.0). La letra es la del sistema, pues la de Google no es libre.
 
 ### El PIN
 
-Tiene de 4 a 16 caracteres, cifras y puntos, con al menos una cifra, de modo que `3.1.4159` es un PIN y parece un número cualquiera. Solo se guarda su resumen PBKDF2 (HMAC-SHA256, 120 000 iteraciones, sal aleatoria de 16 bytes), que se compara en tiempo constante, fuera del hilo principal. Los campos del PIN usan el teclado numérico con su punto, pero admiten cualquier número de puntos, cosa que el campo numérico de Android no hace.
+Tiene de 4 a 16 caracteres, cifras y puntos, con al menos una cifra, de modo que `3.1.4159` es un PIN y parece un número cualquiera. Solo se guarda su resumen PBKDF2 (HMAC-SHA256, 120 000 iteraciones, sal aleatoria de 16 bytes), que se compara en tiempo constante, fuera del hilo principal. El PIN se elige con un teclado propio, como el de la calculadora: el del teléfono, para un campo de PIN, no ofrece el punto.
+
+### La huella
+
+Si se pide (en el menú de la bóveda, o al elegir el PIN), un PIN correcto abre la bóveda solo después de la huella, con `BiometricPrompt`; si la huella no se puede usar, sirve el bloqueo de pantalla del teléfono. Sin huella ni bloqueo en el teléfono, basta el PIN, para que la bóveda no quede cerrada para siempre.
 
 ### Ocultar de nuevo
 
@@ -42,13 +50,15 @@ Android 16 dibuja todas las apps de borde a borde: cada pantalla se aparta de la
 
 ## Validación
 
-Hay 7 pruebas del código de Kotlin, en la JVM: cinco de la calculadora (las operaciones, la precedencia y los paréntesis, el porcentaje, el formato de los resultados y los errores, como la división por cero o un número mal escrito) y dos del PIN (qué textos valen y que la derivación dependa solo del PIN y de la sal). Otras 20, en Python, prueban la herramienta de Zenodo de la publicación. `tools/test.sh` las corre todas a la vez.
+Hay 12 pruebas del código de Kotlin, en la JVM: diez de la calculadora (las operaciones, la precedencia y los paréntesis, el porcentaje, el formato de los resultados, los errores, como la división por cero o un número mal escrito, los paréntesis abiertos, los productos sin ×, las teclas científicas en grados y radianes, y qué textos cuentan como cuenta) y dos del PIN (qué textos valen y que la derivación dependa solo del PIN y de la sal). Otras 20, en Python, prueban la herramienta de Zenodo de la publicación. `tools/test.sh` las corre todas a la vez.
 
-La app se probó además en el emulador de Android (Android 16, un teléfono de 1080 × 2400): el primer PIN y su comprobación, cuentas en la calculadora, una app ocultada (desapareció de la lista de paquetes y no pudo abrirse), abierta desde la bóveda y ocultada otra vez al apagarse la pantalla, la pantalla de la bóveda rechazada al abrirse desde fuera, las apps ocultas tras reiniciar, una app sacada de la bóveda, otra desinstalada desde ella, el papel de propietaria abandonado y la app desinstalada. Se fijó un PIN con puntos, cuyo campo rechazó letras y signos, y abrió la bóveda. Los mismos pasos se repitieron con el APK firmado y reducido con R8, en un emulador limpio. El autor la probó también en su emulador.
+La app se probó además en el emulador de Android (Android 16, un teléfono de 1080 × 2400): el primer PIN y su comprobación, cuentas en la calculadora, una app ocultada (desapareció de la lista de paquetes y no pudo abrirse), abierta desde la bóveda y ocultada otra vez al apagarse la pantalla, la pantalla de la bóveda rechazada al abrirse desde fuera, las apps ocultas tras reiniciar, una app sacada de la bóveda, otra desinstalada desde ella, el papel de propietaria abandonado y la app desinstalada. Se fijó un PIN con puntos, cuyo campo rechazó letras y signos, y abrió la bóveda. Los mismos pasos se repitieron con el APK firmado y reducido con R8, en un emulador limpio. El autor la probó también en su emulador, y la instaló como propietaria del dispositivo en su teléfono.
+
+Para el aspecto nuevo, quietcalc y la Calculadora de Google se pusieron lado a lado en el emulador con la misma cuenta, y sus colores se compararon píxel por píxel, en claro y en oscuro. Con una huella virtual en el emulador, una huella equivocada no abrió la bóveda, cancelar dejó la calculadora y la huella buena la abrió.
 
 ## Plataforma
 
-Funciona en Android 12 y posteriores, en cualquier procesador, pues no tiene código nativo. No necesita internet. Pide mostrar su notificación, ver las apps instaladas y pedir su desinstalación; lo demás lo puede por ser propietaria del dispositivo, que se nombra desde un computador con adb.
+Funciona en Android 12 y posteriores, en cualquier procesador, pues no tiene código nativo. No necesita internet. Pide mostrar su notificación, ver las apps instaladas, pedir su desinstalación y usar la huella; lo demás lo puede por ser propietaria del dispositivo, que se nombra desde un computador con adb.
 
 Oculta las apps de quien usa el teléfono, no de quien lo conecta a un computador con la depuración por USB activada. Una app oculta no funciona en absoluto: no recibe notificaciones y sus alarmas no suenan. El PIN no se puede recuperar.
 
