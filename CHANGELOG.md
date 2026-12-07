@@ -3,7 +3,7 @@
 All notable changes to quietcalc, a calculator that keeps a vault of hidden
 apps. The source is on [GitHub](https://github.com/nivaca/quietcalc-android).
 
-## Unreleased
+## 1.5 — 2026-12-07
 
 - The READMEs explain the setup step by step (backups, removing every
   profile and account, accounts that come back or cannot be removed, the
