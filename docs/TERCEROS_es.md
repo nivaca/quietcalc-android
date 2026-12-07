@@ -16,6 +16,19 @@ Lo que lleva el APK
 | Software | Versión | Licencia | Derechos | Para qué |
 |---|---|---|---|---|
 | [Biblioteca estándar de Kotlin](https://kotlinlang.org) | 2.2.10 | Apache-2.0 | © JetBrains s.r.o. y colaboradores de Kotlin | El lenguaje de la app |
+| [Google Sans Flex](https://github.com/googlefonts/googlesans-flex), como quietcalc Sans | 5.000 | OFL-1.1 | © 2015 The Google Sans Flex Authors (Google LLC) | La letra de la calculadora |
+
+La letra de la calculadora, `app/src/main/assets/fonts/quietcalc-sans.ttf`,
+es un recorte de Google Sans Flex, tomado del repositorio
+[google/fonts](https://github.com/google/fonts/tree/fa826bb2a3e26df8c1bee99351fc0d039aeed7d2/ofl/googlesansflex):
+`tools/make_font.py` deja solo los caracteres de la app, fija su redondez
+(100), su inclinación y su ancho, deja libres el peso (de 300 a 500) y el
+tamaño óptico (de 18 a 72) y le da el nombre quietcalc Sans. La SIL Open
+Font License 1.1 lo permite, y el programa que la lleva puede tener
+cualquier licencia. «Google Sans Flex» es una marca de Google, que su aviso
+pide no usar en versiones modificadas: de ahí el nombre nuevo. El copyright
+y la licencia siguen dentro de la letra, y el texto de la licencia está en
+[`LICENSES/OFL-1.1.txt`](../LICENSES/OFL-1.1.txt).
 
 Cinco iconos pequeños de la calculadora (el historial, el menú, las dos
 flechas de las teclas científicas y la tecla de borrar) son dibujos de
@@ -24,7 +37,7 @@ Google, bajo la Licencia Apache 2.0: sus contornos se copiaron en
 `app/src/main/res/drawable/`.
 
 La Licencia Apache 2.0 permite usar ambos en un programa bajo la GPL 3. Su texto
-completo, y el de la GPL, están en [`LICENSES/`](../LICENSES). Todo lo demás
+completo, y los de la GPL y la OFL, están en [`LICENSES/`](../LICENSES). Todo lo demás
 que la app usa (la política del dispositivo que oculta las apps, la
 derivación de la clave del PIN, la ventana) es parte de Android.
 
@@ -37,9 +50,11 @@ No se copió en quietcalc código de estos proyectos.
 El aspecto de la calculadora sigue el de la Calculadora de Google, la de
 muchos teléfonos Android, que no es software libre. Solo se estudió por sus
 pantallas, en un emulador: la disposición, las formas y los colores de la
-paleta del teléfono que usa. Nada de ella (código, imágenes, diseños, su
-letra) está en quietcalc, cuyas pantallas dibuja su propio código con los
-colores y la letra del sistema.
+paleta del teléfono que usa. Nada de ella (código, imágenes, diseños) está
+en quietcalc, cuyas pantallas dibuja su propio código con los colores del
+sistema. Su letra es Google Sans Flex, que Google hizo libre en noviembre de
+2025; quietcalc lleva su propio recorte de la versión libre, arriba, no la
+que va dentro de la app de Google.
 
 | Proyecto | Autor | Licencia | Lo que se tomó |
 |---|---|---|---|
@@ -68,3 +83,4 @@ Herramientas que lo compilan y lo prueban
 | [gh](https://cli.github.com) | MIT | Hace las versiones en GitHub |
 | [fdroidserver](https://gitlab.com/fdroid/fdroidserver) | AGPL-3.0-or-later | Hace el repositorio propio de F-Droid |
 | [Inkscape](https://inkscape.org) | GPL-2.0-or-later | Dibuja el icono de las tiendas desde su SVG |
+| [fontTools](https://github.com/fonttools/fonttools) | MIT | Recorta la letra de la calculadora (`tools/make_font.py`) |

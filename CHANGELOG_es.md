@@ -27,6 +27,11 @@ ocultas. El código está en [GitHub](https://github.com/nivaca/quietcalc-androi
 - Una disposición apaisada: de lado, la calculadora muestra siempre las
   teclas científicas, a la izquierda del teclado, bajo una pantalla más
   baja.
+- La letra de la calculadora es ahora Google Sans Flex, la misma familia que
+  la de la calculadora del teléfono, que Google hizo libre (SIL Open Font
+  License 1.1): un recorte, redondeado y llamado quietcalc Sans, que hace
+  tools/make_font.py. Es la misma en cualquier teléfono, en lugar de la
+  letra del teléfono.
 
 ## 1.1 — 2026-12-06
 

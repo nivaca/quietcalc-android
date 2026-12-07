@@ -3,13 +3,15 @@
  * Las teclas de la calculadora y sus colores. Los colores salen de la paleta
  * del sistema (Material You, desde Android 12), la misma que usan las apps del
  * teléfono, en claro o en oscuro. Cada tecla es redonda y, mientras se pulsa,
- * se vuelve un cuadrado de esquinas redondas.
+ * se vuelve un cuadrado de esquinas redondas. La letra es quietcalc Sans, un
+ * recorte de Google Sans Flex (véase tools/make_font.py).
  */
 package io.github.nivaca.quietcalc
 
 import android.animation.ValueAnimator
 import android.annotation.SuppressLint
 import android.content.Context
+import android.content.res.AssetManager
 import android.content.res.Configuration
 import android.graphics.Canvas
 import android.graphics.Paint
@@ -22,12 +24,15 @@ import android.view.HapticFeedbackConstants
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
+import android.widget.TextView
 
 /** The colours of the calculator, light or dark as the phone is. */
 class Palette(context: Context) {
     val dark = context.resources.configuration.uiMode and
         Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
     private val c = { light: Int, night: Int -> context.getColor(if (dark) night else light) }
+
+    init { load(context.applicationContext.assets) }
 
     // El fondo, el texto y los iconos; desde Android 14, el fondo es el de
     // superficie del sistema, un punto más oscuro que el neutro más claro
@@ -54,10 +59,27 @@ class Palette(context: Context) {
     val onEquals = c(android.R.color.system_accent3_0, android.R.color.system_accent3_800)
 
     companion object {
-        // The phone's own rounded font when it has it; else the default one
-        val font: Typeface = Typeface.create("google-sans", Typeface.NORMAL)
-        // A weight of the same letter: 300 is light, 400 regular
-        fun weight(w: Int): Typeface = Typeface.create(font, w, false)
+        private const val FONT = "fonts/quietcalc-sans.ttf"
+
+        /** The calculator's letter; the system's, until it is loaded. */
+        var font: Typeface = Typeface.DEFAULT
+            private set
+        private var loaded = false
+
+        // Una sola vez, de los recursos de la app; si falla, la del sistema
+        private fun load(assets: AssetManager) {
+            if (loaded) return
+            loaded = true
+            font = try { Typeface.Builder(assets, FONT).build() } catch (_: RuntimeException) { null }
+                ?: Typeface.DEFAULT
+        }
+
+        /**
+         * The variation settings of a text of SP: an optical size that follows
+         * the size (from 18 to 72), and a weight (300 light, 400 regular).
+         */
+        fun variation(sp: Float, weight: Int = 400) =
+            "'opsz' ${sp.coerceIn(18f, 72f)}, 'wght' $weight"
     }
 }
 
@@ -70,7 +92,7 @@ class Key(context: Context, label: String, val icon: Drawable? = null) : View(co
     private val fill = Paint(Paint.ANTI_ALIAS_FLAG)
     private val ink = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         textAlign = Paint.Align.CENTER
-        typeface = Palette.weight(400)
+        typeface = Palette.font
     }
     private val box = RectF()
     // 1 = round; 0.56 = the rounded square of a pressed key
@@ -79,13 +101,20 @@ class Key(context: Context, label: String, val icon: Drawable? = null) : View(co
 
     /** The weight of the label's letter: 300 light, 400 regular. */
     var weight = 400
-        set(value) { field = value; ink.typeface = Palette.weight(value); invalidate() }
+        set(value) { field = value; restyle() }
 
     /** The size of the label, in sp. */
     var textSp = 32f
-        set(value) { field = value; invalidate() }
+        set(value) { field = value; restyle() }
+
+    // El tamaño óptico y el peso, solo cuando cambian: rehacer la letra cuesta
+    private fun restyle() {
+        ink.fontVariationSettings = Palette.variation(textSp, weight)
+        invalidate()
+    }
 
     init {
+        restyle()
         contentDescription = label
         isClickable = true
         isFocusable = true
@@ -141,6 +170,12 @@ class Key(context: Context, label: String, val icon: Drawable? = null) : View(co
             start()
         }
     }
+}
+
+/** Writes this text in the calculator's letter, at SP and WEIGHT. */
+fun TextView.useFont(sp: Float, weight: Int = 400) {
+    typeface = Palette.font
+    fontVariationSettings = Palette.variation(sp, weight)
 }
 
 /**

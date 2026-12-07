@@ -165,7 +165,7 @@ class CalculatorActivity : Activity() {
             // Holding the live result copies it
             setOnLongClickListener { copy(text.toString()); true }
             textSize = if (landscape) 26f else 36f
-            typeface = Palette.font
+            useFont(if (landscape) 26f else 36f)
             gravity = Gravity.END
             setTextColor(palette.result)
             setPadding(0, dp(if (landscape) 0 else 8), 0, 0)
@@ -226,7 +226,8 @@ class CalculatorActivity : Activity() {
     @SuppressLint("ClickableViewAccessibility")
     private fun expressionField() = EditText(this).apply {
         background = null
-        typeface = Palette.font
+        // The optical size of its largest letters
+        useFont(big)
         gravity = Gravity.END or Gravity.CENTER_VERTICAL
         setTextColor(palette.text)
         isSingleLine = true
@@ -499,7 +500,7 @@ class CalculatorActivity : Activity() {
             list.addView(TextView(this).apply {
                 text = getString(R.string.no_history)
                 textSize = 20f
-                typeface = Palette.font
+                useFont(20f)
                 setTextColor(palette.icon)
                 gravity = Gravity.CENTER
                 setPadding(0, dp(48), 0, 0)
@@ -521,7 +522,7 @@ class CalculatorActivity : Activity() {
                 item.addView(TextView(this).apply {
                     this.text = text
                     textSize = 26f
-                    typeface = Palette.font
+                    useFont(26f)
                     gravity = Gravity.END
                     setTextColor(colour)
                 })

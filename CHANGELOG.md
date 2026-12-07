@@ -25,6 +25,11 @@ apps. The source is on [GitHub](https://github.com/nivaca/quietcalc-android).
   copies it.
 - A landscape layout: on its side, the calculator shows the scientific keys
   always, to the left of the keypad, under a lower display.
+- The calculator's letter is now Google Sans Flex, the same family as that
+  of the phone's own calculator, which Google made free (SIL Open Font
+  License 1.1): a cut-down copy, rounded and named quietcalc Sans, made by
+  tools/make_font.py. It is the same on every phone, instead of the phone's
+  own font.
 
 ## 1.1 — 2026-12-06
 

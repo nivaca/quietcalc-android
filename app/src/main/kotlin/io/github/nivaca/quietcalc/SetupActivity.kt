@@ -94,7 +94,7 @@ class SetupActivity : Activity() {
     private fun text(value: String, sp: Float, colour: Int) = TextView(this).apply {
         text = value
         textSize = sp
-        typeface = Palette.font
+        useFont(sp)
         setTextColor(colour)
     }
 
