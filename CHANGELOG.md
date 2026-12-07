@@ -30,6 +30,8 @@ apps. The source is on [GitHub](https://github.com/nivaca/quietcalc-android).
   License 1.1): a cut-down copy, rounded and named quietcalc Sans, made by
   tools/make_font.py. It is the same on every phone, instead of the phone's
   own font.
+- Tests of the vault's rules (adding, taking out, opening one app, locking,
+  giving up the device owner), run on the computer with a phone in memory.
 
 ## 1.1 — 2026-12-06
 

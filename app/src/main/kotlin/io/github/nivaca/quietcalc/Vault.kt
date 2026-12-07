@@ -4,6 +4,10 @@
  * privadas) y cómo se abre y se cierra. Al abrir una app se ocultan todas las
  * demás, así que nunca hay más de una a la vista. También desinstala las que
  * ya no se quieren.
+ *
+ * Las reglas están en VaultCore, que no sabe de Android: le basta un Backend
+ * que guarde la lista y oculte apps. En el teléfono es AndroidBackend; en las
+ * pruebas, uno de mentira.
  */
 package io.github.nivaca.quietcalc
 
@@ -11,53 +15,110 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 
-object Vault {
+/** Where the vault keeps its list, and how it hides apps. */
+interface Backend {
+    /** The apps of the vault: package to label. */
+    fun load(): Map<String, String>
+    fun store(apps: Map<String, String>)
+    fun setHidden(pkg: String, hidden: Boolean)
+    fun isHidden(pkg: String): Boolean
+}
+
+/** The rules of the vault, the same on the phone and in the tests. */
+class VaultCore(private val backend: Backend) {
     data class Entry(val pkg: String, val label: String)
 
-    private const val PREFS = "vault"
-    private const val APPS = "apps"
+    // Por nombre, sin distinguir mayúsculas
+    fun entries(): List<Entry> =
+        backend.load().map { (pkg, label) -> Entry(pkg, label) }.sortedBy { it.label.lowercase() }
 
-    private fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+    fun contains(pkg: String) = pkg in backend.load()
 
-    // A copy of the stored set: the one from getStringSet must not be changed
-    private fun packages(context: Context): MutableSet<String> =
-        HashSet(prefs(context).getStringSet(APPS, emptySet()) ?: emptySet())
-
-    fun entries(context: Context): List<Entry> {
-        val p = prefs(context)
-        return packages(context)
-            .map { Entry(it, p.getString("label.$it", null) ?: it) }
-            .sortedBy { it.label.lowercase() }
-    }
-
-    fun contains(context: Context, pkg: String) = pkg in packages(context)
-
-    /** Adds PKG and hides it; false (and nothing kept) if Android refused. */
-    fun add(context: Context, pkg: String, label: String): Boolean {
+    /** Adds PKG and hides it; false (and nothing kept) if it could not be hidden. */
+    fun add(pkg: String, label: String): Boolean {
         // Primero se anota y después se oculta: si el proceso muere en medio,
         // la app no queda oculta sin que la bóveda lo sepa
-        val set = packages(context).apply { add(pkg) }
-        prefs(context).edit().putStringSet(APPS, set).putString("label.$pkg", label).commit()
-        Owner.setHidden(context, pkg, true)
-        if (Owner.isHidden(context, pkg)) return true
-        forget(context, pkg)
+        backend.store(backend.load() + (pkg to label))
+        backend.setHidden(pkg, true)
+        if (backend.isHidden(pkg)) return true
+        forget(pkg)
         return false
     }
 
     /** Shows PKG again and takes it out of the vault. */
-    fun remove(context: Context, pkg: String) {
-        Owner.setHidden(context, pkg, false)
-        forget(context, pkg)
+    fun remove(pkg: String) {
+        backend.setHidden(pkg, false)
+        forget(pkg)
     }
 
-    fun forget(context: Context, pkg: String) {
-        val set = packages(context).apply { remove(pkg) }
-        prefs(context).edit().putStringSet(APPS, set).remove("label.$pkg").commit()
-    }
+    fun forget(pkg: String) = backend.store(backend.load() - pkg)
 
     /** The name kept for PKG, or PKG itself. */
-    fun label(context: Context, pkg: String): String =
-        prefs(context).getString("label.$pkg", null) ?: pkg
+    fun label(pkg: String): String = backend.load()[pkg] ?: pkg
+
+    /** Hides every app of the vault; the number that could not be hidden. */
+    fun lockAll(): Int {
+        var failed = 0
+        for (pkg in backend.load().keys) {
+            backend.setHidden(pkg, true)
+            if (!backend.isHidden(pkg)) failed++
+        }
+        return failed
+    }
+
+    // Muestra PKG y oculta las demás; false si PKG sigue oculta.
+    fun show(pkg: String): Boolean {
+        for (other in backend.load().keys) {
+            if (other != pkg) backend.setHidden(other, true)
+        }
+        backend.setHidden(pkg, false)
+        return !backend.isHidden(pkg)
+    }
+
+    /** Shows every app again and empties the vault (before giving up device owner). */
+    fun releaseAll() {
+        for (pkg in backend.load().keys) backend.setHidden(pkg, false)
+        backend.store(emptyMap())
+    }
+}
+
+/** The vault on the phone: its list in private preferences, the apps hidden as device owner. */
+class AndroidBackend(private val context: Context) : Backend {
+    private companion object {
+        const val PREFS = "vault"
+        const val APPS = "apps"
+    }
+
+    private val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+
+    // The same keys as in 1.0 and 1.1: a set of packages, and "label.PKG" for each
+    override fun load(): Map<String, String> =
+        (prefs.getStringSet(APPS, emptySet()) ?: emptySet())
+            .associateWith { prefs.getString("label.$it", null) ?: it }
+
+    override fun store(apps: Map<String, String>) {
+        val edit = prefs.edit().clear().putStringSet(APPS, HashSet(apps.keys))
+        for ((pkg, label) in apps) edit.putString("label.$pkg", label)
+        // commit, not apply: the list must be on disk before an app is hidden
+        edit.commit()
+    }
+
+    override fun setHidden(pkg: String, hidden: Boolean) = Owner.setHidden(context, pkg, hidden)
+    override fun isHidden(pkg: String) = Owner.isHidden(context, pkg)
+}
+
+object Vault {
+    // Una VaultCore con el almacén de Android, para cada llamada
+    private fun core(context: Context) = VaultCore(AndroidBackend(context))
+
+    fun entries(context: Context) = core(context).entries()
+    fun contains(context: Context, pkg: String) = core(context).contains(pkg)
+    fun add(context: Context, pkg: String, label: String) = core(context).add(pkg, label)
+    fun remove(context: Context, pkg: String) = core(context).remove(pkg)
+    fun forget(context: Context, pkg: String) = core(context).forget(pkg)
+    fun label(context: Context, pkg: String) = core(context).label(pkg)
+    fun lockAll(context: Context) = core(context).lockAll()
+    fun releaseAll(context: Context) = core(context).releaseAll()
 
     // Desinstala PKG; la respuesta de Android llega a UninstallReceiver.
     fun uninstall(context: Context, pkg: String) {
@@ -73,30 +134,10 @@ object Vault {
         context.packageManager.packageInstaller.uninstall(pkg, pending.intentSender)
     }
 
-    /** Hides every app of the vault; the number that could not be hidden. */
-    fun lockAll(context: Context): Int {
-        var failed = 0
-        for (pkg in packages(context)) {
-            Owner.setHidden(context, pkg, true)
-            if (!Owner.isHidden(context, pkg)) failed++
-        }
-        return failed
-    }
-
     // Muestra PKG, oculta las demás y da el intent que lo abre; null si no se pudo.
     fun open(context: Context, pkg: String): Intent? {
-        for (other in packages(context)) {
-            if (other != pkg) Owner.setHidden(context, other, true)
-        }
-        Owner.setHidden(context, pkg, false)
-        if (Owner.isHidden(context, pkg)) return null
+        if (!core(context).show(pkg)) return null
         return context.packageManager.getLaunchIntentForPackage(pkg)
             ?.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-    }
-
-    /** Shows every app again and empties the vault (before giving up device owner). */
-    fun releaseAll(context: Context) {
-        for (pkg in packages(context)) Owner.setHidden(context, pkg, false)
-        prefs(context).edit().clear().commit()
     }
 }

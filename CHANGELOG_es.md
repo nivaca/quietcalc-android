@@ -32,6 +32,9 @@ ocultas. El código está en [GitHub](https://github.com/nivaca/quietcalc-androi
   License 1.1): un recorte, redondeado y llamado quietcalc Sans, que hace
   tools/make_font.py. Es la misma en cualquier teléfono, en lugar de la
   letra del teléfono.
+- Pruebas de las reglas de la bóveda (añadir, sacar, abrir una app, cerrar,
+  renunciar a ser propietaria), que se corren en el computador con un
+  teléfono en memoria.
 
 ## 1.1 — 2026-12-06
 

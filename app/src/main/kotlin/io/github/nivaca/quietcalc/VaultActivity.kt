@@ -222,7 +222,7 @@ class VaultActivity : Activity() {
         }.start()
     }
 
-    private fun open(entry: Vault.Entry) {
+    private fun open(entry: VaultCore.Entry) {
         val intent = Vault.open(this, entry.pkg)
         if (intent == null) {
             Toast.makeText(this, getString(R.string.open_failed, entry.label), Toast.LENGTH_LONG).show()
@@ -286,7 +286,7 @@ class VaultActivity : Activity() {
     }
 
     // Mantener pulsada una app: sacarla de la bóveda o desinstalarla.
-    private fun entryActions(entry: Vault.Entry) {
+    private fun entryActions(entry: VaultCore.Entry) {
         AlertDialog.Builder(this)
             .setTitle(entry.label)
             .setMessage(R.string.entry_actions)
@@ -300,7 +300,7 @@ class VaultActivity : Activity() {
     }
 
     // Deleting the data cannot be undone: ask once more.
-    private fun confirmUninstall(entry: Vault.Entry) {
+    private fun confirmUninstall(entry: VaultCore.Entry) {
         AlertDialog.Builder(this)
             .setMessage(getString(R.string.uninstall_confirm, entry.label))
             .setPositiveButton(R.string.uninstall) { _, _ -> Vault.uninstall(this, entry.pkg) }
