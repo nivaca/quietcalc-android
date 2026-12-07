@@ -5,6 +5,8 @@
  * se escribe dos veces con un teclado propio, como el de la calculadora: el
  * del sistema no siempre tiene el punto. Al final se muestra el código de
  * recuperación nuevo y, si el teléfono tiene una huella, se ofrece pedirla.
+ * Con EXTRA_DECOY se elige en cambio el PIN señuelo, sin código ni huella.
+ * Ninguno de los dos puede ser igual al otro.
  */
 package io.github.nivaca.quietcalc
 
@@ -21,6 +23,13 @@ import android.widget.Toast
 import java.util.concurrent.Executors
 
 class SetupActivity : Activity() {
+
+    companion object {
+        /** Choose the decoy PIN instead of the vault's. */
+        const val EXTRA_DECOY = "decoy"
+    }
+
+    private val decoy by lazy { intent.getBooleanExtra(EXTRA_DECOY, false) }
 
     private val worker = Executors.newSingleThreadExecutor()
     private lateinit var palette: Palette
@@ -46,8 +55,8 @@ class SetupActivity : Activity() {
             setBackgroundColor(palette.background)
             padForSystemBars(dp(16))
         }
-        root.addView(text(getString(R.string.setup_title), 26f, palette.text))
-        root.addView(text(getString(R.string.setup_explain), 16f, palette.icon).apply {
+        root.addView(text(getString(if (decoy) R.string.decoy_title else R.string.setup_title), 26f, palette.text))
+        root.addView(text(getString(if (decoy) R.string.decoy_explain else R.string.setup_explain), 16f, palette.icon).apply {
             setPadding(0, dp(8), 0, 0)
         })
         // El paso, los puntos del PIN y los avisos, en el espacio de arriba
@@ -120,17 +129,20 @@ class SetupActivity : Activity() {
                 prompt.text = getString(R.string.setup_again)
                 done.label = getString(R.string.save)
             }
-            typed != before -> {
-                // Start again from the first one
-                message.text = getString(R.string.setup_mismatch)
-                first = null
-                typed = ""
-                dots.text = ""
-                prompt.text = getString(R.string.setup_pin)
-                done.label = getString(R.string.next)
-            }
+            typed != before -> restart(getString(R.string.setup_mismatch))
             else -> save(typed)
         }
+    }
+
+    // Start again from the first PIN, with WHY shown
+    private fun restart(why: String) {
+        message.text = why
+        first = null
+        typed = ""
+        dots.text = ""
+        prompt.text = getString(R.string.setup_pin)
+        done.label = getString(R.string.next)
+        done.isEnabled = true
     }
 
     private fun save(pin: String) {
@@ -138,6 +150,20 @@ class SetupActivity : Activity() {
         // La derivación tarda: fuera del hilo de la ventana. Cada PIN nuevo
         // trae un código de recuperación nuevo, que se muestra una vez
         worker.execute {
+            // El otro PIN, si lo hay, no puede ser este: se abriría la bóveda equivocada
+            if (Pin.check(this, pin, decoy = !decoy)) {
+                val why = getString(if (decoy) R.string.setup_is_vault_pin else R.string.setup_is_decoy)
+                runOnUiThread { restart(why) }
+                return@execute
+            }
+            if (decoy) {
+                Pin.save(this, pin, decoy = true)
+                runOnUiThread {
+                    Toast.makeText(this, R.string.decoy_saved, Toast.LENGTH_SHORT).show()
+                    finish()
+                }
+                return@execute
+            }
             Pin.save(this, pin)
             val code = Recovery.create(this)
             runOnUiThread {

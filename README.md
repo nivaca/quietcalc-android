@@ -112,6 +112,11 @@ In the vault:
   screen goes off. To other apps a hidden app looks uninstalled, so an app
   store may not update it: use this now and then, open the store, update
   them, and turn off the screen.
+- **⋮ > Decoy PIN…** chooses a second PIN, for when someone makes you open
+  the vault. Typed in the calculator like the real one (and followed by the
+  fingerprint, if you asked for it), it opens the vault empty, with only
+  Lock in its menu; the hidden apps stay hidden. The two PINs can never be
+  the same. The same item changes or removes it.
 - **⋮ > Stop being device owner** makes every app visible again and gives
   up the device owner, so that quietcalc can be uninstalled like any other
   app. Without that step, Android does not let it be uninstalled.

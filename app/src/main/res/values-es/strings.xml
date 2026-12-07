@@ -96,4 +96,16 @@
     <string name="update_show">Mostrarlas</string>
     <string name="update_shown">Las apps de la bóveda se ven hasta que se apague la pantalla.</string>
     <string name="update_failed">%d apps no se pudieron mostrar.</string>
+
+    <!-- El PIN señuelo, que abre la bóveda vacía -->
+    <string name="vault_decoy">PIN señuelo…</string>
+    <string name="decoy_title">PIN señuelo</string>
+    <string name="decoy_explain">Un segundo PIN que abre la bóveda vacía, por si alguien le obliga a abrirla. Se escribe en la calculadora como el de verdad, pero no muestra ninguna app, y su menú solo tiene Cerrar. Elija uno que pueda escribir sin pensar.</string>
+    <string name="decoy_set_text">Hay un PIN señuelo. Escrito en la calculadora, abre la bóveda vacía.</string>
+    <string name="decoy_change">Cambiar</string>
+    <string name="decoy_remove">Quitar</string>
+    <string name="decoy_saved">PIN señuelo guardado.</string>
+    <string name="decoy_removed">PIN señuelo quitado.</string>
+    <string name="setup_is_vault_pin">Ese es el PIN de la bóveda. Elija otro.</string>
+    <string name="setup_is_decoy">Ese es el PIN señuelo. Elija otro.</string>
 </resources>

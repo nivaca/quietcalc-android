@@ -21,6 +21,11 @@ ocultas. El código está en [GitHub](https://github.com/nivaca/quietcalc-androi
   redondear.
 - Un espacio fino a cada lado de + − × ÷ en la pantalla, como en la
   calculadora del teléfono; el − que empieza un número queda pegado a él.
+- Un PIN señuelo (⋮ > PIN señuelo…), por si alguien le obliga a abrir la
+  bóveda: se escribe en la calculadora como el de verdad, seguido de la
+  huella si se pide, y abre la bóveda vacía, con solo Cerrar en el menú; las
+  apps ocultas siguen ocultas. Se guarda como el PIN, con PBKDF2, y ninguno
+  de los dos PIN puede ser igual al otro.
 
 ## 1.2 — 2026-12-07
 

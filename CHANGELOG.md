@@ -20,6 +20,11 @@ apps. The source is on [GitHub](https://github.com/nivaca/quietcalc-android).
   without rounding.
 - A thin space on each side of + − × ÷ on the screen, as on the phone's own
   calculator; a minus that begins a number keeps close to it.
+- A decoy PIN (⋮ > Decoy PIN…), for when someone makes you open the vault:
+  typed in the calculator like the real one, and followed by the fingerprint
+  if it is asked, it opens the vault empty, with only Lock in its menu, and
+  the hidden apps stay hidden. It is kept as a PBKDF2 hash like the PIN, and
+  neither PIN may be equal to the other.
 
 ## 1.2 — 2026-12-07
 

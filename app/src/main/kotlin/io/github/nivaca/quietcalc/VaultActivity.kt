@@ -6,6 +6,7 @@
  * cambia el PIN o el código de
  * recuperación, o renuncia a ser propietaria del dispositivo.
  * Se cierra sola en cuanto deja de verse, así que para volver hace falta el PIN.
+ * Abierta con el PIN señuelo, se ve vacía y su menú solo cierra.
  */
 package io.github.nivaca.quietcalc
 
@@ -35,7 +36,15 @@ class VaultActivity : Activity() {
     companion object {
         /** Set when the vault was opened with the recovery code, not the PIN. */
         const val EXTRA_RECOVERED = "recovered"
+        /** Set when the vault was opened with the decoy PIN: it shows nothing. */
+        const val EXTRA_DECOY = "decoy"
     }
+
+    // Opened with the decoy PIN: an empty vault, whose menu only locks
+    private val decoy by lazy { intent.getBooleanExtra(EXTRA_DECOY, false) }
+
+    // The apps of the vault, or none at all for the decoy
+    private fun entries() = if (decoy) emptyList() else Vault.entries(this)
 
     private lateinit var list: ListView
     private lateinit var message: TextView
@@ -78,9 +87,9 @@ class VaultActivity : Activity() {
         root.addView(list, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f))
         setContentView(root)
 
-        list.setOnItemClickListener { _, _, position, _ -> open(Vault.entries(this)[position]) }
+        list.setOnItemClickListener { _, _, position, _ -> open(entries()[position]) }
         list.setOnItemLongClickListener { _, _, position, _ ->
-            entryActions(Vault.entries(this)[position])
+            entryActions(entries()[position])
             true
         }
 
@@ -90,6 +99,8 @@ class VaultActivity : Activity() {
         }
         refresh()
         when {
+            // El señuelo no pregunta nada
+            decoy -> {}
             // Opened with the recovery code: a new PIN, now
             savedInstanceState == null && intent.getBooleanExtra(EXTRA_RECOVERED, false) ->
                 AlertDialog.Builder(this)
@@ -127,7 +138,7 @@ class VaultActivity : Activity() {
     }
 
     private fun refresh() {
-        val entries = Vault.entries(this)
+        val entries = entries()
         message.text = when {
             !Owner.isOwner(this) -> getString(R.string.vault_not_owner, Owner.adbCommand(this))
             entries.isEmpty() -> getString(R.string.vault_empty)
@@ -142,6 +153,13 @@ class VaultActivity : Activity() {
     private fun showMenu(anchor: View) {
         val owner = Owner.isOwner(this)
         val popup = PopupMenu(this, anchor)
+        // La bóveda del señuelo solo se cierra
+        if (decoy) {
+            popup.menu.add(0, 2, 0, R.string.vault_lock)
+            popup.setOnMenuItemClickListener { lockNow(); true }
+            popup.show()
+            return
+        }
         popup.menu.add(0, 1, 0, R.string.vault_add).isEnabled = owner
         popup.menu.add(0, 2, 1, R.string.vault_lock).isEnabled = owner
         popup.menu.add(0, 8, 2, R.string.vault_update).isEnabled = owner && Vault.entries(this).isNotEmpty()
@@ -152,6 +170,7 @@ class VaultActivity : Activity() {
         }
         popup.menu.add(0, 7, 4, R.string.vault_timer).isEnabled = owner
         popup.menu.add(0, 6, 5, R.string.vault_recovery)
+        popup.menu.add(0, 9, 5, R.string.vault_decoy)
         popup.menu.add(0, 4, 6, R.string.vault_release).isEnabled = owner
         popup.setOnMenuItemClickListener { item ->
             when (item.itemId) {
@@ -163,6 +182,7 @@ class VaultActivity : Activity() {
                 6 -> confirmRecoveryCode()
                 7 -> chooseTimer()
                 8 -> confirmShowAll()
+                9 -> decoyPin()
             }
             true
         }
@@ -235,6 +255,22 @@ class VaultActivity : Activity() {
         VaultService.start(this)
         startActivity(intent)
         finish()
+    }
+
+    // Sin señuelo, se elige uno; con él, se cambia o se quita.
+    private fun decoyPin() {
+        val choose = Intent(this, SetupActivity::class.java).putExtra(SetupActivity.EXTRA_DECOY, true)
+        if (!Pin.isSet(this, decoy = true)) { startActivity(choose); return }
+        AlertDialog.Builder(this)
+            .setTitle(R.string.decoy_title)
+            .setMessage(R.string.decoy_set_text)
+            .setPositiveButton(R.string.decoy_change) { _, _ -> startActivity(choose) }
+            .setNeutralButton(R.string.decoy_remove) { _, _ ->
+                Pin.removeDecoy(this)
+                Toast.makeText(this, R.string.decoy_removed, Toast.LENGTH_SHORT).show()
+            }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
     }
 
     // Todas a la vista hasta que se apague la pantalla, para que la tienda las actualice.

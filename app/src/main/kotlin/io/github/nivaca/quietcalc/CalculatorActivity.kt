@@ -425,22 +425,29 @@ class CalculatorActivity : Activity() {
             if (Throttle.isBlocked(this)) { runOnUiThread { compute(typed) }; return@execute }
             val pin = Pin.check(this, typed)
             val recovered = !pin && Recovery.check(this, typed)
-            val ok = pin || recovered
+            // El señuelo abre la bóveda vacía; cuenta como un acierto
+            val decoy = !pin && !recovered && Pin.check(this, typed, decoy = true)
+            val ok = pin || recovered || decoy
             if (ok) Throttle.succeeded(this) else Throttle.failed(this)
-            runOnUiThread { if (ok) unlock(recovered) else compute(typed) }
+            runOnUiThread { if (ok) unlock(recovered, decoy) else compute(typed) }
         }
     }
 
-    // El PIN (o el código) es bueno: la huella, si se pidió, y luego la bóveda.
-    private fun unlock(recovered: Boolean) {
+    // El PIN (o el código, o el señuelo) es bueno: la huella, si se pidió, y
+    // luego la bóveda. El señuelo pide la huella igual, para no distinguirse.
+    private fun unlock(recovered: Boolean, decoy: Boolean) {
         clearAll()
-        if (!Fingerprint.needed(this)) { openVault(recovered); return }
-        Fingerprint.ask(this) { given -> if (given) openVault(recovered) }
+        if (!Fingerprint.needed(this)) { openVault(recovered, decoy); return }
+        Fingerprint.ask(this) { given -> if (given) openVault(recovered, decoy) }
     }
 
-    private fun openVault(recovered: Boolean) {
+    private fun openVault(recovered: Boolean, decoy: Boolean) {
         unlocked = true
-        startActivity(Intent(this, VaultActivity::class.java).putExtra(VaultActivity.EXTRA_RECOVERED, recovered))
+        startActivity(
+            Intent(this, VaultActivity::class.java)
+                .putExtra(VaultActivity.EXTRA_RECOVERED, recovered)
+                .putExtra(VaultActivity.EXTRA_DECOY, decoy)
+        )
     }
 
     private fun compute(text: String) {

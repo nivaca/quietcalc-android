@@ -8,7 +8,7 @@ g55 5G on Android 16), where some apps had to stay out of sight and still
 work as before; the current one is 1.2. The idea of a vault behind a
 working calculator came from Calculator-Hide-Files, by Binondi Borthakur,
 which hides files; the way of hiding apps came from Hail, by aistra0528.
-Here I explain how it was made, in eleven stages.
+Here I explain how it was made, in twelve stages.
 
 quietcalc is free software, under the GNU General Public License, version 3
 or later. It carries only the Kotlin standard library (Apache License 2.0);
@@ -266,11 +266,41 @@ off or the notification is touched. The lock timer does not count
 meanwhile, since hiding an app in the middle of its update could break it.
 
 
+12. Closer to the phone's calculator, and a decoy
+-------------------------------------------------
+
+Three small differences from Google's calculator remained, and anyone who
+used both would notice them. The percent key divided by a hundred and
+nothing else, so `50+10%` gave 50.1; on the phone's calculator, and on any
+shop's receipt, it is 55. Now, after `+` or `−`, a percentage is taken of
+what comes before it, and with `×` or `÷` it is still a plain number. The
+parser only needed to remember whether a term was a percentage alone.
+Then the numbers: results were rounded to ten significant digits, and a
+long number typed alone came back rounded too. A double holds fifteen with
+certainty, so results now have fifteen, and a number without any
+operation stays as it was typed. On the screen the digits are grouped by
+thousands, with the separator of the phone's language; since the decimal
+key is always a point, a language that writes a decimal comma gets a
+narrow space instead of a point between thousands. The operators got a
+thin space on each side, but not a minus sign that begins a number. All
+of this is only in what is shown: the calculation, the history and what is
+copied keep the plain text.
+
+The decoy PIN answers another case: someone who makes you open the vault.
+A second PIN, chosen from the vault's menu, opens the same screen, but
+empty and with only Lock in its menu; the hidden apps stay hidden. It is
+kept like the real one, as a PBKDF2 hash with its own salt, and it is
+checked only after the real PIN and the recovery code fail. If the
+fingerprint is asked after the PIN, it is asked after the decoy too, so
+that the two look the same. Neither PIN may be chosen equal to the other.
+
+
 Testing
 -------
 
-There are 26 tests of the Kotlin code, run on the JVM: ten of the
-calculator (precedence, brackets, percentages, division by zero, the
+There are 29 tests of the Kotlin code, run on the JVM: ten of the
+calculator (precedence, brackets, percentages, also of what comes before,
+division by zero, the
 format of the results, the refusal of malformed numbers, brackets left
 open, products without ×, the scientific keys in radians and degrees and
 their errors, and which texts count as a calculation); two of the PIN
@@ -280,7 +310,9 @@ codes do not repeat, how it is shown); three of the limit on wrong PINs;
 and eight of the vault (an app noted before it is hidden, one that cannot
 be hidden forgotten, the order of the list, taking out, opening one app
 while the others hide, showing all of them without forgetting them,
-locking with failures counted, giving up the device owner). Twenty tests in Python check the Zenodo
+locking with failures counted, giving up the device owner); and three of
+what is shown (digits grouped by thousands, the separator of each
+language, the space around the operators). Twenty tests in Python check the Zenodo
 tool of the release. `tools/test.sh` runs them all at once.
 
 The app was also tried in Android's emulator (Android 16, a phone of
@@ -320,8 +352,16 @@ together, stayed visible past a lock timer of one minute, and were hidden
 again when the screen went off. The Play Store itself could not be tried,
 since the emulator has no Google account.
 
+For the twelfth: `50+10%` gave 55, a product of fifteen digits and a
+number of sixteen typed alone were shown whole and grouped, and the
+operators were spaced. A decoy PIN was set from the vault; the real PIN
+was refused as a decoy, and the decoy as a new real PIN. Typed in the
+calculator, the decoy asked for the fingerprint and opened the vault
+empty, with only Lock in its menu, while Calendar and Google's calculator
+stayed hidden; the real PIN still opened the vault with both.
+
 Without the texts of `LICENSES/`, the documentation and Gradle's wrapper,
-quietcalc has 63 files of its own (code, resources, texts, build files,
-the store texts, tests and tools) with about 6,200 lines: 2,230 of Kotlin
-in the app, 340 in its tests and 2,200 in the tools. The font is not
+quietcalc has 67 files of its own (code, resources, texts, build files,
+the store texts, tests and tools) with about 6,500 lines: 2,440 of Kotlin
+in the app, 410 in its tests and 2,200 in the tools. The font is not
 counted.
