@@ -1,0 +1,2 @@
+• Show all for updating, in the vault's menu: to other apps a hidden app looks uninstalled, so an app store may not update it. This shows every app of the vault until the screen goes off (the lock timer does not count meanwhile), so that the store can update them.
+• Percent as on the phone's own calculator: after + or −, a percentage is of the number before it, so 50+10% is 55 and 50−10% is 45 (it was 50.1 and 49.9). With × or ÷ it is still a plain number: 50×10% is 5.
