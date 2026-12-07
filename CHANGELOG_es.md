@@ -24,6 +24,9 @@ ocultas. El código está en [GitHub](https://github.com/nivaca/quietcalc-androi
 - Copiar y pegar: mantener pulsada la cuenta ofrece Copiar y Pegar (un texto
   pegado solo se toma si es una cuenta), y mantener pulsado el resultado en
   curso lo copia.
+- Una disposición apaisada: de lado, la calculadora muestra siempre las
+  teclas científicas, a la izquierda del teclado, bajo una pantalla más
+  baja.
 
 ## 1.1 — 2026-12-06
 

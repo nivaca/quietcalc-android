@@ -144,11 +144,14 @@ class Key(context: Context, label: String, val icon: Drawable? = null) : View(co
 }
 
 /**
- * The keypad: rows of four keys. It is as tall as five rows of round keys;
- * with more rows, as with the scientific ones, the keys become flatter.
+ * The keypad: rows of four keys (or of COLUMNS). It is as tall as five rows
+ * of round keys; with more rows, as with the scientific ones, the keys become
+ * flatter.
  */
 class KeyGrid(context: Context) : ViewGroup(context) {
     var rows = 5
+        set(value) { field = value; requestLayout() }
+    var columns = 4
         set(value) { field = value; requestLayout() }
     // Como cuántas filas de teclas redondas es de alta
     var tallAs = 5
@@ -158,7 +161,7 @@ class KeyGrid(context: Context) : ViewGroup(context) {
     private val edge = context.dp(4)
 
     // El ancho de una tecla, y el alto de la cuadrícula de cinco filas redondas
-    private fun keyWidth(width: Int) = (width - 2 * edge - 3 * gap) / 4
+    private fun keyWidth(width: Int) = (width - 2 * edge - (columns - 1) * gap) / columns
 
     override fun onMeasure(widthSpec: Int, heightSpec: Int) {
         val width = MeasureSpec.getSize(widthSpec)
@@ -176,8 +179,8 @@ class KeyGrid(context: Context) : ViewGroup(context) {
         for (i in 0 until childCount) {
             val child = getChildAt(i)
             if (child.visibility == GONE) continue
-            val row = index / 4
-            val column = index % 4
+            val row = index / columns
+            val column = index % columns
             val x = edge + column * (w + gap)
             val y = edge + row * (h + gap)
             child.measure(MeasureSpec.makeMeasureSpec(w, MeasureSpec.EXACTLY),

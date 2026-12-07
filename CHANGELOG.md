@@ -23,6 +23,8 @@ apps. The source is on [GitHub](https://github.com/nivaca/quietcalc-android).
 - Copy and paste: holding the calculation offers Copy and Paste (a pasted
   text is taken only if it is a calculation), and holding the live result
   copies it.
+- A landscape layout: on its side, the calculator shows the scientific keys
+  always, to the left of the keypad, under a lower display.
 
 ## 1.1 — 2026-12-06
 

@@ -55,18 +55,33 @@ class CalculatorActivity : Activity() {
             "Rad", "sin", "cos", "tan",
             "Inv", "e", "ln", "log",
         )
+        // De lado, las mismas en filas de tres
+        private val SCIENTIFIC_LANDSCAPE = listOf(
+            "Inv", "Rad", "√",
+            "sin", "cos", "tan",
+            "ln", "log", "e",
+            "π", "^", "!",
+        )
         // Con Inv, estas teclas hacen lo contrario
         private val INVERSE = mapOf(
             "√" to "x²", "sin" to "sin⁻¹", "cos" to "cos⁻¹", "tan" to "tan⁻¹",
             "ln" to "eˣ", "log" to "10ˣ",
         )
         private const val OPERATORS = "+−×÷^"
+        // De lado, las teclas son bajas: sus signos, más pequeños
+        private const val LANDSCAPE_LABELS = 0.55f
         // Lo que se puede pegar: lo que escriben las teclas
         private const val PASTABLE = "0123456789.+−×÷%()^!√πe"
-        // Expression text sizes, in sp: the largest, and the smallest before scrolling
-        private const val BIG = 72f
-        private const val SMALL = 40f
     }
+
+    // De lado, la pantalla es baja: la cuenta, más pequeña, y las teclas
+    // científicas siempre a la vista, a la izquierda
+    private val landscape by lazy {
+        resources.configuration.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE
+    }
+    // Expression text sizes, in sp: the largest, and the smallest before scrolling
+    private val big by lazy { if (landscape) 44f else 72f }
+    private val small by lazy { if (landscape) 28f else 40f }
 
     private lateinit var palette: Palette
     private lateinit var display: EditText
@@ -82,6 +97,8 @@ class CalculatorActivity : Activity() {
     private var showingResult = false
     private var degrees = true
     private var inverse = false
+    // Whether the scientific rows were open in portrait, kept across a turn
+    private var scientificWanted = false
     // PBKDF2 is slow on purpose: the PIN is checked off the main thread
     private val worker = Executors.newSingleThreadExecutor()
 
@@ -96,7 +113,8 @@ class CalculatorActivity : Activity() {
             expression = it.getString("expression", "")
             showingResult = it.getBoolean("result")
             degrees = it.getBoolean("degrees", true)
-            showScientific(it.getBoolean("scientific"))
+            scientificWanted = it.getBoolean("scientific")
+            showScientific(scientificWanted)
         }
         update()
         // Sin PIN todavía: lo primero es elegirlo
@@ -108,7 +126,8 @@ class CalculatorActivity : Activity() {
         state.putString("expression", expression)
         state.putBoolean("result", showingResult)
         state.putBoolean("degrees", degrees)
-        state.putBoolean("scientific", scientific.first().visibility == View.VISIBLE)
+        // De lado siempre se ven: lo que cuenta es cómo estaban en vertical
+        state.putBoolean("scientific", if (landscape) scientificWanted else scientific.first().visibility == View.VISIBLE)
     }
 
     // La ventana -----------------------------------------------------------
@@ -129,13 +148,15 @@ class CalculatorActivity : Activity() {
         more.setOnClickListener { showMenu(it) }
         bar.addView(more, FrameLayout.LayoutParams(dp(56), dp(56), Gravity.END or Gravity.CENTER_VERTICAL)
             .apply { marginEnd = dp(4) })
-        root.addView(bar, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(64)))
+        root.addView(bar, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(if (landscape) 48 else 64)))
 
         // The display: the expression, the live result, the key to expand
         val screen = FrameLayout(this)
         val column = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(16), dp(8), dp(24), 0)
+            setPadding(dp(16), dp(if (landscape) 0 else 8), dp(24), 0)
+            // De lado, la cuenta y el resultado van abajo, junto a las teclas
+            if (landscape) gravity = Gravity.BOTTOM
         }
         display = expressionField()
         column.addView(display, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT,
@@ -143,11 +164,11 @@ class CalculatorActivity : Activity() {
         preview = TextView(this).apply {
             // Holding the live result copies it
             setOnLongClickListener { copy(text.toString()); true }
-            textSize = 36f
+            textSize = if (landscape) 26f else 36f
             typeface = Palette.font
             gravity = Gravity.END
             setTextColor(palette.result)
-            setPadding(0, dp(8), 0, 0)
+            setPadding(0, dp(if (landscape) 0 else 8), 0, 0)
         }
         column.addView(preview, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT,
             LinearLayout.LayoutParams.WRAP_CONTENT))
@@ -158,6 +179,8 @@ class CalculatorActivity : Activity() {
         }
         screen.addView(expand, FrameLayout.LayoutParams(dp(56), dp(56), Gravity.START or Gravity.BOTTOM)
             .apply { marginStart = dp(8) })
+        // De lado, las teclas científicas no se pliegan
+        if (landscape) expand.visibility = View.GONE
         historyPanel = ScrollView(this).apply {
             visibility = View.GONE
             setBackgroundColor(palette.panel)
@@ -166,22 +189,35 @@ class CalculatorActivity : Activity() {
             FrameLayout.LayoutParams.MATCH_PARENT))
         root.addView(screen, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f))
 
-        // El teclado: las filas científicas, ocultas, y las de siempre
+        // El teclado: las filas científicas, ocultas, y las de siempre. De
+        // lado, las científicas van en una cuadrícula propia, a la izquierda
         grid = KeyGrid(this)
-        for (label in SCIENTIFIC) {
+        val sciGrid = if (landscape) KeyGrid(this).apply { columns = 3; rows = 4 } else grid
+        for (label in if (landscape) SCIENTIFIC_LANDSCAPE else SCIENTIFIC) {
             val key = makeKey(label)
-            key.textSp = 26f
-            key.visibility = View.GONE
+            key.textSp = if (landscape) 20f else 26f
+            if (!landscape) key.visibility = View.GONE
             scientific += key
-            grid.addView(key)
+            sciGrid.addView(key)
         }
         for (label in BASIC) grid.addView(makeKey(label).apply {
-            textSp = labelSize(label)
+            textSp = labelSize(label) * if (landscape) LANDSCAPE_LABELS else 1f
             // The signs of the operations, thin as on the system's calculator
             if (label in "×÷−+=") weight = 300
         })
-        root.addView(grid, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT,
-            LinearLayout.LayoutParams.WRAP_CONTENT).apply { bottomMargin = dp(2) })
+        if (landscape) {
+            // Las dos cuadrículas llenan juntas la parte de abajo
+            val pad = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+            pad.addView(sciGrid, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 3f))
+            pad.addView(grid, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 4f))
+            sciGrid.tallAs = 99
+            grid.tallAs = 99
+            root.addView(pad, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1.3f)
+                .apply { bottomMargin = dp(2) })
+        } else {
+            root.addView(grid, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT).apply { bottomMargin = dp(2) })
+        }
         paintKeys()
         return root
     }
@@ -210,7 +246,7 @@ class CalculatorActivity : Activity() {
             }
         })
         setOnTouchListener { _, event -> gestures.onTouchEvent(event); true }
-        setTextSize(TypedValue.COMPLEX_UNIT_SP, BIG)
+        setTextSize(TypedValue.COMPLEX_UNIT_SP, big)
         requestFocus()
     }
 
@@ -252,6 +288,8 @@ class CalculatorActivity : Activity() {
     }
 
     private fun showScientific(on: Boolean) {
+        // Landscape: always there, beside the keypad
+        if (landscape) return
         for (key in scientific) key.visibility = if (on) View.VISIBLE else View.GONE
         grid.rows = if (on) 8 else 5
         // Flatter keys take a smaller label
@@ -361,8 +399,8 @@ class CalculatorActivity : Activity() {
         val room = display.width - display.paddingLeft - display.paddingRight
         if (room <= 0) { display.post { fit() }; return }
         val paint = Paint(display.paint)
-        var sp = BIG
-        while (sp > SMALL) {
+        var sp = big
+        while (sp > small) {
             paint.textSize = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, sp, resources.displayMetrics)
             if (paint.measureText(expression) <= room) break
             sp -= 2f
