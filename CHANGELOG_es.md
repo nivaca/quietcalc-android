@@ -21,6 +21,9 @@ ocultas. El código está en [GitHub](https://github.com/nivaca/quietcalc-androi
 - El PIN se elige con un teclado propio, como el de la calculadora. El
   teclado del teléfono no ofrecía el punto para un PIN, así que un PIN con
   puntos no se podía escribir.
+- Un icono nuevo: los cuatro signos de una calculadora (+ − × =) en cuatro
+  teselas de esquinas redondas, sobre blanco, con una versión de un color
+  para los iconos con tema del teléfono.
 
 ## 1.0 — 2026-12-06
 

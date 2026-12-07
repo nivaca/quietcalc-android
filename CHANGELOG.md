@@ -19,6 +19,8 @@ apps. The source is on [GitHub](https://github.com/nivaca/quietcalc-android).
 - The PIN is chosen with a keypad of its own, like the calculator's. The
   phone's keyboard offered no point for a PIN, so a PIN with points could
   not be typed.
+- A new icon: the four signs of a calculator (+ − × =) on four rounded
+  tiles, on white, with a one-colour version for the phone's themed icons.
 
 ## 1.0 — 2026-12-06
 

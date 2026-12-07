@@ -26,7 +26,7 @@ Un analizador descendente recursivo calcula `+ − × ÷ %` y paréntesis, y ace
 
 ### El aspecto
 
-Imita la Calculadora de Google, la del teléfono, que no es software libre: se estudió solo por sus pantallas, en un emulador, y nada de ella se copió. Sus colores son los de la paleta Material You del sistema, que cualquier app puede usar, y quietcalc los toma de ahí para los mismos papeles, de modo que coinciden al píxel y cambian con el fondo de pantalla. Las teclas son una vista propia: redondas, se vuelven cuadradas de esquinas redondas al pulsarlas; al abrir las filas científicas, todas se aplanan en el mismo espacio. Cinco iconos vienen de Material Icons (Apache 2.0). La letra es la del sistema, pues la de Google no es libre.
+Imita la Calculadora de Google, la del teléfono, que no es software libre: se estudió solo por sus pantallas, en un emulador, y nada de ella se copió. Sus colores son los de la paleta Material You del sistema, que cualquier app puede usar, y quietcalc los toma de ahí para los mismos papeles, de modo que coinciden al píxel y cambian con el fondo de pantalla. Las teclas son una vista propia: redondas, se vuelven cuadradas de esquinas redondas al pulsarlas; al abrir las filas científicas, todas se aplanan en el mismo espacio. Cinco iconos vienen de Material Icons (Apache 2.0). La letra es la del sistema, pues la de Google no es libre. El icono es nuevo y propio, para no desentonar entre los del teléfono: cuatro teselas con + − × = sobre blanco, con una versión de un color para los iconos con tema.
 
 ### El PIN
 

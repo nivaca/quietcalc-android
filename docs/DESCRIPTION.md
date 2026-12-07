@@ -185,6 +185,9 @@ and no keyboard, and shrinks to fit; the live result is under it, and
 after `=` the result takes its place. The five small icons are from
 Google's open Material Icons. The letters are the phone's own font, since
 Google's is not free; that is the one difference that remains.
+The icon changed too, so as not to stand out among the phone's own: four
+rounded tiles with + − × = on white, drawn anew (Google's is a trademark
+and was not copied), with a one-colour version for themed icons.
 
 A real calculator needed what that one has: √, π, ^, !, the trigonometric
 functions in degrees or radians, ln and log, with Inv for the inverses, a

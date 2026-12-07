@@ -1,17 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Una calculadora: el cuerpo, la pantalla y nueve teclas -->
+<!-- El icono: los cuatro signos de una calculadora (+ − × =) en cuatro teselas de esquinas redondas -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+    <!-- Las teselas: tres oscuras y la del igual, más clara -->
     <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M40,30h28a4,4 0,0 1,4 4v40a4,4 0,0 1,-4 4h-28a4,4 0,0 1,-4 -4v-40a4,4 0,0 1,4 -4z" />
+        android:fillColor="#FF23466E"
+        android:pathData="M37,32h10a5,5 0 0,1 5,5v10a5,5 0 0,1 -5,5h-10a5,5 0 0,1 -5,-5v-10a5,5 0 0,1 5,-5zM61,32h10a5,5 0 0,1 5,5v10a5,5 0 0,1 -5,5h-10a5,5 0 0,1 -5,-5v-10a5,5 0 0,1 5,-5zM37,56h10a5,5 0 0,1 5,5v10a5,5 0 0,1 -5,5h-10a5,5 0 0,1 -5,-5v-10a5,5 0 0,1 5,-5z" />
     <path
-        android:fillColor="#FF37474F"
-        android:pathData="M41,35h26v9h-26z" />
+        android:fillColor="#FF5B8FD6"
+        android:pathData="M61,56h10a5,5 0 0,1 5,5v10a5,5 0 0,1 -5,5h-10a5,5 0 0,1 -5,-5v-10a5,5 0 0,1 5,-5z" />
+    <!-- Los signos, en trazos de puntas redondas -->
     <path
-        android:fillColor="#FF37474F"
-        android:pathData="M41,49h6v6h-6zM51,49h6v6h-6zM61,49h6v6h-6zM41,59h6v6h-6zM51,59h6v6h-6zM61,59h6v6h-6zM41,69h6v4h-6zM51,69h6v4h-6zM61,69h6v4h-6z" />
+        android:strokeColor="#FFE6EEFF"
+        android:strokeWidth="2.6"
+        android:strokeLineCap="round"
+        android:pathData="M36.5,42H47.5M42,36.5V47.5M60.5,42H71.5M38.1,62.1L45.9,69.9M45.9,62.1L38.1,69.9M60.5,63.5H71.5M60.5,68.5H71.5" />
 </vector>
