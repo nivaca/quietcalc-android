@@ -24,6 +24,17 @@ class ShownTest {
     }
 
     @Test
+    fun spacing() {
+        val t = Shown.THIN
+        assertEquals("12${t}+${t}5", Shown.spaced("12+5"))
+        assertEquals("2${t}×${t}(3${t}−${t}1)", Shown.spaced("2×(3−1)"))
+        // A minus that begins a number is a sign, and keeps close to it
+        assertEquals("−5${t}×${t}−2", Shown.spaced("−5×−2"))
+        assertEquals("(−1)", Shown.spaced("(−1)"))
+        assertEquals("10%${t}÷${t}2", Shown.spaced("10%÷2"))
+    }
+
+    @Test
     fun separatorByLanguage() {
         assertEquals(",", Shown.separator(Locale.US))
         // Con coma decimal, un espacio estrecho, pues la tecla decimal es un punto

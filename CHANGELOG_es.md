@@ -19,6 +19,8 @@ ocultas. El código está en [GitHub](https://github.com/nivaca/quietcalc-androi
   quince cifras significativas en lugar de diez. Al copiar, el número sale
   sin separadores. Un número solo seguido de = queda como se escribió, sin
   redondear.
+- Un espacio fino a cada lado de + − × ÷ en la pantalla, como en la
+  calculadora del teléfono; el − que empieza un número queda pegado a él.
 
 ## 1.2 — 2026-12-07
 

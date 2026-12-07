@@ -18,6 +18,8 @@ apps. The source is on [GitHub](https://github.com/nivaca/quietcalc-android).
   significant digits instead of ten. Copying gives the number without
   separators. A number typed alone and followed by = stays as it was typed,
   without rounding.
+- A thin space on each side of + − × ÷ on the screen, as on the phone's own
+  calculator; a minus that begins a number keeps close to it.
 
 ## 1.2 — 2026-12-07
 

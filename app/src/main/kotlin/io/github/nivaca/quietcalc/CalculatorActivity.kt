@@ -383,8 +383,8 @@ class CalculatorActivity : Activity() {
 
     // La pantalla ------------------------------------------------------------
 
-    // The text as shown: numbers grouped by thousands
-    private fun shown(text: String) = Shown.grouped(text, separator)
+    // The text as shown: numbers grouped by thousands, operators spaced
+    private fun shown(text: String) = Shown.spaced(Shown.grouped(text, separator))
 
     private fun update() {
         val text = shown(expression)

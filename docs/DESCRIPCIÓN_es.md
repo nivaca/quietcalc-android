@@ -22,7 +22,7 @@ Está escrito en Kotlin 2.2, sin código nativo, sin AndroidX y sin otra bibliot
 
 ### La calculadora
 
-Un analizador descendente recursivo calcula `+ − × ÷ %`, paréntesis y las teclas científicas (√, π, e, potencias, factorial, logaritmos y trigonometría, en grados o radianes). Un paréntesis abierto al final se da por cerrado, y 2π o 3(4+1) multiplican sin ×. El resultado se muestra mientras se escribe, con quince cifras significativas, y en notación científica si no cabe; las cifras se agrupan de tres en tres solo en la pantalla. El historial solo guarda cuentas con alguna operación: un número solo, como un PIN, nunca entra. Mantener pulsada la cuenta ofrece copiarla o pegar otra (solo si es una cuenta); de lado, las teclas científicas van siempre a la izquierda del teclado.
+Un analizador descendente recursivo calcula `+ − × ÷ %`, paréntesis y las teclas científicas (√, π, e, potencias, factorial, logaritmos y trigonometría, en grados o radianes). Un paréntesis abierto al final se da por cerrado, y 2π o 3(4+1) multiplican sin ×. El resultado se muestra mientras se escribe, con quince cifras significativas, y en notación científica si no cabe; las cifras se agrupan de tres en tres, y los operadores llevan un espacio fino, solo en la pantalla. El historial solo guarda cuentas con alguna operación: un número solo, como un PIN, nunca entra. Mantener pulsada la cuenta ofrece copiarla o pegar otra (solo si es una cuenta); de lado, las teclas científicas van siempre a la izquierda del teclado.
 
 ### El aspecto
 

@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 /*
  * Cómo se ve una cuenta en la pantalla: las cifras agrupadas de tres en tres
- * (1,234,567), sin tocar lo que se guarda ni lo que se calcula.
+ * (1,234,567) y un espacio fino alrededor de los operadores, sin tocar lo que
+ * se guarda ni lo que se calcula.
  */
 package io.github.nivaca.quietcalc
 
@@ -33,6 +34,22 @@ object Shown {
                 }
             }
         }
+
+    // Thin space, about a fifth of the font's size
+    const val THIN = "\u2009"
+
+    // Lo que puede acabar un número: tras ello, un − es una resta y no un signo
+    private const val ENDS_OPERAND = ")%!πe."
+
+    /** TEXT with a thin space on each side of + − × ÷, but not of a minus sign. */
+    fun spaced(text: String): String = buildString {
+        text.forEachIndexed { k, c ->
+            val before = text.getOrNull(k - 1)
+            val binary = c in "+×÷" ||
+                (c == '−' && before != null && (before.isDigit() || before in ENDS_OPERAND))
+            if (binary) append(THIN).append(c).append(THIN) else append(c)
+        }
+    }
 
     // Lo contrario: quita los separadores, para copiar el número tal cual
     fun plain(text: String, separator: String) = text.replace(separator, "")
