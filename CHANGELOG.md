@@ -20,6 +20,9 @@ apps. The source is on [GitHub](https://github.com/nivaca/quietcalc-android).
   checked for five minutes from the last one; even the right PIN is
   calculated as a number, with no message. Then one more try is allowed, and
   another wrong PIN waits again.
+- Copy and paste: holding the calculation offers Copy and Paste (a pasted
+  text is taken only if it is a calculation), and holding the live result
+  copies it.
 
 ## 1.1 — 2026-12-06
 

@@ -10,14 +10,19 @@ package io.github.nivaca.quietcalc
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.UiModeManager
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.Intent
 import android.graphics.Paint
 import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.GradientDrawable
+import android.os.Build
 import android.os.Bundle
 import android.text.InputType
 import android.util.TypedValue
+import android.view.GestureDetector
 import android.view.Gravity
+import android.view.MotionEvent
 import android.view.View
 import android.widget.EditText
 import android.widget.FrameLayout
@@ -26,6 +31,7 @@ import android.widget.LinearLayout
 import android.widget.PopupMenu
 import android.widget.ScrollView
 import android.widget.TextView
+import android.widget.Toast
 import java.util.concurrent.Executors
 
 class CalculatorActivity : Activity() {
@@ -55,6 +61,8 @@ class CalculatorActivity : Activity() {
             "ln" to "eˣ", "log" to "10ˣ",
         )
         private const val OPERATORS = "+−×÷^"
+        // Lo que se puede pegar: lo que escriben las teclas
+        private const val PASTABLE = "0123456789.+−×÷%()^!√πe"
         // Expression text sizes, in sp: the largest, and the smallest before scrolling
         private const val BIG = 72f
         private const val SMALL = 40f
@@ -133,6 +141,8 @@ class CalculatorActivity : Activity() {
         column.addView(display, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT,
             LinearLayout.LayoutParams.WRAP_CONTENT))
         preview = TextView(this).apply {
+            // Holding the live result copies it
+            setOnLongClickListener { copy(text.toString()); true }
             textSize = 36f
             typeface = Palette.font
             gravity = Gravity.END
@@ -190,8 +200,16 @@ class CalculatorActivity : Activity() {
             setColor(palette.cursor)
             setSize(dp(2), 1)
         }
-        // Tapping the text does not move the cursor: it stays at the end
-        setOnTouchListener { _, _ -> true }
+        // Tocar el texto no mueve el cursor, que queda al final; mantenerlo
+        // pulsado ofrece copiar y pegar
+        val gestures = GestureDetector(this@CalculatorActivity, object : GestureDetector.SimpleOnGestureListener() {
+            override fun onDown(e: MotionEvent) = true
+            override fun onLongPress(e: MotionEvent) {
+                performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS)
+                copyMenu(this@apply)
+            }
+        })
+        setOnTouchListener { _, event -> gestures.onTouchEvent(event); true }
         setTextSize(TypedValue.COMPLEX_UNIT_SP, BIG)
         requestFocus()
     }
@@ -391,6 +409,43 @@ class CalculatorActivity : Activity() {
         } catch (_: Evaluator.Error) {
             preview.text = getString(R.string.error)
         }
+    }
+
+    // Copiar y pegar ---------------------------------------------------------
+
+    private fun copyMenu(anchor: View) {
+        val popup = PopupMenu(this, anchor, Gravity.END)
+        if (expression.isNotEmpty()) popup.menu.add(0, 1, 0, android.R.string.copy)
+        if (pasted() != null) popup.menu.add(0, 2, 1, android.R.string.paste)
+        if (popup.menu.size() == 0) return
+        popup.setOnMenuItemClickListener { item ->
+            when (item.itemId) {
+                1 -> copy(expression)
+                2 -> { pasted()?.let { start(it) }; update() }
+            }
+            true
+        }
+        popup.show()
+    }
+
+    private fun copy(text: String) {
+        if (text.isEmpty()) return
+        val clipboard = getSystemService(ClipboardManager::class.java)
+        clipboard.setPrimaryClip(ClipData.newPlainText(getString(R.string.app_name), text))
+        // From Android 13 on, the system says it itself
+        if (Build.VERSION.SDK_INT < 33) Toast.makeText(this, R.string.copied, Toast.LENGTH_SHORT).show()
+    }
+
+    // El texto del portapapeles, en los signos de las teclas; null si no es una cuenta.
+    private fun pasted(): String? {
+        val clip = getSystemService(ClipboardManager::class.java).primaryClip ?: return null
+        if (clip.itemCount == 0) return null
+        val text = clip.getItemAt(0).coerceToText(this)?.toString()?.trim() ?: return null
+        // With points too, commas separate thousands; alone, they are the decimal point
+        val decimal = if ('.' in text) text.replace(",", "") else text.replace(',', '.')
+        val keys = decimal.replace(" ", "").replace('*', '×').replace('/', '÷').replace('-', '−')
+            .replace('x', '×')
+        return keys.takeIf { it.isNotEmpty() && it.length <= 100 && it.all { c -> c in PASTABLE } }
     }
 
     // El historial y el menú --------------------------------------------------

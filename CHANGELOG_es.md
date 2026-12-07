@@ -21,6 +21,9 @@ ocultas. El código está en [GitHub](https://github.com/nivaca/quietcalc-androi
   que se escriba se comprueba durante cinco minutos desde el último; hasta
   el PIN bueno se calcula como un número, sin aviso. Luego se permite un
   intento más, y otro PIN equivocado vuelve a esperar.
+- Copiar y pegar: mantener pulsada la cuenta ofrece Copiar y Pegar (un texto
+  pegado solo se toma si es una cuenta), y mantener pulsado el resultado en
+  curso lo copia.
 
 ## 1.1 — 2026-12-06
 
