@@ -73,9 +73,18 @@ Using it
 It is a calculator, made to look like the phone's own: `+ − × ÷ %` and
 brackets, with the result shown while you type, a history, and scientific
 keys under the arrows above the keypad (√, π, ^, !, sin, cos, tan, ln, log,
-e; Inv and Rad/Deg). To open the vault, type the PIN and press `=`. A wrong
-PIN is calculated as any other number, so nothing shows that there is a
-vault.
+e; Inv and Rad/Deg), which are always there when the phone is on its side.
+Holding the calculation offers Copy and Paste; holding the live result
+copies it. To open the vault, type the PIN and press `=`. A wrong PIN is
+calculated as any other number, so nothing shows that there is a vault.
+After five wrong PINs in a row, nothing typed is checked for five minutes,
+not even the right PIN, and nothing says so.
+
+With the PIN comes a **recovery code** of sixteen digits, shown only once.
+Write it down and keep it away from the phone: if you forget the PIN, type
+the code in the calculator and press `=`, and the vault opens and asks for
+a new PIN. Without the PIN or the code, the vault's apps stay hidden until
+the phone is reset to factory settings.
 
 The vault can also ask for your fingerprint after the PIN: switch on
 **⋮ > Ask for the fingerprint after the PIN** in the vault (it is also
@@ -89,13 +98,14 @@ In the vault:
 - **Tap** an app to open it. The others stay hidden, and a notification
   ("Tap to close", silent and never on the lock screen) stays while it is
   open; Android does not let it go without its small icon in the status
-  bar. When the screen goes off, when the
-  notification is touched, or when the time chosen in **⋮ > Lock after…**
-  has passed, it is hidden again.
+  bar. When the screen goes off, when the notification is touched, or when
+  the time chosen in **⋮ > Lock after…** has passed, it is hidden again.
 - **Hold** an app to take it out of the vault (it is visible again, as
   before) or to uninstall it, with its data.
 - **⋮ > Lock** hides everything at once; **⋮ > Change the PIN**; **⋮ > Ask
-  for the fingerprint after the PIN** switches the fingerprint on or off.
+  for the fingerprint after the PIN** switches the fingerprint on or off;
+  **⋮ > Lock after…** sets the timer (off at first); **⋮ > New recovery
+  code** makes a new code, and the old one stops working.
 - **⋮ > Stop being device owner** makes every app visible again and gives
   up the device owner, so that quietcalc can be uninstalled like any other
   app. Without that step, Android does not let it be uninstalled.

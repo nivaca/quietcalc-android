@@ -74,9 +74,19 @@ Uso
 Es una calculadora, con el aspecto de la del propio teléfono: `+ − × ÷ %` y
 paréntesis, con el resultado a la vista mientras se escribe, un historial y
 teclas científicas bajo las flechas que hay sobre el teclado (√, π, ^, !,
-sin, cos, tan, ln, log, e; Inv y Rad/Deg). Para abrir la bóveda, escriba el
-PIN y pulse `=`. Un PIN equivocado se calcula como cualquier otro número,
-así que nada delata que haya una bóveda.
+sin, cos, tan, ln, log, e; Inv y Rad/Deg), que están siempre a la vista con
+el teléfono de lado. Mantener pulsada la cuenta ofrece Copiar y Pegar;
+mantener pulsado el resultado en curso lo copia. Para abrir la bóveda,
+escriba el PIN y pulse `=`. Un PIN equivocado se calcula como cualquier
+otro número, así que nada delata que haya una bóveda. Tras cinco PIN
+equivocados seguidos, nada de lo que se escriba se comprueba durante cinco
+minutos, ni siquiera el PIN bueno, y nada lo dice.
+
+Con el PIN viene un **código de recuperación** de dieciséis cifras, que se
+muestra una sola vez. Anótelo y guárdelo lejos del teléfono: si olvida el
+PIN, escriba el código en la calculadora y pulse `=`, y la bóveda se abre y
+pide un PIN nuevo. Sin el PIN ni el código, las apps de la bóveda quedan
+ocultas hasta que el teléfono se restablezca a los valores de fábrica.
 
 La bóveda puede pedir además su huella después del PIN: active **⋮ > Pedir
 la huella después del PIN** en la bóveda (también se ofrece al elegir el
@@ -91,13 +101,15 @@ En la bóveda:
 - **Toque** una app para abrirla. Las demás siguen ocultas, y mientras está
   abierta queda una notificación («Toque para cerrar», silenciosa y nunca en
   la pantalla de bloqueo); Android no deja quitarle su pequeño icono en la
-  barra de estado. Cuando se apaga la pantalla,
-  cuando se toca la notificación o cuando pasa el tiempo elegido en **⋮ >
-  Cerrar tras…**, vuelve a ocultarse.
+  barra de estado. Cuando se apaga la pantalla, cuando se toca la
+  notificación o cuando pasa el tiempo elegido en **⋮ > Cerrar tras…**,
+  vuelve a ocultarse.
 - **Mantenga pulsada** una app para sacarla de la bóveda (vuelve a verse,
   como antes) o para desinstalarla, con sus datos.
 - **⋮ > Cerrar** lo oculta todo de una vez; **⋮ > Cambiar el PIN**; **⋮ >
-  Pedir la huella después del PIN** enciende o apaga la huella.
+  Pedir la huella después del PIN** enciende o apaga la huella; **⋮ >
+  Cerrar tras…** pone el reloj (apagado al principio); **⋮ > Código de
+  recuperación nuevo** hace un código nuevo, y el anterior deja de servir.
 - **⋮ > Dejar de ser propietaria del dispositivo** hace visibles de nuevo
   todas las apps y renuncia a ese papel, para que quietcalc pueda
   desinstalarse como cualquier otra app. Sin ese paso, Android no deja
