@@ -3,6 +3,13 @@
 All notable changes to quietcalc, a calculator that keeps a vault of hidden
 apps. The source is on [GitHub](https://github.com/nivaca/quietcalc-android).
 
+## Unreleased
+
+- The release script (`tools/release.py`) makes the tag with
+  nicolasvaughan@proton.me, the address of the signing key, as the
+  tagger's, so that GitHub shows the tag as verified; the commits keep
+  their own address.
+
 ## 1.5 — 2026-12-07
 
 - The READMEs explain the setup step by step (backups, removing every
