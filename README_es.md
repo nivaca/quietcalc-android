@@ -24,6 +24,16 @@ versión 3 o posterior. Su autor es Nicolas Vaughan
 (nicolasvaughan@proton.me).
 
 
+Capturas de pantalla
+--------------------
+
+<p>
+<a href="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png"><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="200" alt="La calculadora"></a>
+<a href="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png"><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="200" alt="Más teclas, en el tema oscuro"></a>
+<a href="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png"><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="200" alt="Los avisos antes de elegir el PIN"></a>
+</p>
+
+
 Por qué propietaria del dispositivo
 -----------------------------------
 

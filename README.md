@@ -22,6 +22,16 @@ quietcalc is free software, under the GNU General Public License, version 3
 or later. By Nicolas Vaughan (nicolasvaughan@proton.me).
 
 
+Screenshots
+-----------
+
+<p>
+<a href="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png"><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="200" alt="The calculator"></a>
+<a href="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png"><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="200" alt="More keys, in the dark theme"></a>
+<a href="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png"><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="200" alt="The warnings before choosing the PIN"></a>
+</p>
+
+
 Why the device owner
 --------------------
 
@@ -338,8 +348,9 @@ publishes what is missing.
 F-Droid
 -------
 
-The description, the icon and the notes of each version for F-Droid are in
-`fastlane/metadata/android/` (in English and Spanish). The build recipe for
+The description, the icon, the screenshots and the notes of each version
+for F-Droid are in `fastlane/metadata/android/` (in English and Spanish;
+the screenshots in English). The build recipe for
 F-Droid's own repository is `fdroid/io.github.nivaca.quietcalc.yml`: it
 builds the tag `vVERSION` from the folder `app`, and finds new versions by
 their tags. `tools/check_reproducible.py [VERSION]` checks, as F-Droid
