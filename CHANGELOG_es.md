@@ -17,9 +17,9 @@ ocultas. El código está en [GitHub](https://github.com/nivaca/quietcalc-androi
   un acceso directo de antes sigue sirviendo; la calculadora misma se
   llama ahora `MainActivity`. Las pruebas comprueban que los iconos
   tengan los colores de las teclas y que cada esquema tenga su entrada.
-- El guion de publicación (`tools/release.py`) pone la etiqueta con
-  nicolasvaughan@proton.me como dirección de quien etiqueta, la única de
-  la clave pública que acompaña cada versión.
+- `GPG-KEY-quietcalc.asc`, la clave pública que acompaña cada versión,
+  vuelve a tener las dos identidades de la clave de firma; la que salió
+  con la 1.6 tenía solo una. La clave y sus firmas son las mismas.
 
 ## 1.6 — 2026-12-27
 

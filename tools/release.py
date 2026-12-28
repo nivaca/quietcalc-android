@@ -90,9 +90,9 @@ DESCRIPTION = ('Release a new version of quietcalc on GitHub, '
                'from the "Unreleased" sections of the changelogs.')
 
 
-#  Quien firma la etiqueta lleva el correo público, el de la clave publicada,
-#  para que GitHub la muestre como verificada (no cambia el de los commits)
-TAGGER = ('-c', 'user.email=nicolasvaughan@proton.me')
+#  Quien firma la etiqueta lleva el correo principal de la clave, para que
+#  GitHub la muestre como verificada (no cambia el de los commits)
+TAGGER = ('-c', 'user.email=nivaca@fastmail.com')
 
 
 def zenodo_token() -> bool:

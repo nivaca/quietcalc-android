@@ -16,9 +16,9 @@ apps. The source is on [GitHub](https://github.com/nivaca/quietcalc-android).
   `.CalculatorActivity`, so a shortcut made before is still good; the
   calculator itself is now `MainActivity`. Tests check that the icons
   have the colours of the keys and that each scheme has its entry.
-- The release script (`tools/release.py`) makes the tag with
-  nicolasvaughan@proton.me as the tagger's address, the only address of
-  the public key published with each release.
+- `GPG-KEY-quietcalc.asc`, the public key attached to each release, has
+  both identities of the signing key again; the copy published with 1.6
+  had only one of them. The key and its signatures are the same.
 
 ## 1.6 — 2026-12-27
 
