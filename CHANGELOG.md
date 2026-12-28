@@ -5,6 +5,18 @@ apps. The source is on [GitHub](https://github.com/nivaca/quietcalc-android).
 
 ## Unreleased
 
+- **On the phone the app is called Calculator** (Calculadora in Spanish), in
+  the launcher, in Settings > Apps, in its notification and over the
+  fingerprint prompt. The name quietcalc was the first thing that called
+  attention to it. The project and the package keep their names, so it
+  installs over 1.8 and keeps device owner, the PIN and the vault.
+- **A new icon, with fixed colours**: + − × = on one blue-grey plate, with
+  the corner of the = in green. The icon took the colours of the phone's
+  palette, and changed in dark mode, while those of the other apps do not:
+  in a launcher without themed icons it was the odd one out.
+- "Key colours" changes only the keys. There is one launcher entry instead
+  of three; if Material or Holo was chosen, a shortcut on the home screen
+  may have to be put there again.
 - `tools/check_reproducible.py` builds without the signing key wherever the
   key is; it stopped if the key was in its usual folder.
 

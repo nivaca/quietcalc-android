@@ -81,52 +81,46 @@ class SchemesTest {
     // Los archivos de la app, desde la carpeta del módulo (donde Gradle corre las pruebas)
     private fun res(path: String) = File("src/main/$path").readText()
 
-    // name="icon_holo_equals" -> "#FF007EA7", of one colours file
-    private fun iconColours(path: String): Map<String, String> =
-        Regex("""<color name="([a-z_]+)">([^<]+)</color>""").findAll(res(path))
-            .associate { it.groupValues[1] to it.groupValues[2] }
-
     @Test
-    fun theIconsHaveTheColoursOfTheKeys() {
-        for ((path, dark) in listOf("res/values/icon_colors.xml" to false, "res/values-night/icon_colors.xml" to true)) {
-            val colours = iconColours(path)
-            for (name in Schemes.NAMES.drop(1)) {
-                val s = Schemes.fixed(name, dark)!!
-                val expected = mapOf("background" to s.background, "operation" to s.operation,
-                    "on_operation" to s.onOperation, "equals" to s.equals, "on_equals" to s.onEquals)
-                for ((role, colour) in expected) {
-                    val written = colours.getValue("icon_${name}_$role")
-                    assertEquals("$path: icon_${name}_$role", String.format("#%08X", colour), written.uppercase())
-                }
-            }
-            // Los del sistema salen de la paleta de Android, como las teclas
-            for (role in listOf("background", "operation", "on_operation", "equals", "on_equals"))
-                assertTrue("$path: icon_system_$role", colours.getValue("icon_system_$role").startsWith("@android:color/system_"))
-        }
+    fun theIconHasFixedColours() {
+        val colours = Regex("""<color name="([a-z_]+)">([^<]+)</color>""")
+            .findAll(res("res/values/icon_colors.xml")).associate { it.groupValues[1] to it.groupValues[2] }
+        // Ni la paleta del sistema ni transparencias: el color, escrito
+        for ((name, value) in colours) assertTrue(name, Regex("#FF[0-9A-F]{6}").matches(value))
+        val drawing = res("res/drawable/ic_launcher_foreground.xml") + res("res/mipmap-anydpi/ic_launcher.xml")
+        val used = Regex("@color/([a-z_]+)").findAll(drawing).map { it.groupValues[1] }.toSet()
+        assertEquals(colours.keys, used)
+        // No dark version of the icon or its colours in any other folder
+        val others = File("src/main/res").walk().filter { it.isFile && it.parentFile.name != "values" }
+            .filter { it.name == "icon_colors.xml" || "name=\"icon_" in it.takeIf { f -> f.extension == "xml" }?.readText().orEmpty() }
+        assertEquals(emptyList<File>(), others.toList())
     }
 
     @Test
-    fun everySchemeHasItsLauncherEntry() {
-        assertEquals(Schemes.NAMES.toSet(), Schemes.LAUNCHERS.keys)
+    fun thereIsOneLauncherEntry() {
         val manifest = res("AndroidManifest.xml")
-        val aliases = Regex("""<activity-alias(.*?)</activity-alias>""", RegexOption.DOT_MATCHES_ALL).findAll(manifest)
-            .map { it.groupValues[1] }.toList()
-        assertEquals(Schemes.LAUNCHERS.size, aliases.size)
-        for ((name, alias) in Schemes.LAUNCHERS) {
-            val entry = aliases.single { "android:name=\"$alias\"" in it }
-            // Each one opens the calculator from the launcher, with the icon of its colours
-            assertTrue(alias, "android:targetActivity=\".MainActivity\"" in entry)
-            assertTrue(alias, "android.intent.category.LAUNCHER" in entry)
-            val icon = if (name == "system") "@mipmap/ic_launcher" else "@mipmap/ic_launcher_$name"
-            assertTrue(alias, "android:icon=\"$icon\"" in entry)
-            // Solo la del sistema está activa al instalar
-            assertEquals(alias, name != "system", "android:enabled=\"false\"" in entry)
-            assertTrue(alias, "ic_launcher_foreground_$name" in res("res/mipmap-anydpi/${icon.removePrefix("@mipmap/")}.xml"))
-        }
-        // El cambio de entrada lo hace App al salir de la app: debe estar en el manifiesto
+        val entry = Regex("""<activity-alias(.*?)</activity-alias>""", RegexOption.DOT_MATCHES_ALL).findAll(manifest)
+            .map { it.groupValues[1] }.single()
+        // El nombre de siempre, para los accesos directos ya puestos
+        assertTrue("android:name=\"${LauncherIcon.ENTRY}\"" in entry)
+        assertTrue("android:targetActivity=\".MainActivity\"" in entry)
+        assertTrue("android.intent.category.LAUNCHER" in entry)
+        assertTrue("android:icon=\"@mipmap/ic_launcher\"" in entry)
+        assertTrue("android:enabled" !in entry)
+        // App turns it on again after 1.7 and 1.8: it has to be in the manifest
         assertTrue(Regex("""<application\s+android:name="\.App"""").containsMatchIn(manifest))
-        // The calculator itself is no longer a launcher entry
+        // La calculadora misma no es una entrada del lanzador
         val main = Regex("""<activity\s+android:name="\.MainActivity"[^>]*>""").find(manifest)!!.value
         assertTrue(main.endsWith("/>"))
+    }
+
+    @Test
+    fun theNameSaysOnlyCalculator() {
+        // En el lanzador, en la notificación y sobre la huella
+        for ((folder, name) in listOf("values" to "Calculator", "values-es" to "Calculadora")) {
+            val strings = res("res/$folder/strings.xml")
+            for (key in listOf("app_name", "notif_channel", "fingerprint_title"))
+                assertTrue("$folder: $key", "<string name=\"$key\">$name</string>" in strings)
+        }
     }
 }

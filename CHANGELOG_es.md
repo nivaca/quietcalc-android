@@ -5,6 +5,18 @@ ocultas. El código está en [GitHub](https://github.com/nivaca/quietcalc-androi
 
 ## Sin publicar
 
+- **En el teléfono la app se llama Calculadora** (Calculator en inglés): en
+  el lanzador, en Ajustes > Apps, en su notificación y sobre la huella. El
+  nombre quietcalc era lo primero que llamaba la atención. El proyecto y el
+  paquete conservan el suyo, así que se instala sobre la 1.8 y mantiene la
+  propiedad del dispositivo, el PIN y la bóveda.
+- **Icono nuevo, de colores fijos**: + − × = en una sola placa gris azulada,
+  con la esquina del = en verde. El anterior tomaba los colores de la paleta
+  del teléfono y cambiaba en modo oscuro, y los de las demás apps no lo
+  hacen: en un lanzador sin iconos con tema era el que desentonaba.
+- “Colores de las teclas” cambia solo las teclas. Hay una entrada en el
+  lanzador en lugar de tres; si se había elegido Material u Holo, puede que
+  haya que volver a poner el acceso directo en la pantalla de inicio.
 - `tools/check_reproducible.py` compila sin la clave de firma esté donde
   esté; se detenía si la clave estaba en su carpeta de costumbre.
 

@@ -93,7 +93,7 @@ class Palette(context: Context) {
 
         /**
          * Keeps NAME as the scheme of the keys; the activities take it when they
-         * are made again, and the launcher icon when the app is left (see LauncherIcon).
+         * are made again. The launcher icon does not change with it.
          */
         fun choose(context: Context, name: String) {
             context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY, name).apply()

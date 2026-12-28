@@ -85,8 +85,8 @@ atrás.
   de trabajo, otro usuario) borra las apps que hay en él, con sus datos.
   Para volver a añadir las cuentas hacen falta sus contraseñas y sus
   segundos factores. Haga antes copias de seguridad (véanse los pasos).
-- **El teléfono muestra que está administrado.** Android pone a quietcalc
-  entre las apps de administración del dispositivo, en Ajustes, y en muchos
+- **El teléfono muestra que está administrado.** Android pone la app
+  (como Calculadora) entre las apps de administración del dispositivo, en Ajustes, y en muchos
   teléfonos aparece una línea como «Este dispositivo pertenece a tu
   organización» en la pantalla de bloqueo, al pie de los ajustes rápidos o
   en Ajustes. Quien sepa lo que eso significa sabrá que alguna app es la
@@ -196,8 +196,8 @@ las demás para comprobar que siguen con la sesión abierta.
 para desarrolladores. Mientras esté activa, cualquiera con un computador
 puede ver la lista de apps ocultas.
 
-**9. Elija el PIN.** Abra quietcalc (ese es su nombre en el teléfono) y
-elija un PIN: de 4 a 16 caracteres, cifras y, si quiere, puntos
+**9. Elija el PIN.** Abra quietcalc, que en el teléfono se llama
+**Calculadora**, y elija un PIN: de 4 a 16 caracteres, cifras y, si quiere, puntos
 (`3.1.4159`). Luego anote el código de recuperación que se muestra, lejos
 del teléfono. Puede pedir ya la huella y, más tarde, desde el menú de la
 bóveda, un PIN señuelo y un tiempo de cierre.
@@ -221,9 +221,9 @@ el teléfono de lado. Las cifras se agrupan de tres en tres, como en el idioma d
 elige los **colores de las teclas** (la paleta Material You del teléfono,
 como de costumbre, o colores fijos al estilo de Material, de Android 5 a
 11, o de Holo, de Android 4, cada uno en claro y en oscuro; el icono de
-la app toma los mismos colores) y elige el
+la app no cambia) y elige el
 **idioma**: el del teléfono, inglés o español (en Android 13 y
-posteriores, lo mismo que Ajustes > Apps > quietcalc > Idioma).
+posteriores, lo mismo que Ajustes > Apps > Calculadora > Idioma).
 Mantener pulsada la cuenta ofrece Copiar y Pegar;
 mantener pulsado el resultado en curso lo copia. Para abrir la bóveda,
 escriba el PIN y pulse `=`. Un PIN equivocado se calcula como cualquier

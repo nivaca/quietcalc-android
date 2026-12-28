@@ -1,19 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Los colores de los iconos, los mismos de las teclas (Schemes.kt y Palette): la versión clara; la oscura está en values-night -->
+<!-- Los colores del icono. Son fijos, sin versión oscura ni paleta del sistema:
+     los iconos de las demás apps tampoco cambian, y uno que lo hiciera se
+     notaría entre ellos -->
 <resources>
-    <color name="icon_system_background">@android:color/system_neutral1_10</color>
-    <color name="icon_system_operation">@android:color/system_accent2_100</color>
-    <color name="icon_system_on_operation">@android:color/system_accent2_800</color>
-    <color name="icon_system_equals">@android:color/system_accent3_600</color>
-    <color name="icon_system_on_equals">@android:color/system_accent3_0</color>
-    <color name="icon_material_background">#FFFAFAFA</color>
-    <color name="icon_material_operation">#FFB2DFDB</color>
-    <color name="icon_material_on_operation">#FF004D40</color>
-    <color name="icon_material_equals">#FF00796B</color>
-    <color name="icon_material_on_equals">#FFFFFFFF</color>
-    <color name="icon_holo_background">#FFF3F3F3</color>
-    <color name="icon_holo_operation">#FFE0E0E0</color>
-    <color name="icon_holo_on_operation">#FF00658A</color>
-    <color name="icon_holo_equals">#FF007EA7</color>
-    <color name="icon_holo_on_equals">#FFFFFFFF</color>
+    <color name="icon_background">#FFCFD8DC</color>
+    <color name="icon_plate">#FF78909C</color>
+    <color name="icon_plate_dark">#FF546E7A</color>
+    <color name="icon_equals">#FF00BFA5</color>
+    <color name="icon_sign">#FFFFFFFF</color>
 </resources>

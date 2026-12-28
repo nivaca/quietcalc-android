@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">quietcalc</string>
+    <string name="app_name">Calculadora</string>
     <string name="error">Error</string>
 
     <string name="setup_title">El PIN de la bóveda</string>
@@ -43,7 +43,7 @@
     <string name="release_text">Todas las apps de la bóveda volverán a estar a la vista, y esta app dejará de ser la propietaria del dispositivo; después se podrá desinstalar. ¿Seguir?</string>
     <string name="release_done">Listo: las apps están a la vista, y esta app ya no es la propietaria del dispositivo.</string>
 
-    <string name="notif_channel">quietcalc</string>
+    <string name="notif_channel">Calculadora</string>
     <string name="notif_text">Toque para cerrar</string>
 
     <string name="next">Siguiente</string>
@@ -65,12 +65,11 @@
     <string name="keys_system">Como el teléfono (Material You)</string>
     <string name="keys_material">Material (Android 5 a 11)</string>
     <string name="keys_holo">Holo (Android 4)</string>
-    <string name="keys_icon_later">El icono tomará estos colores cuando salga de la app.</string>
     <string name="choose_language">Idioma</string>
     <string name="language_system">Predeterminado del sistema</string>
 
     <!-- La huella después del PIN -->
-    <string name="fingerprint_title">quietcalc</string>
+    <string name="fingerprint_title">Calculadora</string>
     <string name="vault_fingerprint">Pedir la huella después del PIN</string>
     <string name="fingerprint_offer">¿Pedir también su huella después del PIN? Si la huella no se puede usar, servirá el bloqueo de pantalla del teléfono.</string>
     <string name="fingerprint_on">La bóveda pedirá también su huella.</string>

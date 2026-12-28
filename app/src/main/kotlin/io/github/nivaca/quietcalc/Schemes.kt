@@ -22,10 +22,6 @@ object Schemes {
     /** The names kept in the preferences, in the order of the menu; "system" is the phone's palette. */
     val NAMES = listOf("system", "material", "holo")
 
-    // La entrada del lanzador (activity-alias del manifiesto) de cada esquema,
-    // con su icono; la primera conserva el nombre de antes de la 1.7
-    val LAUNCHERS = mapOf("system" to ".CalculatorActivity", "material" to ".IconMaterial", "holo" to ".IconHolo")
-
     // Material: teclas grises, operaciones en verde azulado, AC en naranja
     private val MATERIAL_LIGHT = Scheme(
         background = rgb(0xFAFAFA), panel = rgb(0xEEEEEE), text = rgb(0x212121), icon = rgb(0x616161),

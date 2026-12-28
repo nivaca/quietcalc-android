@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
-<!-- El icono de quietcalc: los cuatro signos de una calculadora en teselas, sobre blanco -->
+<!-- El icono de quietcalc: los cuatro signos de una calculadora en una placa, con el igual en verde -->
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="18 18 72 72">
-  <rect x="18" y="18" width="72" height="72" rx="16" fill="#FFFFFF"/>
-  <path fill="#23466E" d="M37,32h10a5,5 0 0,1 5,5v10a5,5 0 0,1 -5,5h-10a5,5 0 0,1 -5,-5v-10a5,5 0 0,1 5,-5zM61,32h10a5,5 0 0,1 5,5v10a5,5 0 0,1 -5,5h-10a5,5 0 0,1 -5,-5v-10a5,5 0 0,1 5,-5zM37,56h10a5,5 0 0,1 5,5v10a5,5 0 0,1 -5,5h-10a5,5 0 0,1 -5,-5v-10a5,5 0 0,1 5,-5z"/>
-  <path fill="#5B8FD6" d="M61,56h10a5,5 0 0,1 5,5v10a5,5 0 0,1 -5,5h-10a5,5 0 0,1 -5,-5v-10a5,5 0 0,1 5,-5z"/>
-  <path fill="none" stroke="#E6EEFF" stroke-width="2.6" stroke-linecap="round" d="M36.5,42H47.5M42,36.5V47.5M60.5,42H71.5M38.1,62.1L45.9,69.9M45.9,62.1L38.1,69.9M60.5,63.5H71.5M60.5,68.5H71.5"/>
+  <rect x="18" y="18" width="72" height="72" rx="16" fill="#CFD8DC"/>
+  <path fill="#78909C" d="M36,31H54V54H31V36a5,5 0 0,1 5,-5zM31,54H54V77H36a5,5 0 0,1 -5,-5z"/>
+  <path fill="#546E7A" d="M54,31H72a5,5 0 0,1 5,5V54H54z"/>
+  <path fill="#00BFA5" d="M54,54H77V72a5,5 0 0,1 -5,5H54z"/>
+  <path fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" d="M37.5,42.5H47.5M42.5,37.5V47.5M60.5,42.5H70.5M39,62L46,69M46,62L39,69M60.5,63H70.5M60.5,68H70.5"/>
 </svg>

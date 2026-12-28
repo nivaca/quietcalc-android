@@ -81,8 +81,8 @@ be undone.
   second user) deletes the apps inside it with their data. To add your
   accounts back you need their passwords and second factors. Back up first
   (see the steps below).
-- **The phone shows that it is managed.** Android lists quietcalc among the
-  device admin apps in Settings, and on many phones a line such as "This
+- **The phone shows that it is managed.** Android lists the app (as
+  Calculator) among the device admin apps in Settings, and on many phones a line such as "This
   device belongs to your organization" appears on the lock screen, at the
   foot of the quick settings, or in Settings. Someone who knows what that
   means will know that some app is the device owner, though not which apps
@@ -185,9 +185,9 @@ that they are still signed in.
 **8. Turn off USB debugging**, and Developer options too if you like. While
 it is on, anyone with a computer can list the hidden apps.
 
-**9. Choose the PIN.** Open quietcalc (that is its name on the phone) and
-choose a PIN: 4 to 16 characters, digits and, if you like, points
-(`3.1.4159`). Then write down the recovery code it shows, away from the
+**9. Choose the PIN.** Open quietcalc, which on the phone is called
+**Calculator**, and choose a PIN: 4 to 16 characters, digits and, if you
+like, points (`3.1.4159`). Then write down the recovery code it shows, away from the
 phone. You can add the fingerprint now, and later, from the vault's menu,
 a decoy PIN and a timer.
 
@@ -208,9 +208,9 @@ Numbers are grouped by thousands, as the phone's language writes them
 55, as on a shop's receipt. The calculator's **⋮** menu clears the history, chooses the theme,
 chooses the **key colours** (the phone's own Material You palette, as by
 default, or fixed colours in the style of Material, of Android 5 to 11, or
-of Holo, of Android 4, each in light and dark; the app's icon takes the
-same colours), and chooses the **language**: the phone's, English or Spanish (on Android 13
-and later, the same as Settings > Apps > quietcalc > Language).
+of Holo, of Android 4, each in light and dark; the app's icon does not
+change), and chooses the **language**: the phone's, English or Spanish (on Android 13
+and later, the same as Settings > Apps > Calculator > Language).
 Holding the calculation offers Copy and Paste; holding the live result
 copies it. To open the vault, type the PIN and press `=`. A wrong PIN is
 calculated as any other number, so nothing shows that there is a vault.
