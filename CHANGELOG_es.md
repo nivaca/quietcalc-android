@@ -3,6 +3,12 @@
 Los cambios de quietcalc, una calculadora que guarda una bóveda de apps
 ocultas. El código está en [GitHub](https://github.com/nivaca/quietcalc-android).
 
+## Sin publicar
+
+- El guion de publicación (`tools/release.py`) pone la etiqueta con
+  nicolasvaughan@proton.me como dirección de quien etiqueta, la única de
+  la clave pública que acompaña cada versión.
+
 ## 1.6 — 2026-12-27
 
 - **En el teléfono la app se llama nv-calculator** (en el lanzador, en
@@ -27,10 +33,9 @@ ocultas. El código está en [GitHub](https://github.com/nivaca/quietcalc-androi
   `dist/`, donde solo quedan los paquetes. Con `upload --resume` termina
   un borrador cuya subida se cortó (Zenodo responde a veces 500, 502 o
   504): conserva los archivos que llegaron enteros y sube solo los demás.
-- El guion de publicación (`tools/release.py`) pone la etiqueta con
-  nivaca@fastmail.com, la dirección de la clave de firma, como la de
-  quien etiqueta, para que GitHub la muestre como verificada; los commits
-  conservan la suya.
+- El guion de publicación (`tools/release.py`) pone la etiqueta con la
+  dirección de la clave de firma como la de quien etiqueta, para que
+  GitHub la muestre como verificada; los commits conservan la suya.
 
 ## 1.5 — 2026-12-07
 

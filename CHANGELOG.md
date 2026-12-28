@@ -3,6 +3,12 @@
 All notable changes to quietcalc, a calculator that keeps a vault of hidden
 apps. The source is on [GitHub](https://github.com/nivaca/quietcalc-android).
 
+## Unreleased
+
+- The release script (`tools/release.py`) makes the tag with
+  nicolasvaughan@proton.me as the tagger's address, the only address of
+  the public key published with each release.
+
 ## 1.6 — 2026-12-27
 
 - **The app is called nv-calculator on the phone** (in the launcher, in
@@ -26,10 +32,9 @@ apps. The source is on [GitHub](https://github.com/nivaca/quietcalc-android).
   `dist/`, which keeps only the packages; `upload --resume` finishes a
   draft whose upload was cut (Zenodo answers 500, 502 or 504 at times),
   keeping the files that arrived whole and sending only the rest.
-- The release script (`tools/release.py`) makes the tag with
-  nivaca@fastmail.com, the address of the signing key, as the tagger's,
-  so that GitHub shows the tag as verified; the commits keep their own
-  address.
+- The release script (`tools/release.py`) makes the tag with the address
+  of the signing key as the tagger's, so that GitHub shows the tag as
+  verified; the commits keep their own address.
 
 ## 1.5 — 2026-12-07
 
