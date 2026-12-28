@@ -8,7 +8,7 @@ g55 5G on Android 16), where some apps had to stay out of sight and still
 work as before; the current one is 1.7. The idea of a vault behind a
 working calculator came from Calculator-Hide-Files, by Binondi Borthakur,
 which hides files; the way of hiding apps came from Hail, by aistra0528.
-Here I explain how it was made, in seventeen stages.
+Here I explain how it was made, in eighteen stages.
 
 quietcalc is free software, under the GNU General Public License, version 3
 or later. It carries only the Kotlin standard library (Apache License 2.0);
@@ -391,10 +391,38 @@ commas of English. The separator was taken from the language of the
 process, which lags behind; now it is that of the screen.
 
 
+18. Looking for ways in
+-----------------------
+
+After seven versions I went through the whole app as someone who wants to
+open the vault, or to know that there is one, and tried in the emulator
+what I found. Two faults were serious. From the decoy's vault, "Show all
+for updating", which came a version before the decoy, still showed the real
+apps. And the screen that changes the PIN stayed open when it was left with
+the Home button, so that it could be reached from the recent apps without
+any PIN. Now the decoy has an empty vault of its own, and the real one is
+not within its reach; and that screen closes when it is no longer seen, as
+the vault always did.
+
+The limit on wrong PINs had two faults as well. It trusted the clock, which
+anyone can change in Settings: with the date years ahead for a moment, five
+wrong PINs closed the vault to me until that date. It counts now from the
+start of the phone. And the decoy PIN cleared the count, so that whoever
+had it could go on guessing.
+
+The rest was smaller. The dialogs came out in screenshots, since each is a
+window of its own; a new recovery code replaced the old one before anyone
+had read it; and a phone without space could hide an app and forget it. I
+left one thing as it was: the PIN's hash could be tied to a key kept in the
+phone's hardware, but if Android ever lost that key, neither the PIN nor
+the recovery code would open the vault again, and whoever can read the hash
+can already unhide the apps.
+
+
 Testing
 -------
 
-There are 40 tests of the Kotlin code, run on the JVM: ten of the
+There are 52 tests of the Kotlin code, run on the JVM: ten of the
 calculator (precedence, brackets, percentages, also of what comes before,
 division by zero, the
 format of the results, the refusal of malformed numbers, brackets left
@@ -402,20 +430,23 @@ open, products without ×, the scientific keys in radians and degrees and
 their errors, and which texts count as a calculation); two of the PIN
 (which texts are valid, and that the derivation depends on the PIN and the
 salt and on nothing else); three of the recovery code (its form, that
-codes do not repeat, how it is shown); three of the limit on wrong PINs;
-and eight of the vault (an app noted before it is hidden, one that cannot
+codes do not repeat, how it is shown); five of the limit on wrong PINs
+(also after a restart, and with the decoy); and twelve of the vault (an app noted before it is hidden, one that cannot
 be hidden forgotten, the order of the list, taking out, opening one app
 while the others hide, showing all of them without forgetting them,
-locking with failures counted, giving up the device owner); three of
+locking with failures counted, giving up the device owner, a phone
+without space, the decoy's empty vault); three of
 what is shown (digits grouped by thousands, the separator of each
-language, the space around the operators); and four of how the PIN and the
-decoy are kept (each opens only its own, a new one of either leaves the
-other alone, removing the decoy leaves the PIN, the stored rounds count),
+language, the space around the operators); six of how the PIN, the
+decoy and the recovery code are kept (each opens only its own, a new one of either leaves the
+other alone, removing the decoy leaves the PIN, the stored rounds count,
+and what cannot be written changes nothing),
 with the rules of the PIN apart from Android, as those of the vault; and
 seven of the key colours (each has its light and dark versions, every text
 on them can be read, the icons have the same colours, each choice has its
-entry in the launcher). Another 28 tests, in Python, check the Zenodo tool
-of the release. `tools/test.sh` runs them all at once.
+entry in the launcher); and four of the screens behind the PIN (closed when
+left, with their dialogs out of screenshots). Another 31 tests, in Python,
+check the Zenodo tool of the release and the certificate of the APK. `tools/test.sh` runs them all at once.
 
 The app was also tried in Android's emulator (Android 16, a phone of
 1080 × 2400): the first PIN and its check, sums typed in the calculator,
@@ -480,15 +511,22 @@ Android recorded the choice as the app's language, what was typed stayed,
 and the vault, its menu and Help were in Spanish; switching back to the
 phone's language cleared it. Android 12 itself was not tried.
 
-For the last two, each choice of colours was made in the emulator, in
+For the next two, each choice of colours was made in the emulator, in
 light and dark, and its icon looked at in the list of apps. Then two were
 chosen one after the other without leaving the calculator, which stayed
 open; the icon changed on going home, and also when the screen went off.
 The language was changed from outside with the app open and in the
 background, and the separator changed with the texts.
 
-Without the texts of `LICENSES/`, the documentation and Gradle's wrapper,
-quietcalc has 87 files of its own (code, resources, texts, build files,
-the store texts, tests and tools) with about 6,950 lines: 2,850 of Kotlin
-in the app, 620 in its tests and 2,450 in the tools and theirs. The font is not
-counted.
+For the last one, each way in was tried before and after its repair: the
+decoy's menu, the recent apps, the clock ten years ahead and back, the
+decoy between wrong PINs, and a screenshot of the recovery code. The
+recovery code was also left without confirming it, and the old one was still the
+one kept. The release was built with an empty Gradle cache, to see that the
+list of checksums is complete.
+
+Without the texts of `LICENSES/`, the documentation, Gradle's wrapper and
+its list of checksums, quietcalc has 89 files of its own (code, resources,
+texts, build files, the store texts, tests and tools) with about 7,400
+lines: 3,050 of Kotlin in the app, 800 in its tests and 2,500 in the tools
+and theirs. The font is not counted.
