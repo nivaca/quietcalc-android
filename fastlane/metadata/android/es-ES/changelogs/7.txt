@@ -1,0 +1,1 @@
+• En el teléfono la app se llama nv-calculator (en el lanzador, en Ajustes > Apps, en su notificación y sobre la huella), en inglés y en español; antes era “Calculator” y “Calculadora”. El paquete (io.github.nivaca.quietcalc) no cambia: se instala sobre la 1.5 y conserva la propiedad del dispositivo, el PIN y la bóveda.

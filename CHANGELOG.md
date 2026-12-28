@@ -3,7 +3,7 @@
 All notable changes to quietcalc, a calculator that keeps a vault of hidden
 apps. The source is on [GitHub](https://github.com/nivaca/quietcalc-android).
 
-## Unreleased
+## 1.6 — 2026-12-27
 
 - **The app is called nv-calculator on the phone** (in the launcher, in
   Settings > Apps, in its notification and over the fingerprint prompt),
