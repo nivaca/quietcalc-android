@@ -221,7 +221,7 @@ el teléfono de lado. Las cifras se agrupan de tres en tres, como en el idioma d
 elige los **colores de las teclas** (la paleta Material You del teléfono,
 como de costumbre, o colores fijos al estilo de Material, de Android 5 a
 11, o de Holo, de Android 4, cada uno en claro y en oscuro; el icono de
-la app no cambia) y elige el
+la app va con ellos) y elige el
 **idioma**: el del teléfono, inglés o español (en Android 13 y
 posteriores, lo mismo que Ajustes > Apps > Calculadora > Idioma).
 Mantener pulsada la cuenta ofrece Copiar y Pegar;

@@ -1,11 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Los colores del icono. Son fijos, sin versión oscura ni paleta del sistema:
-     los iconos de las demás apps tampoco cambian, y uno que lo hiciera se
-     notaría entre ellos -->
+<!-- Los colores de los iconos, uno por esquema de las teclas. Son fijos, sin
+     versión oscura ni paleta del sistema: los iconos de las demás apps tampoco
+     cambian, y uno que lo hiciera se notaría entre ellos -->
 <resources>
+    <!-- Con los colores del teléfono -->
     <color name="icon_background">#FFCFD8DC</color>
     <color name="icon_plate">#FF78909C</color>
     <color name="icon_plate_dark">#FF546E7A</color>
-    <color name="icon_equals">#FF00BFA5</color>
     <color name="icon_sign">#FFFFFFFF</color>
+    <color name="icon_equals">#FF00BFA5</color>
+    <color name="icon_equals_sign">#FFFFFFFF</color>
+    <!-- Material: the teal of its keys -->
+    <color name="icon_material_background">#FFE0F2F1</color>
+    <color name="icon_material_plate">#FF00897B</color>
+    <color name="icon_material_plate_dark">#FF00695C</color>
+    <color name="icon_material_sign">#FFFFFFFF</color>
+    <color name="icon_material_equals">#FF1DE9B6</color>
+    <color name="icon_material_equals_sign">#FF00251A</color>
+    <!-- Holo: gris oscuro y cian -->
+    <color name="icon_holo_background">#FFF3F3F3</color>
+    <color name="icon_holo_plate">#FF424242</color>
+    <color name="icon_holo_plate_dark">#FF2B2B2B</color>
+    <color name="icon_holo_sign">#FFFFFFFF</color>
+    <color name="icon_holo_equals">#FF33B5E5</color>
+    <color name="icon_holo_equals_sign">#FF000000</color>
 </resources>

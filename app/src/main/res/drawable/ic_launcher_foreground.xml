@@ -21,5 +21,10 @@
         android:strokeColor="@color/icon_sign"
         android:strokeWidth="2.4"
         android:strokeLineCap="round"
-        android:pathData="M37.5,42.5H47.5M42.5,37.5V47.5M60.5,42.5H70.5M39,62L46,69M46,62L39,69M60.5,63H70.5M60.5,68H70.5" />
+        android:pathData="M37.5,42.5H47.5M42.5,37.5V47.5M60.5,42.5H70.5M39,62L46,69M46,62L39,69" />
+    <path
+        android:strokeColor="@color/icon_equals_sign"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:pathData="M60.5,63H70.5M60.5,68H70.5" />
 </vector>

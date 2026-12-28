@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- El icono, el de los colores Holo: + − × = en una sola placa, con la esquina del igual en verde. Dibujo propio -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- The + and × quarters of the plate -->
+    <path
+        android:fillColor="@color/icon_holo_plate"
+        android:pathData="M36,31H54V54H31V36a5,5 0 0,1 5,-5zM31,54H54V77H36a5,5 0 0,1 -5,-5z" />
+    <!-- El cuarto del −, algo más oscuro -->
+    <path
+        android:fillColor="@color/icon_holo_plate_dark"
+        android:pathData="M54,31H72a5,5 0 0,1 5,5V54H54z" />
+    <path
+        android:fillColor="@color/icon_holo_equals"
+        android:pathData="M54,54H77V72a5,5 0 0,1 -5,5H54z" />
+    <!-- Los signos, en trazos de puntas redondas -->
+    <path
+        android:strokeColor="@color/icon_holo_sign"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:pathData="M37.5,42.5H47.5M42.5,37.5V47.5M60.5,42.5H70.5M39,62L46,69M46,62L39,69" />
+    <path
+        android:strokeColor="@color/icon_holo_equals_sign"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:pathData="M60.5,63H70.5M60.5,68H70.5" />
+</vector>

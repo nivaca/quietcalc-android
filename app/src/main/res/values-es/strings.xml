@@ -65,6 +65,7 @@
     <string name="keys_system">Como el teléfono (Material You)</string>
     <string name="keys_material">Material (Android 5 a 11)</string>
     <string name="keys_holo">Holo (Android 4)</string>
+    <string name="keys_icon_later">El icono cambiará cuando salga de la app.</string>
     <string name="choose_language">Idioma</string>
     <string name="language_system">Predeterminado del sistema</string>
 

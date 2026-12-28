@@ -208,8 +208,8 @@ Numbers are grouped by thousands, as the phone's language writes them
 55, as on a shop's receipt. The calculator's **⋮** menu clears the history, chooses the theme,
 chooses the **key colours** (the phone's own Material You palette, as by
 default, or fixed colours in the style of Material, of Android 5 to 11, or
-of Holo, of Android 4, each in light and dark; the app's icon does not
-change), and chooses the **language**: the phone's, English or Spanish (on Android 13
+of Holo, of Android 4, each in light and dark; the app's icon goes
+with them), and chooses the **language**: the phone's, English or Spanish (on Android 13
 and later, the same as Settings > Apps > Calculator > Language).
 Holding the calculation offers Copy and Paste; holding the live result
 copies it. To open the vault, type the PIN and press `=`. A wrong PIN is
