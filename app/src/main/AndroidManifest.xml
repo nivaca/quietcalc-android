@@ -68,13 +68,17 @@
             </intent-filter>
         </activity-alias>
 
-        <!-- Not exported: only the calculator opens them, after the PIN -->
+        <!-- Not exported: only the calculator opens them, after the PIN. Al girar
+             el teléfono no se rehacen, para que no se pierda el código de
+             recuperación que esté a la vista -->
         <activity
             android:name=".VaultActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout"
             android:exported="false"
             android:excludeFromRecents="true" />
         <activity
             android:name=".SetupActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout"
             android:exported="false"
             android:excludeFromRecents="true" />
 

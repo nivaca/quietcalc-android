@@ -9,6 +9,8 @@
  * Ninguno de los dos puede ser igual al otro. Antes del primer PIN se
  * muestran los riesgos. Con EXTRA_PRETEND (desde la
  * bóveda del señuelo) todo se ve igual, pero no se guarda nada.
+ * Una vez que hay PIN, se cierra en cuanto deja de verse, como la bóveda: si
+ * no, se podría volver a ella desde las apps recientes, sin el PIN.
  */
 package io.github.nivaca.quietcalc
 
@@ -188,6 +190,8 @@ class SetupActivity : Activity() {
             val code = Recovery.create(this)
             runOnUiThread {
                 Toast.makeText(this, R.string.setup_saved, Toast.LENGTH_SHORT).show()
+                // Se salió mientras se guardaba: el código no se enseña a quien vuelva
+                if (closeIfLeft()) return@runOnUiThread
                 showRecoveryCode(code) { offerFingerprint() }
             }
         }
@@ -211,6 +215,28 @@ class SetupActivity : Activity() {
             .setNegativeButton(R.string.no) { _, _ -> finish() }
             .setOnCancelListener { finish() }
             .show()
+    }
+
+    // Whether the screen is shown (between onStart and onStop)
+    private var shown = false
+
+    override fun onStart() {
+        super.onStart()
+        shown = true
+    }
+
+    override fun onStop() {
+        super.onStop()
+        shown = false
+        if (!isChangingConfigurations) closeIfLeft()
+    }
+
+    // Cierra la pantalla si ya no se ve y hay un PIN; antes del primero no
+    // hay nada que proteger, y al volver se sigue eligiendo
+    private fun closeIfLeft(): Boolean {
+        if (shown || !Pin.isSet(this)) return false
+        finish()
+        return true
     }
 
     override fun onDestroy() {
