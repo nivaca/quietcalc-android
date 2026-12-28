@@ -73,6 +73,9 @@ GRADLE = os.path.join('app', 'build.gradle.kts')
 PUBLIC_KEY = 'GPG-KEY-quietcalc.asc'
 BRANCH = 'main'
 REPO = 'nivaca/quietcalc-android'
+# El SHA-256 del certificado de Android con que se firman todos los APK: con
+# otro, los teléfonos rechazarían la versión nueva
+CERTIFICATE = '776deb7c39fd1592a8c857c03e5a286dc8a3295f9022164f5a6d0669321936f7'
 SUMS = os.path.join('dist', 'SHA256SUMS')
 # The own F-Droid repository, next to this project: after each release it
 # gets the new APK (its tools/update.py checks it and publishes the site).
@@ -218,6 +221,18 @@ def apksigner() -> str:
     sys.exit('release: no apksigner in the build-tools of the SDK')
 
 
+def certificate(apk: str) -> str:
+    """The SHA-256 of the certificate that signed APK; stop if it is not
+    CERTIFICATE, or if there is more than one."""
+    found = re.findall(r'certificate SHA-256 digest: ([0-9a-f]{64})', run(
+        apksigner(), 'verify', '--print-certs', apk))
+    if found != [CERTIFICATE]:
+        sys.exit(f'release: {apk} is signed with '
+                 + (', '.join(found) or 'no certificate')
+                 + f', not with {CERTIFICATE}; nothing was published')
+    return found[0]
+
+
 def spaced(fingerprint: str) -> str:
     # 8187 0643 … 3599 4948, con dos espacios en medio, como en gpg
     groups = [fingerprint[i:i + 4] for i in range(0, 40, 4)]
@@ -282,10 +297,7 @@ class Release:
 
     def notes(self, name: str, apk: str) -> str:
         sha = sha256(apk)
-        cert = re.search(r'certificate SHA-256 digest: ([0-9a-f]{64})', run(
-            apksigner(), 'verify', '--print-certs', apk))
-        if not cert:
-            sys.exit(f'release: apksigner shows no certificate in {apk}')
+        cert = certificate(apk)
         # Cada punto de la lista, en una sola línea.
         what = re.sub(r'\n  +', ' ', section('CHANGELOG.md', heading(name)))
         return f'''\
@@ -312,7 +324,7 @@ the README).
 
 ```
 SHA-256 of the APK:            {sha}
-SHA-256 of the signing cert:   {cert[1]}
+SHA-256 of the signing cert:   {cert}
 ```
 
 `apksigner verify --print-certs quietcalc-{name}.apk` shows the \
@@ -422,6 +434,8 @@ projects were studied.
         for f in (apk, apk + '.asc', PUBLIC_KEY):
             if not os.path.isfile(os.path.join(ROOT, f)):
                 sys.exit(f'release: there is no {f}')
+        # Antes de firmar y subir nada: el certificado de siempre
+        certificate(apk)
         self.sums(apk)
         self.verify(tag, [apk, SUMS])
         # The deposit for Zenodo, from the tag: made before anything leaves

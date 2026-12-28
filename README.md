@@ -294,6 +294,12 @@ set `ANDROID_HOME`. With the phone (or an emulator) connected:
 `tools/test.sh` runs all the tests at once: those of the Kotlin code on the
 JVM (the calculator and the PIN) and those of the release tools, in Python.
 
+Gradle checks its own download (`distributionSha256Sum`) and that of every
+library and plugin (`gradle/verification-metadata.xml`). After changing the
+version of any of them, write the list again and look at what changed:
+
+    ./gradlew --write-verification-metadata sha256 assembleRelease assembleDebug testDebugUnitTest -x distApk
+
 
 Releases and signing
 --------------------

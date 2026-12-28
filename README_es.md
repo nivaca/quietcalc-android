@@ -313,6 +313,12 @@ defina `ANDROID_HOME`. Con el teléfono (o un emulador) conectado:
 en la JVM (la calculadora y el PIN) y las de las herramientas de
 publicación, en Python.
 
+Gradle comprueba su propia descarga (`distributionSha256Sum`) y la de cada
+biblioteca y complemento (`gradle/verification-metadata.xml`). Si se cambia
+la versión de alguno, hay que escribir de nuevo la lista y mirar qué cambió:
+
+    ./gradlew --write-verification-metadata sha256 assembleRelease assembleDebug testDebugUnitTest -x distApk
+
 
 Versiones y firmas
 ------------------
