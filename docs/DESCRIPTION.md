@@ -445,8 +445,9 @@ with the rules of the PIN apart from Android, as those of the vault; and
 seven of the key colours (each has its light and dark versions, every text
 on them can be read, the icons have the same colours, each choice has its
 entry in the launcher); and four of the screens behind the PIN (closed when
-left, with their dialogs out of screenshots). Another 31 tests, in Python,
-check the Zenodo tool of the release and the certificate of the APK. `tools/test.sh` runs them all at once.
+left, with their dialogs out of screenshots). Another 33 tests, in Python,
+check the Zenodo tool of the release, the certificate of the APK and the
+tool that builds a release again to compare it. `tools/test.sh` runs them all at once.
 
 The app was also tried in Android's emulator (Android 16, a phone of
 1080 × 2400): the first PIN and its check, sums typed in the calculator,
@@ -526,7 +527,7 @@ one kept. The release was built with an empty Gradle cache, to see that the
 list of checksums is complete.
 
 Without the texts of `LICENSES/`, the documentation, Gradle's wrapper and
-its list of checksums, quietcalc has 89 files of its own (code, resources,
+its list of checksums, quietcalc has 90 files of its own (code, resources,
 texts, build files, the store texts, tests and tools) with about 7,400
 lines: 3,050 of Kotlin in the app, 800 in its tests and 2,500 in the tools
 and theirs. The font is not counted.

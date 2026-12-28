@@ -3,6 +3,11 @@
 Los cambios de quietcalc, una calculadora que guarda una bóveda de apps
 ocultas. El código está en [GitHub](https://github.com/nivaca/quietcalc-android).
 
+## Sin publicar
+
+- `tools/check_reproducible.py` compila sin la clave de firma esté donde
+  esté; se detenía si la clave estaba en su carpeta de costumbre.
+
 ## 1.8 — 2026-12-28
 
 - El repositorio de F-Droid está ahora en

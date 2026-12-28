@@ -3,6 +3,11 @@
 All notable changes to quietcalc, a calculator that keeps a vault of hidden
 apps. The source is on [GitHub](https://github.com/nivaca/quietcalc-android).
 
+## Unreleased
+
+- `tools/check_reproducible.py` builds without the signing key wherever the
+  key is; it stopped if the key was in its usual folder.
+
 ## 1.8 — 2026-12-28
 
 - The F-Droid repository is now at `https://nicolasvaughan.org/fdroid/repo`,
