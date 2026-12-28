@@ -10,6 +10,13 @@ apps. The source is on [GitHub](https://github.com/nivaca/quietcalc-android).
   in English and in Spanish, instead of "Calculator" and "Calculadora".
   The package (`io.github.nivaca.quietcalc`) is the same, so it installs
   over 1.5 and keeps device owner, the PIN and the vault.
+- **Key colours**, a new item in the calculator's menu: the phone's own
+  Material You palette (as before, and the default), or fixed colours in
+  the style of the calculators of older Android versions, Material
+  (Android 5 to 11: grey keys, teal operations) or Holo (Android 4: black
+  and cyan), each in light and dark (`Schemes.kt`). The PIN screen takes
+  them too. A test checks that every text on them has a contrast of at
+  least 4.5:1 (`SchemesTest`).
 - The Zenodo deposit holds the source of the tag as a `.zip`
   (`quietcalc-VERSION-source.zip`, made by `git archive`), with its
   signature, a signed `SHA256SUMS` and the public key; before, it was a

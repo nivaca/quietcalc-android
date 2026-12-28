@@ -10,6 +10,14 @@ ocultas. El código está en [GitHub](https://github.com/nivaca/quietcalc-androi
   español; antes era “Calculator” y “Calculadora”. El paquete
   (`io.github.nivaca.quietcalc`) no cambia: se instala sobre la 1.5 y
   conserva la propiedad del dispositivo, el PIN y la bóveda.
+- **Colores de las teclas**, en el menú de la calculadora: la paleta
+  Material You del teléfono (la de siempre, que sigue siendo la
+  predeterminada) o colores fijos al estilo de las calculadoras de
+  versiones anteriores de Android, Material (Android 5 a 11: teclas
+  grises, operaciones en verde azulado) u Holo (Android 4: negro y cian),
+  en claro y en oscuro (`Schemes.kt`). La pantalla del PIN los toma
+  también. Una prueba comprueba que todo texto sobre ellos tenga un
+  contraste de 4,5:1 por lo menos (`SchemesTest`).
 - El depósito de Zenodo lleva el código de la etiqueta en un `.zip`
   (`quietcalc-VERSIÓN-source.zip`, hecho con `git archive`), con su firma,
   un `SHA256SUMS` firmado y la clave pública; antes era un `.tar.gz`.

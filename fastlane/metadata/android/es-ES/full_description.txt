@@ -7,6 +7,7 @@
 <li>Se toca una app de la bóveda para abrirla; vuelve a ocultarse cuando se apaga la pantalla, cuando pasa el tiempo elegido, cuando arranca el teléfono y cuando se toca la notificación.</li>
 <li>Las apps se añaden a la bóveda, se sacan de ella o se desinstalan desde ella.</li>
 <li>La bóveda no sale en las capturas de pantalla ni en las apps recientes.</li>
+<li>Las teclas con los colores del teléfono (Material You), o con colores fijos al estilo de Material (Android 5 a 11) o de Holo (Android 4), en claro o en oscuro.</li>
 <li>En inglés y en español, según el idioma del teléfono o el que se elija en el menú.</li>
 </ul>
 

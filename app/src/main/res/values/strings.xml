@@ -60,6 +60,10 @@
     <string name="theme_system">System default</string>
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
+    <string name="choose_keys">Key colours</string>
+    <string name="keys_system">As the phone (Material You)</string>
+    <string name="keys_material">Material (Android 5 to 11)</string>
+    <string name="keys_holo">Holo (Android 4)</string>
     <string name="choose_language">Language</string>
     <string name="language_system">System default</string>
 

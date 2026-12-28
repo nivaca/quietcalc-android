@@ -2,7 +2,8 @@
 /*
  * Las teclas de la calculadora y sus colores. Los colores salen de la paleta
  * del sistema (Material You, desde Android 12), la misma que usan las apps del
- * teléfono, en claro o en oscuro. Cada tecla es redonda y, mientras se pulsa,
+ * teléfono, en claro o en oscuro, salvo que se elija en el menú uno de los
+ * esquemas fijos de Schemes.kt. Cada tecla es redonda y, mientras se pulsa,
  * se vuelve un cuadrado de esquinas redondas. La letra es quietcalc Sans, un
  * recorte de Google Sans Flex (véase tools/make_font.py).
  */
@@ -26,7 +27,10 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 
-/** The colours of the calculator, light or dark as the phone is. */
+/**
+ * The colours of the calculator, light or dark as the phone is: those of the
+ * system's palette, or a fixed scheme if one was chosen (see [Schemes]).
+ */
 class Palette(context: Context) {
     val dark = context.resources.configuration.uiMode and
         Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
@@ -34,32 +38,63 @@ class Palette(context: Context) {
 
     init { load(context.applicationContext.assets) }
 
-    // El fondo, el texto y los iconos; desde Android 14, el fondo es el de
-    // superficie del sistema, un punto más oscuro que el neutro más claro
-    val background = if (Build.VERSION.SDK_INT >= 34)
-        c(android.R.color.system_surface_light, android.R.color.system_surface_dark)
-    else c(android.R.color.system_neutral1_10, android.R.color.system_neutral1_900)
-    val panel = c(android.R.color.system_neutral1_50, android.R.color.system_neutral1_800)
-    val text = c(android.R.color.system_neutral1_900, android.R.color.system_neutral1_100)
-    val icon = c(android.R.color.system_neutral2_700, android.R.color.system_neutral2_200)
-    val result = c(android.R.color.system_accent3_600, android.R.color.system_accent3_200)
-    val cursor = c(android.R.color.system_accent1_600, android.R.color.system_accent1_200)
+    // El esquema elegido en el menú; si no hay ninguno, la paleta del sistema
+    private val s = Schemes.fixed(chosen(context), dark) ?: system()
 
-    // Las cifras, en gris
-    val digit = c(android.R.color.system_neutral1_100, android.R.color.system_neutral1_800)
-    val onDigit = c(android.R.color.system_neutral1_900, android.R.color.system_neutral1_100)
-    // Operations and the scientific keys
-    val operation = c(android.R.color.system_accent2_100, android.R.color.system_accent2_700)
-    val onOperation = c(android.R.color.system_accent2_800, android.R.color.system_accent2_100)
-    // AC, and a key that is switched on (Inv)
-    val strong = c(android.R.color.system_accent1_100, android.R.color.system_accent1_700)
-    val onStrong = c(android.R.color.system_accent1_700, android.R.color.system_accent1_100)
-    // =
-    val equals = c(android.R.color.system_accent3_600, android.R.color.system_accent3_200)
-    val onEquals = c(android.R.color.system_accent3_0, android.R.color.system_accent3_800)
+    val background = s.background
+    val panel = s.panel
+    val text = s.text
+    val icon = s.icon
+    val result = s.result
+    val cursor = s.cursor
+    val digit = s.digit
+    val onDigit = s.onDigit
+    val operation = s.operation
+    val onOperation = s.onOperation
+    val strong = s.strong
+    val onStrong = s.onStrong
+    val equals = s.equals
+    val onEquals = s.onEquals
+
+    // Los colores de Material You, como el teléfono los tenga
+    private fun system() = Scheme(
+        // El fondo, el texto y los iconos; desde Android 14, el fondo es el de
+        // superficie del sistema, un punto más oscuro que el neutro más claro
+        background = if (Build.VERSION.SDK_INT >= 34)
+            c(android.R.color.system_surface_light, android.R.color.system_surface_dark)
+        else c(android.R.color.system_neutral1_10, android.R.color.system_neutral1_900),
+        panel = c(android.R.color.system_neutral1_50, android.R.color.system_neutral1_800),
+        text = c(android.R.color.system_neutral1_900, android.R.color.system_neutral1_100),
+        icon = c(android.R.color.system_neutral2_700, android.R.color.system_neutral2_200),
+        result = c(android.R.color.system_accent3_600, android.R.color.system_accent3_200),
+        cursor = c(android.R.color.system_accent1_600, android.R.color.system_accent1_200),
+        // Las cifras, en gris
+        digit = c(android.R.color.system_neutral1_100, android.R.color.system_neutral1_800),
+        onDigit = c(android.R.color.system_neutral1_900, android.R.color.system_neutral1_100),
+        // Operations and the scientific keys
+        operation = c(android.R.color.system_accent2_100, android.R.color.system_accent2_700),
+        onOperation = c(android.R.color.system_accent2_800, android.R.color.system_accent2_100),
+        // AC, and a key that is switched on (Inv)
+        strong = c(android.R.color.system_accent1_100, android.R.color.system_accent1_700),
+        onStrong = c(android.R.color.system_accent1_700, android.R.color.system_accent1_100),
+        // =
+        equals = c(android.R.color.system_accent3_600, android.R.color.system_accent3_200),
+        onEquals = c(android.R.color.system_accent3_0, android.R.color.system_accent3_800),
+    )
 
     companion object {
         private const val FONT = "fonts/quietcalc-sans.ttf"
+        private const val PREFS = "calculator"
+        private const val KEY = "keys"
+
+        /** The name of the scheme chosen for the keys ("system" if none). */
+        fun chosen(context: Context): String =
+            context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, null) ?: "system"
+
+        /** Keeps NAME as the scheme of the keys; the activities take it when they are made again. */
+        fun choose(context: Context, name: String) {
+            context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY, name).apply()
+        }
 
         /** The calculator's letter; the system's, until it is loaded. */
         var font: Typeface = Typeface.DEFAULT

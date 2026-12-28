@@ -560,12 +560,14 @@ class CalculatorActivity : Activity() {
         val popup = PopupMenu(this, anchor)
         popup.menu.add(0, 1, 0, R.string.clear_history)
         popup.menu.add(0, 2, 1, R.string.choose_theme)
-        popup.menu.add(0, 3, 2, R.string.choose_language)
+        popup.menu.add(0, 4, 2, R.string.choose_keys)
+        popup.menu.add(0, 3, 3, R.string.choose_language)
         popup.setOnMenuItemClickListener { item ->
             when (item.itemId) {
                 1 -> { History.clear(this); historyPanel.visibility = View.GONE }
                 2 -> chooseTheme()
                 3 -> chooseLanguage()
+                4 -> chooseKeys()
             }
             true
         }
@@ -581,6 +583,24 @@ class CalculatorActivity : Activity() {
             .setSingleChoiceItems(names, current) { dialog, which ->
                 dialog.dismiss()
                 if (which != current) Language.set(this, Language.TAGS[which])
+            }
+            .show()
+    }
+
+    // Los colores de las teclas: los del teléfono o un esquema fijo. La
+    // actividad se rehace para tomarlos (lo escrito sobrevive, como al girar).
+    private fun chooseKeys() {
+        val names = arrayOf(getString(R.string.keys_system), getString(R.string.keys_material),
+            getString(R.string.keys_holo))
+        val current = Schemes.NAMES.indexOf(Palette.chosen(this)).coerceAtLeast(0)
+        android.app.AlertDialog.Builder(this)
+            .setTitle(R.string.choose_keys)
+            .setSingleChoiceItems(names, current) { dialog, which ->
+                dialog.dismiss()
+                if (which != current) {
+                    Palette.choose(this, Schemes.NAMES[which])
+                    recreate()
+                }
             }
             .show()
     }
