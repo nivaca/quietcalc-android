@@ -19,6 +19,24 @@ val keystore = Properties().apply {
     if (keystoreFile.isFile) keystoreFile.inputStream().use { load(it) }
 }
 
+// The two passwords may be left out of that file, so that they are not next
+// to the key: then they are taken from the desktop keyring (secret-tool),
+// only when a release is built. storePassword and keyPassword are kept there
+// under service=quietcalc-signing.
+fun signingPassword(name: String): String? {
+    keystore.getProperty(name)?.takeIf { it.isNotBlank() }?.let { return it }
+    if (gradle.startParameter.taskNames.none { "Release" in it }) return null
+    return try {
+        val p = ProcessBuilder("secret-tool", "lookup", "service", "quietcalc-signing", "key", name)
+            .redirectError(ProcessBuilder.Redirect.DISCARD).start()
+        // No se muestra nunca, ni en los errores
+        val value = p.inputStream.bufferedReader().readText().trim()
+        value.takeIf { p.waitFor() == 0 && it.isNotEmpty() }
+    } catch (_: java.io.IOException) {
+        null                                       // no secret-tool
+    } ?: throw GradleException("no $name in $keystoreFile nor in the keyring (see the README)")
+}
+
 android {
     namespace = "io.github.nivaca.quietcalc"
     compileSdk = 36
@@ -35,9 +53,9 @@ android {
         if (keystoreFile.isFile) {
             create("release") {
                 storeFile = keystoreFile.parentFile.resolve(keystore.getProperty("storeFile"))
-                storePassword = keystore.getProperty("storePassword")
+                storePassword = signingPassword("storePassword")
                 keyAlias = keystore.getProperty("keyAlias")
-                keyPassword = keystore.getProperty("keyPassword")
+                keyPassword = signingPassword("keyPassword")
             }
         }
     }

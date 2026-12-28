@@ -311,7 +311,13 @@ It is signed only if there is a file `keystore.properties`, with the keys
 for in the root of the project, then in the folder named by
 `$QUIETCALC_KEYS`, then in `~/Dropbox/Varios/quietcalc-keys/`, and
 `storeFile` is relative to the folder where it is. The key and that file
-are not in git. Without them, the release APK comes out unsigned, as on
+are not in git. The two passwords may be left out of the file and kept in
+the desktop keyring instead, apart from the key; each command asks for one:
+
+    secret-tool store --label="quietcalc: store" service quietcalc-signing key storePassword
+    secret-tool store --label="quietcalc: key" service quietcalc-signing key keyPassword
+
+Without the key and that file, the release APK comes out unsigned, as on
 F-Droid's build server.
 
 The copy in `dist/` is also signed with OpenPGP, as
