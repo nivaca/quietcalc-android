@@ -427,16 +427,16 @@ On my own phone the icon was the one that stood out. It was drawn with the
 phone's palette and turned dark with it, but the launcher shows the other
 apps in their own colours, always the same. Among them there was a black
 icon with a lilac key, and under it a name, quietcalc, that no calculator
-has. I had made the icon follow the keys two versions before, and I undid
-it: now the four signs are on one blue-grey plate, with the = in green, in
-colours that do not change. It is again a drawing of mine, since the icon
-of Google's calculator is a trademark. On the phone the app is called
-Calculator, or Calculadora; quietcalc is the name of the project.
+has. Now the four signs are on one plate, with the = in another colour, and
+the colours are fixed: blue-grey and green as a rule, teal for Material,
+dark grey and cyan for Holo. The icon still goes with the colours chosen for
+the keys, but no longer with the phone's palette, nor with dark mode. They
+are again drawings of mine, since the icon of Google's calculator is a
+trademark. On the phone the app is called Calculator, or Calculadora;
+quietcalc is the name of the project.
 
-Of the three entries in the launcher only the first is left. Whoever had
-chosen Material or Holo had that one turned off, and after the update the
-app would have disappeared from the launcher; so it turns its entry on
-again when it starts, and Android starts it after each update.
+For a moment I left one icon for every choice of colours, but then choosing
+others seemed to have done only half of its work, and the three came back.
 
 
 Testing
@@ -463,8 +463,8 @@ other alone, removing the decoy leaves the PIN, the stored rounds count,
 and what cannot be written changes nothing),
 with the rules of the PIN apart from Android, as those of the vault; and
 eight of the key colours, the icon and the name (each scheme has its light
-and dark versions, every text on it can be read, the icon's colours are
-fixed, there is one entry in the launcher, called Calculator); and four of the screens behind the PIN (closed when
+and dark versions, every text on it can be read, the icons' colours are
+fixed, each choice has its entry in the launcher, called Calculator); and four of the screens behind the PIN (closed when
 left, with their dialogs out of screenshots). Another 33 tests, in Python,
 check the Zenodo tool of the release, the certificate of the APK and the
 tool that builds a release again to compare it. `tools/test.sh` runs them all at once.
@@ -548,12 +548,11 @@ list of checksums is complete.
 
 For the nineteenth, the icon was drawn beside the one of the calculator on
 my home screen, and looked at in the emulator's list of apps and among the
-recent ones, in dark mode. Material was chosen in 1.8, which turned off the
-usual entry; the new version was installed over it, and two seconds later
-the entry was on again, without opening the app.
+recent ones, in dark mode. Material and Holo were chosen there one after the
+other, and each time the icon changed on leaving the app.
 
 Without the texts of `LICENSES/`, the documentation, Gradle's wrapper and
-its list of checksums, quietcalc has 85 files of its own (code, resources,
-texts, build files, the store texts, tests and tools) with about 7,300
-lines: 3,000 of Kotlin in the app, 800 in its tests and 2,500 in the tools
+its list of checksums, quietcalc has 89 files of its own (code, resources,
+texts, build files, the store texts, tests and tools) with about 7,400
+lines: 3,050 of Kotlin in the app, 800 in its tests and 2,500 in the tools
 and theirs. The font is not counted.
