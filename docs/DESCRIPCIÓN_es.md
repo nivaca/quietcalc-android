@@ -1,4 +1,4 @@
-# quietcalc 1.6: descripción
+# quietcalc 1.7: descripción
 
 ## Análisis
 

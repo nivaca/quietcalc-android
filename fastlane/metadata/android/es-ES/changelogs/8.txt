@@ -1,0 +1,1 @@
+• En el teléfono la app vuelve a llamarse quietcalc, como el proyecto (en el lanzador, en Ajustes > Apps, en su notificación y sobre la huella), en lugar de nv-calculator, el nombre de la 1.6. Se instala sobre la 1.6 y conserva la propiedad del dispositivo, el PIN y la bóveda.

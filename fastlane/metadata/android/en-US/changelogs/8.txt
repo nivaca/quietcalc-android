@@ -1,0 +1,1 @@
+• The app is called quietcalc on the phone again, as the project is (in the launcher, in Settings > Apps, in its notification and over the fingerprint prompt), instead of nv-calculator, the name of 1.6. It installs over 1.6 and keeps device owner, the PIN and the vault.
