@@ -47,17 +47,36 @@ object Throttle {
         return blocked(p.getInt("failures", 0), last, now(context))
     }
 
-    fun failed(context: Context) {
+    // El PIN de verdad (o el código) borra la cuenta y uno equivocado la
+    // aumenta; el señuelo la deja igual, o serviría para probar sin límite
+    fun countAfter(failures: Int, real: Boolean, decoy: Boolean) = when {
+        real -> 0
+        decoy -> failures
+        else -> failures + 1
+    }
+
+    /** Notes what was typed: the REAL PIN or code, the DECOY, or neither. */
+    fun note(context: Context, real: Boolean, decoy: Boolean) {
+        val p = prefs(context)
+        val before = p.getInt("failures", 0)
+        val count = countAfter(before, real, decoy)
+        when {
+            count == 0 -> if (before != 0) forget(context)
+            count > before -> failed(context, count)
+        }
+    }
+
+    private fun failed(context: Context, count: Int) {
         val p = prefs(context)
         val now = now(context)
-        p.edit().putInt("failures", p.getInt("failures", 0) + 1)
+        p.edit().putInt("failures", count)
             .putInt("failure_boot", now.boot).putLong("failure_elapsed", now.elapsed)
             // The clock time that 1.7 and earlier kept
             .remove("last_failure").commit()
     }
 
-    // The right PIN: the count starts again
-    fun succeeded(context: Context) {
+    // The count starts again
+    private fun forget(context: Context) {
         prefs(context).edit().remove("failures").remove("failure_boot").remove("failure_elapsed").remove("last_failure").commit()
     }
 

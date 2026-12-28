@@ -430,10 +430,10 @@ class MainActivity : Activity() {
             if (Throttle.isBlocked(this)) { runOnUiThread { compute(typed) }; return@execute }
             val pin = Pin.check(this, typed)
             val recovered = !pin && Recovery.check(this, typed)
-            // El señuelo abre la bóveda vacía; cuenta como un acierto
+            // El señuelo abre la bóveda vacía; no cuenta ni como acierto ni como error
             val decoy = !pin && !recovered && Pin.check(this, typed, decoy = true)
             val ok = pin || recovered || decoy
-            if (ok) Throttle.succeeded(this) else Throttle.failed(this)
+            Throttle.note(this, real = pin || recovered, decoy = decoy)
             runOnUiThread { if (ok) unlock(recovered, decoy) else compute(typed) }
         }
     }

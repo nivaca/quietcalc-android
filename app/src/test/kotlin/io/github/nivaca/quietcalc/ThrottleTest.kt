@@ -4,6 +4,7 @@
  */
 package io.github.nivaca.quietcalc
 
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -42,6 +43,15 @@ class ThrottleTest {
         // The same if Android did not count the starts
         assertTrue(Throttle.blocked(n, t0, Throttle.Moment(7, 40_000)))
         assertFalse(Throttle.blocked(n, t0, Throttle.Moment(7, wait)))
+    }
+
+    @Test
+    fun theDecoyLeavesTheCount() {
+        assertEquals(5, Throttle.countAfter(4, real = false, decoy = false))
+        assertEquals(0, Throttle.countAfter(4, real = true, decoy = false))
+        // Ni acierto ni error
+        assertEquals(4, Throttle.countAfter(4, real = false, decoy = true))
+        assertEquals(0, Throttle.countAfter(0, real = false, decoy = true))
     }
 
     @Test
