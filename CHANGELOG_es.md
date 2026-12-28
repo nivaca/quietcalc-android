@@ -14,8 +14,11 @@ ocultas. El código está en [GitHub](https://github.com/nivaca/quietcalc-androi
   + − × llevan el color de las operaciones y la de = el de la tecla =,
   sobre el fondo de la calculadora, en claro y en oscuro. Con la paleta
   del teléfono, también el icono sigue a Material You. Cada esquema tiene
-  su entrada en el lanzador (un `activity-alias`); al elegir los colores
-  se activa la suya y se desactivan las demás. El lanzador puede tardar
+  su entrada en el lanzador (un `activity-alias`). Elegidos los colores,
+  su entrada se activa y las demás se desactivan al salir de la app (al
+  inicio, al apagar la pantalla o al abrir una app desde la bóveda):
+  hecho en el acto, Android cerraba la app (`LauncherIcon.kt`). Un aviso
+  breve lo dice. El lanzador puede tardar
   unos segundos en mostrar el icono nuevo, y un acceso directo del
   anterior en la pantalla de inicio puede tener que ponerse otra vez. La
   primera entrada conserva el nombre `.CalculatorActivity`, de modo que

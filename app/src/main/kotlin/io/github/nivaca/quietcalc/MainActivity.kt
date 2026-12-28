@@ -599,6 +599,8 @@ class MainActivity : Activity() {
                 dialog.dismiss()
                 if (which != current) {
                     Palette.choose(this, Schemes.NAMES[which])
+                    // El icono cambia al salir de la app (LauncherIcon); se avisa
+                    Toast.makeText(this, R.string.keys_icon_later, Toast.LENGTH_LONG).show()
                     recreate()
                 }
             }

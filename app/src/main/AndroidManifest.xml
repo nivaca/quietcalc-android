@@ -16,6 +16,7 @@
 
     <!-- Sin copias de seguridad: el PIN y la lista de apps no salen del teléfono -->
     <application
+        android:name=".App"
         android:allowBackup="false"
         android:fullBackupContent="false"
         android:dataExtractionRules="@xml/no_backup"
@@ -31,7 +32,7 @@
             android:launchMode="singleTask" />
 
         <!-- Las entradas del lanzador, una por icono, todas a la calculadora;
-             solo la de los colores elegidos está activa (Palette.choose).
+             solo la de los colores elegidos está activa (LauncherIcon).
              The first keeps the old name, so a shortcut on the home screen
              made before 1.7 still opens it. -->
         <activity-alias

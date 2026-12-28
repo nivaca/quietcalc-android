@@ -13,10 +13,12 @@ apps. The source is on [GitHub](https://github.com/nivaca/quietcalc-android).
   colour of the operation keys and its = tile in that of the = key, on
   the background of the calculator, in light and dark. With the phone's
   palette, the icon follows Material You too. Each scheme has its own
-  launcher entry (an `activity-alias`), and choosing the key colours
-  turns on its entry and turns off the others; the launcher may take a
-  few seconds to show the new icon, and a home-screen shortcut of the
-  old one may have to be added again. The first entry keeps the name
+  launcher entry (an `activity-alias`). After the key colours are
+  chosen, their entry is turned on and the others off when the app is
+  left (home, the screen off, or an app opened from the vault): done at
+  once, it made Android close the app (`LauncherIcon.kt`). A short note
+  says so. The launcher may take a few seconds to show the new icon, and
+  a home-screen shortcut of the old one may have to be added again. The first entry keeps the name
   `.CalculatorActivity`, so a shortcut made before is still good; the
   calculator itself is now `MainActivity`. Tests check that the icons
   have the colours of the keys and that each scheme has its entry.

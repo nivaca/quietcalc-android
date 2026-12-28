@@ -123,6 +123,8 @@ class SchemesTest {
             assertEquals(alias, name != "system", "android:enabled=\"false\"" in entry)
             assertTrue(alias, "ic_launcher_foreground_$name" in res("res/mipmap-anydpi/${icon.removePrefix("@mipmap/")}.xml"))
         }
+        // El cambio de entrada lo hace App al salir de la app: debe estar en el manifiesto
+        assertTrue(Regex("""<application\s+android:name="\.App"""").containsMatchIn(manifest))
         // The calculator itself is no longer a launcher entry
         val main = Regex("""<activity\s+android:name="\.MainActivity"[^>]*>""").find(manifest)!!.value
         assertTrue(main.endsWith("/>"))
