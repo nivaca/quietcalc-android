@@ -5,10 +5,16 @@
  * error: hasta el PIN bueno se calcula como un número más, sin aviso. Pasado
  * ese tiempo hay un intento más, y otro error vuelve a esperar. Quien prueba
  * PIN al azar solo ve una calculadora que calcula.
+ *
+ * El tiempo se mide desde que arrancó el teléfono, no con la hora, que
+ * cualquiera puede cambiar en Ajustes. Si se reinicia, la espera empieza otra
+ * vez, de modo que nunca pasa de cinco minutos.
  */
 package io.github.nivaca.quietcalc
 
 import android.content.Context
+import android.os.SystemClock
+import android.provider.Settings
 
 object Throttle {
     /** Wrong PINs allowed before the wait. */
@@ -17,25 +23,42 @@ object Throttle {
     const val WAIT_MS = 5 * 60_000L
     private const val PREFS = "pin"
 
-    // La regla, sin Android, para las pruebas. Un reloj que va hacia atrás
-    // (NOW antes del último error) también bloquea.
-    fun blocked(failures: Int, lastFailure: Long, now: Long) =
-        failures >= FREE && (now < lastFailure || now - lastFailure < WAIT_MS)
+    /** A moment: the start of the phone it belongs to, and the time since then. */
+    data class Moment(val boot: Int, val elapsed: Long)
 
-    /** Whether a PIN typed now must be left unchecked. */
-    fun isBlocked(context: Context, now: Long = System.currentTimeMillis()): Boolean {
-        val p = prefs(context)
-        return blocked(p.getInt("failures", 0), p.getLong("last_failure", 0), now)
+    // La regla, sin Android, para las pruebas
+    fun blocked(failures: Int, last: Moment, now: Moment): Boolean {
+        if (failures < FREE) return false
+        // Restarted since the last error: the wait counts from the restart
+        val restarted = now.boot != last.boot || now.elapsed < last.elapsed
+        return (if (restarted) now.elapsed else now.elapsed - last.elapsed) < WAIT_MS
     }
 
-    fun failed(context: Context, now: Long = System.currentTimeMillis()) {
+    private fun now(context: Context) = Moment(
+        Settings.Global.getInt(context.contentResolver, Settings.Global.BOOT_COUNT, 0),
+        SystemClock.elapsedRealtime(),
+    )
+
+    /** Whether a PIN typed now must be left unchecked. */
+    fun isBlocked(context: Context): Boolean {
         val p = prefs(context)
-        p.edit().putInt("failures", p.getInt("failures", 0) + 1).putLong("last_failure", now).commit()
+        // Sin arranque anotado (un error de la 1.7), cuenta como reiniciado
+        val last = Moment(p.getInt("failure_boot", -1), p.getLong("failure_elapsed", 0))
+        return blocked(p.getInt("failures", 0), last, now(context))
+    }
+
+    fun failed(context: Context) {
+        val p = prefs(context)
+        val now = now(context)
+        p.edit().putInt("failures", p.getInt("failures", 0) + 1)
+            .putInt("failure_boot", now.boot).putLong("failure_elapsed", now.elapsed)
+            // The clock time that 1.7 and earlier kept
+            .remove("last_failure").commit()
     }
 
     // The right PIN: the count starts again
     fun succeeded(context: Context) {
-        prefs(context).edit().remove("failures").remove("last_failure").commit()
+        prefs(context).edit().remove("failures").remove("failure_boot").remove("failure_elapsed").remove("last_failure").commit()
     }
 
     private fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
