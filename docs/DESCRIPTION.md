@@ -8,7 +8,7 @@ g55 5G on Android 16), where some apps had to stay out of sight and still
 work as before; the current one is 1.6. The idea of a vault behind a
 working calculator came from Calculator-Hide-Files, by Binondi Borthakur,
 which hides files; the way of hiding apps came from Hail, by aistra0528.
-Here I explain how it was made, in fifteen stages.
+Here I explain how it was made, in seventeen stages.
 
 quietcalc is free software, under the GNU General Public License, version 3
 or later. It carries only the Kotlin standard library (Apache License 2.0);
@@ -351,10 +351,50 @@ start. Since the separator of thousands follows the language, Spanish
 groups with a narrow space, as any language that writes a decimal comma.
 
 
+16. The colours of older calculators
+------------------------------------
+
+The keys had always taken the phone's own palette. A new item of the
+calculator's menu, Key colours, offers two fixed ones besides it, in the
+style of the calculators of older Android versions: Material, with grey
+keys and teal operations, and Holo, black and cyan. Each has a light and a
+dark version. They are only colours, written in `Schemes.kt`; the shape of
+the keys stays as it was. Colours chosen by eye may look well and be hard
+to read, so a test computes the contrast of every text on its key and asks
+for at least 4.5 to 1.
+
+In this version, 1.6, the app was called nv-calculator on the phone. I did
+not keep that name: from the next stage on it is quietcalc there too.
+
+
+17. An icon that follows the keys
+---------------------------------
+
+With other colours inside, the icon in the launcher still had the old
+ones. Android gives an app no way to draw its icon again, but it lets it
+have several entries in the launcher, each with its own icon, and turn
+them on and off. So there is one entry for each choice of colours, and
+only one of them is on.
+
+At first the entries were switched as soon as the colours were chosen, and
+on my phone the app closed each time. It was not a crash: Android closes
+the window of an app when the entry it was opened from is turned off, even
+if it is told not to stop the app. The emulator had not shown it, because
+the app was opened again there after each choice. Now the icon changes when
+the app is left, and a short note says so. The first entry keeps its old
+name, so that the shortcuts made before are still good.
+
+While I compared the calculator again with Google's in Spanish, another
+fault came out: if the language was changed in Settings with quietcalc in
+the background, the texts came back in Spanish and the numbers with the
+commas of English. The separator was taken from the language of the
+process, which lags behind; now it is that of the screen.
+
+
 Testing
 -------
 
-There are 33 tests of the Kotlin code, run on the JVM: ten of the
+There are 40 tests of the Kotlin code, run on the JVM: ten of the
 calculator (precedence, brackets, percentages, also of what comes before,
 division by zero, the
 format of the results, the refusal of malformed numbers, brackets left
@@ -366,13 +406,16 @@ codes do not repeat, how it is shown); three of the limit on wrong PINs;
 and eight of the vault (an app noted before it is hidden, one that cannot
 be hidden forgotten, the order of the list, taking out, opening one app
 while the others hide, showing all of them without forgetting them,
-locking with failures counted, giving up the device owner); and three of
+locking with failures counted, giving up the device owner); three of
 what is shown (digits grouped by thousands, the separator of each
 language, the space around the operators); and four of how the PIN and the
 decoy are kept (each opens only its own, a new one of either leaves the
 other alone, removing the decoy leaves the PIN, the stored rounds count),
-with the rules of the PIN apart from Android, as those of the vault. Twenty tests in Python check the Zenodo
-tool of the release. `tools/test.sh` runs them all at once.
+with the rules of the PIN apart from Android, as those of the vault; and
+seven of the key colours (each has its light and dark versions, every text
+on them can be read, the icons have the same colours, each choice has its
+entry in the launcher). Another 28 tests, in Python, check the Zenodo tool
+of the release. `tools/test.sh` runs them all at once.
 
 The app was also tried in Android's emulator (Android 16, a phone of
 1080 × 2400): the first PIN and its check, sums typed in the calculator,
@@ -437,8 +480,15 @@ Android recorded the choice as the app's language, what was typed stayed,
 and the vault, its menu and Help were in Spanish; switching back to the
 phone's language cleared it. Android 12 itself was not tried.
 
+For the last two, each choice of colours was made in the emulator, in
+light and dark, and its icon looked at in the list of apps. Then two were
+chosen one after the other without leaving the calculator, which stayed
+open; the icon changed on going home, and also when the screen went off.
+The language was changed from outside with the app open and in the
+background, and the separator changed with the texts.
+
 Without the texts of `LICENSES/`, the documentation and Gradle's wrapper,
-quietcalc has 77 files of its own (code, resources, texts, build files,
-the store texts, tests and tools) with about 6,850 lines: 2,650 of Kotlin
-in the app, 490 in its tests and 2,200 in the tools. The font is not
+quietcalc has 87 files of its own (code, resources, texts, build files,
+the store texts, tests and tools) with about 6,950 lines: 2,850 of Kotlin
+in the app, 620 in its tests and 2,450 in the tools and theirs. The font is not
 counted.
