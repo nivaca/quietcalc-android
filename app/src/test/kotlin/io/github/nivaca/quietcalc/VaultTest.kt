@@ -11,6 +11,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.io.File
 
 class VaultTest {
     /** A phone in memory. Apps in REFUSED cannot be hidden. */
@@ -110,6 +111,26 @@ class VaultTest {
         assertEquals(listOf("A", "B"), vault.entries().map { it.label })
         assertEquals(0, vault.lockAll())
         assertEquals(setOf("a", "b"), phone.hidden)
+    }
+
+    @Test
+    fun theDecoyVaultIsEmptyAndDoesNothing() {
+        val decoy = VaultCore(DecoyBackend)
+        // Añadir dice que no se pudo, y nada queda en la lista
+        assertFalse(decoy.add("com.bank", "Bank"))
+        assertTrue(decoy.entries().isEmpty())
+        assertFalse(decoy.contains("com.bank"))
+        // Nothing to show or to hide, and so nothing that fails
+        assertEquals(0, decoy.showAll())
+        assertEquals(0, decoy.lockAll())
+    }
+
+    @Test
+    fun theVaultScreenUsesOneVault() {
+        // La pantalla no llama a la bóveda de verdad si no es tocando una app de su lista
+        val screen = File("src/main/kotlin/io/github/nivaca/quietcalc/VaultActivity.kt").readText()
+        val calls = Regex("""\bVault\.(\w+)\(""").findAll(screen).map { it.groupValues[1] }.toSet()
+        assertEquals(setOf("of", "open", "uninstall"), calls)
     }
 
     @Test

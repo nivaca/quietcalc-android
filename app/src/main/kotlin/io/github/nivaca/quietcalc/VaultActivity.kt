@@ -47,8 +47,11 @@ class VaultActivity : Activity() {
     // Opened with the decoy PIN: an empty vault, whose menu only pretends
     private val decoy by lazy { intent.getBooleanExtra(EXTRA_DECOY, false) }
 
-    // The apps of the vault, or none at all for the decoy
-    private fun entries() = if (decoy) emptyList() else Vault.entries(this)
+    // La bóveda de verdad o, con el señuelo, una vacía que no toca nada: toda
+    // esta pantalla pasa por aquí
+    private val vault by lazy { Vault.of(this, decoy) }
+
+    private fun entries() = vault.entries()
 
     private lateinit var list: ListView
     private lateinit var message: TextView
@@ -159,7 +162,7 @@ class VaultActivity : Activity() {
         val popup = PopupMenu(this, anchor)
         popup.menu.add(0, 1, 0, R.string.vault_add).isEnabled = owner
         popup.menu.add(0, 2, 1, R.string.vault_lock).isEnabled = owner
-        popup.menu.add(0, 8, 2, R.string.vault_update).isEnabled = owner && Vault.entries(this).isNotEmpty()
+        popup.menu.add(0, 8, 2, R.string.vault_update).isEnabled = owner && entries().isNotEmpty()
         popup.menu.add(0, 3, 2, R.string.vault_change_pin)
         popup.menu.add(0, 5, 3, R.string.vault_fingerprint).apply {
             isCheckable = true
@@ -296,7 +299,7 @@ class VaultActivity : Activity() {
             .setTitle(R.string.vault_update)
             .setMessage(R.string.update_text)
             .setPositiveButton(R.string.update_show) { _, _ ->
-                val failed = Vault.showAll(this)
+                val failed = vault.showAll()
                 VaultService.start(this, updating = true)
                 val text = if (failed == 0) getString(R.string.update_shown)
                 else getString(R.string.update_failed, failed)
@@ -309,7 +312,7 @@ class VaultActivity : Activity() {
     }
 
     private fun lockNow() {
-        val failed = Vault.lockAll(this)
+        val failed = vault.lockAll()
         VaultService.lock(this)
         val text = if (failed == 0) getString(R.string.locked) else getString(R.string.lock_failed, failed)
         Toast.makeText(this, text, Toast.LENGTH_SHORT).show()
@@ -342,7 +345,7 @@ class VaultActivity : Activity() {
         return pm.queryIntentActivities(launcher, 0)
             .map { it.activityInfo.packageName to it.loadLabel(pm).toString() }
             .distinctBy { it.first }
-            .filter { it.first !in excluded && !Vault.contains(this, it.first) }
+            .filter { it.first !in excluded && !vault.contains(it.first) }
             .sortedBy { it.second.lowercase() }
     }
 
@@ -351,7 +354,7 @@ class VaultActivity : Activity() {
             .setMessage(getString(R.string.add_confirm, label))
             .setPositiveButton(R.string.hide) { _, _ ->
                 // El señuelo no oculta nada: dice que no pudo
-                if (decoy || !Vault.add(this, pkg, label)) {
+                if (!vault.add(pkg, label)) {
                     Toast.makeText(this, getString(R.string.add_failed, label), Toast.LENGTH_LONG).show()
                 }
                 refresh()
@@ -366,7 +369,7 @@ class VaultActivity : Activity() {
             .setTitle(entry.label)
             .setMessage(R.string.entry_actions)
             .setPositiveButton(R.string.remove) { _, _ ->
-                Vault.remove(this, entry.pkg)
+                vault.remove(entry.pkg)
                 refresh()
             }
             .setNeutralButton(R.string.uninstall) { _, _ -> confirmUninstall(entry) }
@@ -393,7 +396,7 @@ class VaultActivity : Activity() {
                     return@setPositiveButton
                 }
                 // Primero se muestran las apps: sin propietaria ya no se podría
-                Vault.releaseAll(this)
+                vault.releaseAll()
                 VaultService.lock(this)
                 Owner.release(this)
                 Toast.makeText(this, R.string.release_done, Toast.LENGTH_LONG).show()

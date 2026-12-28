@@ -120,19 +120,28 @@ class AndroidBackend(private val context: Context) : Backend {
     override fun isHidden(pkg: String) = Owner.isHidden(context, pkg)
 }
 
+/**
+ * The vault of the decoy PIN: always empty, and it hides and shows nothing.
+ * The real one is not within its reach, whatever is done from its menu.
+ */
+object DecoyBackend : Backend {
+    override fun load(): Map<String, String> = emptyMap()
+    override fun store(apps: Map<String, String>) {}
+    override fun setHidden(pkg: String, hidden: Boolean) {}
+    // Nada queda oculto: añadir una app dice que no se pudo
+    override fun isHidden(pkg: String) = false
+}
+
 object Vault {
     // Una VaultCore con el almacén de Android, para cada llamada
     private fun core(context: Context) = VaultCore(AndroidBackend(context))
 
-    fun entries(context: Context) = core(context).entries()
-    fun contains(context: Context, pkg: String) = core(context).contains(pkg)
-    fun add(context: Context, pkg: String, label: String) = core(context).add(pkg, label)
-    fun remove(context: Context, pkg: String) = core(context).remove(pkg)
+    /** The rules over the real vault or, with DECOY, over the empty one. */
+    fun of(context: Context, decoy: Boolean) = if (decoy) VaultCore(DecoyBackend) else core(context)
+
     fun forget(context: Context, pkg: String) = core(context).forget(pkg)
     fun label(context: Context, pkg: String) = core(context).label(pkg)
     fun lockAll(context: Context) = core(context).lockAll()
-    fun showAll(context: Context) = core(context).showAll()
-    fun releaseAll(context: Context) = core(context).releaseAll()
 
     // Desinstala PKG; la respuesta de Android llega a UninstallReceiver.
     fun uninstall(context: Context, pkg: String) {
