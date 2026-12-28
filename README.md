@@ -185,7 +185,7 @@ that they are still signed in.
 **8. Turn off USB debugging**, and Developer options too if you like. While
 it is on, anyone with a computer can list the hidden apps.
 
-**9. Choose the PIN.** Open nv-calculator (that is its name on the phone) and
+**9. Choose the PIN.** Open quietcalc (that is its name on the phone) and
 choose a PIN: 4 to 16 characters, digits and, if you like, points
 (`3.1.4159`). Then write down the recovery code it shows, away from the
 phone. You can add the fingerprint now, and later, from the vault's menu,
@@ -210,7 +210,7 @@ chooses the **key colours** (the phone's own Material You palette, as by
 default, or fixed colours in the style of Material, of Android 5 to 11, or
 of Holo, of Android 4, each in light and dark; the app's icon takes the
 same colours), and chooses the **language**: the phone's, English or Spanish (on Android 13
-and later, the same as Settings > Apps > nv-calculator > Language).
+and later, the same as Settings > Apps > quietcalc > Language).
 Holding the calculation offers Copy and Paste; holding the live result
 copies it. To open the vault, type the PIN and press `=`. A wrong PIN is
 calculated as any other number, so nothing shows that there is a vault.

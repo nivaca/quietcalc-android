@@ -196,7 +196,7 @@ las demás para comprobar que siguen con la sesión abierta.
 para desarrolladores. Mientras esté activa, cualquiera con un computador
 puede ver la lista de apps ocultas.
 
-**9. Elija el PIN.** Abra nv-calculator (ese es su nombre en el teléfono) y
+**9. Elija el PIN.** Abra quietcalc (ese es su nombre en el teléfono) y
 elija un PIN: de 4 a 16 caracteres, cifras y, si quiere, puntos
 (`3.1.4159`). Luego anote el código de recuperación que se muestra, lejos
 del teléfono. Puede pedir ya la huella y, más tarde, desde el menú de la
@@ -223,7 +223,7 @@ como de costumbre, o colores fijos al estilo de Material, de Android 5 a
 11, o de Holo, de Android 4, cada uno en claro y en oscuro; el icono de
 la app toma los mismos colores) y elige el
 **idioma**: el del teléfono, inglés o español (en Android 13 y
-posteriores, lo mismo que Ajustes > Apps > nv-calculator > Idioma).
+posteriores, lo mismo que Ajustes > Apps > quietcalc > Idioma).
 Mantener pulsada la cuenta ofrece Copiar y Pegar;
 mantener pulsado el resultado en curso lo copia. Para abrir la bóveda,
 escriba el PIN y pulse `=`. Un PIN equivocado se calcula como cualquier

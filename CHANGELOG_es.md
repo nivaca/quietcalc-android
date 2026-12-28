@@ -5,6 +5,11 @@ ocultas. El código está en [GitHub](https://github.com/nivaca/quietcalc-androi
 
 ## Sin publicar
 
+- **En el teléfono la app vuelve a llamarse quietcalc**, como el proyecto
+  (en el lanzador, en Ajustes > Apps, en su notificación y sobre la
+  huella), en lugar de nv-calculator, el nombre de la 1.6. Se instala
+  sobre la 1.6 y conserva la propiedad del dispositivo, el PIN y la
+  bóveda.
 - **El icono de la app toma los colores de las teclas**: las teselas de
   + − × llevan el color de las operaciones y la de = el de la tecla =,
   sobre el fondo de la calculadora, en claro y en oscuro. Con la paleta

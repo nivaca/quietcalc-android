@@ -5,6 +5,10 @@ apps. The source is on [GitHub](https://github.com/nivaca/quietcalc-android).
 
 ## Unreleased
 
+- **The app is called quietcalc on the phone** again, as the project is
+  (in the launcher, in Settings > Apps, in its notification and over the
+  fingerprint prompt), instead of nv-calculator, the name of 1.6. It
+  installs over 1.6 and keeps device owner, the PIN and the vault.
 - **The app's icon takes the key colours**: its + − × tiles are in the
   colour of the operation keys and its = tile in that of the = key, on
   the background of the calculator, in light and dark. With the phone's
