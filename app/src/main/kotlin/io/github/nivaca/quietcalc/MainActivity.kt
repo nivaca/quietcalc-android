@@ -97,8 +97,9 @@ class MainActivity : Activity() {
     private val scientific = mutableListOf<Key>()
 
     private var expression = ""
-    // El separador de miles del idioma del teléfono, solo para mostrar
-    private val separator by lazy { Shown.separator() }
+    // El separador de miles, solo para mostrar: el del idioma de esta pantalla, pues
+    // el del proceso se queda atrás si el idioma se cambia en Ajustes
+    private val separator by lazy { Shown.separator(resources.configuration.locales[0]) }
     // After =, the display shows a result: a digit starts a new calculation
     private var showingResult = false
     private var degrees = true

@@ -18,13 +18,16 @@ ocultas. El código está en [GitHub](https://github.com/nivaca/quietcalc-androi
   su entrada se activa y las demás se desactivan al salir de la app (al
   inicio, al apagar la pantalla o al abrir una app desde la bóveda):
   hecho en el acto, Android cerraba la app (`LauncherIcon.kt`). Un aviso
-  breve lo dice. El lanzador puede tardar
-  unos segundos en mostrar el icono nuevo, y un acceso directo del
-  anterior en la pantalla de inicio puede tener que ponerse otra vez. La
+  breve lo dice. El lanzador puede tardar unos segundos en mostrar el
+  icono nuevo, y un acceso directo del anterior en la pantalla de inicio
+  puede tener que ponerse otra vez. La
   primera entrada conserva el nombre `.CalculatorActivity`, de modo que
   un acceso directo de antes sigue sirviendo; la calculadora misma se
   llama ahora `MainActivity`. Las pruebas comprueban que los iconos
   tengan los colores de las teclas y que cada esquema tenga su entrada.
+- El separador de miles cambia enseguida con el idioma cuando este se
+  elige en los Ajustes de Android con la app en segundo plano; antes, la
+  calculadora ya en español podía seguir agrupando con comas.
 - `GPG-KEY-quietcalc.asc`, la clave pública que acompaña cada versión,
   vuelve a tener las dos identidades de la clave de firma; la que salió
   con la 1.6 tenía solo una. La clave y sus firmas son las mismas.
@@ -126,7 +129,7 @@ ocultas. El código está en [GitHub](https://github.com/nivaca/quietcalc-androi
   pantalla.
 - La notificación que se ve mientras una app está fuera de la bóveda es más
   discreta: silenciosa, sin la hora, nunca en la pantalla de bloqueo, y dice
-  «Toque para cerrar».
+  “Toque para cerrar”.
 - Un límite callado a los PIN equivocados: tras cinco seguidos, nada de lo
   que se escriba se comprueba durante cinco minutos desde el último; hasta
   el PIN bueno se calcula como un número, sin aviso. Luego se permite un

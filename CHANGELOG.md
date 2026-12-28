@@ -18,10 +18,14 @@ apps. The source is on [GitHub](https://github.com/nivaca/quietcalc-android).
   left (home, the screen off, or an app opened from the vault): done at
   once, it made Android close the app (`LauncherIcon.kt`). A short note
   says so. The launcher may take a few seconds to show the new icon, and
-  a home-screen shortcut of the old one may have to be added again. The first entry keeps the name
-  `.CalculatorActivity`, so a shortcut made before is still good; the
-  calculator itself is now `MainActivity`. Tests check that the icons
-  have the colours of the keys and that each scheme has its entry.
+  a home-screen shortcut of the old one may have to be added again. The
+  first entry keeps the name `.CalculatorActivity`, so a shortcut made
+  before is still good; the calculator itself is now `MainActivity`.
+  Tests check that the icons have the colours of the keys and that each
+  scheme has its entry.
+- The separator of thousands follows the language at once when it is
+  changed in Android's Settings with the app in the background; before,
+  a calculator already in Spanish could still group with commas.
 - `GPG-KEY-quietcalc.asc`, the public key attached to each release, has
   both identities of the signing key again; the copy published with 1.6
   had only one of them. The key and its signatures are the same.
