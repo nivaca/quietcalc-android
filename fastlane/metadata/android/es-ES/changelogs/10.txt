@@ -1,0 +1,1 @@
+• En el teléfono la app se llama Calculadora (Calculator en inglés): en el lanzador, en Ajustes > Apps, en su notificación y sobre la huella. El nombre quietcalc era lo primero que llamaba la atención. El proyecto y el paquete conservan el suyo, así que se instala sobre la 1.8 y mantiene la propiedad del dispositivo, el PIN y la bóveda.

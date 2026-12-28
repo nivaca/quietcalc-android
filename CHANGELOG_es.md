@@ -3,7 +3,7 @@
 Los cambios de quietcalc, una calculadora que guarda una bóveda de apps
 ocultas. El código está en [GitHub](https://github.com/nivaca/quietcalc-android).
 
-## Sin publicar
+## 1.9 — 2026-12-28
 
 - **En el teléfono la app se llama Calculadora** (Calculator en inglés): en
   el lanzador, en Ajustes > Apps, en su notificación y sobre la huella. El

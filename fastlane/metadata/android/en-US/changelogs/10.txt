@@ -1,0 +1,1 @@
+• On the phone the app is called Calculator (Calculadora in Spanish), in the launcher, in Settings > Apps, in its notification and over the fingerprint prompt. The name quietcalc was the first thing that called attention to it. The project and the package keep their names, so it installs over 1.8 and keeps device owner, the PIN and the vault.
