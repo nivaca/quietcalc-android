@@ -3,6 +3,13 @@
 Los cambios de quietcalc, una calculadora que guarda una bóveda de apps
 ocultas. El código está en [GitHub](https://github.com/nivaca/quietcalc-android).
 
+## Sin publicar
+
+- El repositorio de F-Droid está ahora en
+  `https://nicolasvaughan.org/fdroid/repo`, en GitHub Pages; la dirección
+  anterior, en Codeberg, ya no se actualiza. La clave es la misma, pero hay
+  que volver a añadirlo en F-Droid.
+
 ## 1.7 — 2026-12-27
 
 - **En el teléfono la app vuelve a llamarse quietcalc**, como el proyecto

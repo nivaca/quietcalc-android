@@ -128,7 +128,7 @@ the profile will be deleted.
 **2. Install quietcalc.** Download `quietcalc-VERSION.apk` from the
 [releases](https://github.com/nivaca/quietcalc-android/releases) and open it
 on the phone. It is also in my F-Droid repository,
-`https://nivaca.codeberg.page/fdroid/repo`, and Obtainium can follow this
+`https://nicolasvaughan.org/fdroid/repo`, and Obtainium can follow this
 repository. <a href="https://github.com/ImranR98/Obtainium"><img
 src="docs/img/badge_obtainium.png" alt="Get it on Obtainium"
 height="40"></a> Do not choose the PIN yet; that comes at the end.

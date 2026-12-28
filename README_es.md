@@ -135,7 +135,7 @@ borrará.
 **2. Instale quietcalc.** Descargue `quietcalc-VERSIÓN.apk` de las
 [versiones publicadas](https://github.com/nivaca/quietcalc-android/releases)
 y ábralo en el teléfono. También está en mi repositorio de F-Droid,
-`https://nivaca.codeberg.page/fdroid/repo`, y Obtainium puede seguir este
+`https://nicolasvaughan.org/fdroid/repo`, y Obtainium puede seguir este
 repositorio. No elija todavía el PIN; eso viene al final.
 
 **3. Quite los demás perfiles y usuarios.** En Ajustes, borre el Espacio
