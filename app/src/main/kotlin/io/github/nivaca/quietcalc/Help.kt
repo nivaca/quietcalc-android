@@ -33,5 +33,5 @@ fun Activity.showLongText(title: Int, text: Int, button: Int, then: () -> Unit =
         .setPositiveButton(button, null)
         // Cerrada de cualquier modo, sigue lo que venía después
         .setOnDismissListener { then() }
-        .show()
+        .showSecure()
 }

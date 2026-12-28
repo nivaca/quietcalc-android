@@ -6,6 +6,7 @@
  */
 package io.github.nivaca.quietcalc
 
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
@@ -33,6 +34,21 @@ class ScreensTest {
             val onStop = source(name).substringAfter("override fun onStop()").substringBefore("\n    }")
             // One finishes directly, the other through its own rule
             assertTrue(name, "finish()" in onStop || "closeIfLeft()" in onStop)
+        }
+    }
+
+    @Test
+    fun outOfScreenshots() {
+        for (name in behindThePin) assertTrue(name, "FLAG_SECURE" in source(name))
+        // Cada diálogo es otra ventana, y también debe protegerse
+        for (name in behindThePin + listOf("Recovery", "Help")) {
+            val dialogs = source(name).split("AlertDialog.Builder(").drop(1)
+            assertTrue(name, dialogs.isNotEmpty())
+            for (dialog in dialogs) {
+                // The first call that shows it, after its builder
+                val shown = Regex("""\n +\.show\w*\(\)""").find(dialog)!!.value.trim()
+                assertEquals(name, ".showSecure()", shown)
+            }
         }
     }
 }

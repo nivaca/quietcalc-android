@@ -214,7 +214,7 @@ class SetupActivity : Activity() {
             }
             .setNegativeButton(R.string.no) { _, _ -> finish() }
             .setOnCancelListener { finish() }
-            .show()
+            .showSecure()
     }
 
     // Whether the screen is shown (between onStart and onStop)

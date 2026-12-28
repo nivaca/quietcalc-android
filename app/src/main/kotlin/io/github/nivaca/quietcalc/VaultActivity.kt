@@ -116,14 +116,14 @@ class VaultActivity : Activity() {
                         startActivity(Intent(this, SetupActivity::class.java))
                     }
                     .setNegativeButton(R.string.cancel, null)
-                    .show()
+                    .showSecure()
             // De la 1.1 o antes: aún no hay código, se ofrece uno
             savedInstanceState == null && !Recovery.isSet(this) ->
                 AlertDialog.Builder(this)
                     .setMessage(R.string.recovery_offer)
                     .setPositiveButton(R.string.yes) { _, _ -> newRecoveryCode() }
                     .setNegativeButton(R.string.no, null)
-                    .show()
+                    .showSecure()
         }
     }
 
@@ -239,7 +239,7 @@ class VaultActivity : Activity() {
                 dialog.dismiss()
             }
             .setNegativeButton(R.string.cancel, null)
-            .show()
+            .showSecure()
     }
 
     // A new code makes the old one useless: ask first, if there is one.
@@ -249,7 +249,7 @@ class VaultActivity : Activity() {
             .setMessage(R.string.recovery_new_confirm)
             .setPositiveButton(R.string.recovery_new) { _, _ -> newRecoveryCode() }
             .setNegativeButton(R.string.cancel, null)
-            .show()
+            .showSecure()
     }
 
     // PBKDF2 tarda: el código se hace fuera del hilo de la ventana.
@@ -290,7 +290,7 @@ class VaultActivity : Activity() {
                 Toast.makeText(this, R.string.decoy_removed, Toast.LENGTH_SHORT).show()
             }
             .setNegativeButton(R.string.cancel, null)
-            .show()
+            .showSecure()
     }
 
     // Todas a la vista hasta que se apague la pantalla, para que la tienda las actualice.
@@ -308,7 +308,7 @@ class VaultActivity : Activity() {
                 finish()
             }
             .setNegativeButton(R.string.cancel, null)
-            .show()
+            .showSecure()
     }
 
     private fun lockNow() {
@@ -331,7 +331,7 @@ class VaultActivity : Activity() {
                 confirmAdd(pkg, label)
             }
             .setNegativeButton(R.string.cancel, null)
-            .show()
+            .showSecure()
     }
 
     // Launcher apps that may be hidden: not this one, not the launcher, not Settings.
@@ -360,7 +360,7 @@ class VaultActivity : Activity() {
                 refresh()
             }
             .setNegativeButton(R.string.cancel, null)
-            .show()
+            .showSecure()
     }
 
     // Mantener pulsada una app: sacarla de la bóveda o desinstalarla.
@@ -374,7 +374,7 @@ class VaultActivity : Activity() {
             }
             .setNeutralButton(R.string.uninstall) { _, _ -> confirmUninstall(entry) }
             .setNegativeButton(R.string.cancel, null)
-            .show()
+            .showSecure()
     }
 
     // Deleting the data cannot be undone: ask once more.
@@ -383,7 +383,7 @@ class VaultActivity : Activity() {
             .setMessage(getString(R.string.uninstall_confirm, entry.label))
             .setPositiveButton(R.string.uninstall) { _, _ -> Vault.uninstall(this, entry.pkg) }
             .setNegativeButton(R.string.cancel, null)
-            .show()
+            .showSecure()
     }
 
     private fun confirmRelease() {
@@ -403,7 +403,7 @@ class VaultActivity : Activity() {
                 refresh()
             }
             .setNegativeButton(R.string.cancel, null)
-            .show()
+            .showSecure()
     }
 
     // ----- One row per app: its icon and its name -----

@@ -83,5 +83,5 @@ fun Activity.showRecoveryCode(code: String, then: () -> Unit = {}) {
         .setView(box)
         .setCancelable(false)
         .setPositiveButton(R.string.recovery_written) { _, _ -> then() }
-        .show()
+        .showSecure()
 }
