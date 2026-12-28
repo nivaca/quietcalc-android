@@ -42,6 +42,7 @@ object Pin {
     /** Whether the PIN (or, with DECOY, the decoy PIN) has been chosen. */
     fun isSet(context: Context, decoy: Boolean = false) = core(context).isSet(decoy)
 
+    /** Whether it was saved: false if the phone could not write it (no space left). */
     fun save(context: Context, pin: String, decoy: Boolean = false) = core(context).save(pin, decoy)
 
     // Slow on purpose (PBKDF2): call it off the main thread.
@@ -57,9 +58,24 @@ object Pin {
 interface PinStore {
     fun string(key: String): String?
     fun int(key: String): Int?
-    /** Writes all of them at once, and on disk before returning. */
-    fun write(strings: Map<String, String>, ints: Map<String, Int>)
+    /** Writes all of them at once, and on disk before returning; whether it could. */
+    fun write(strings: Map<String, String>, ints: Map<String, Int>): Boolean
     fun remove(keys: List<String>)
+}
+
+/**
+ * Writes, and if it cannot, puts back what there was. Android's preferences
+ * keep a failed write in memory, where it would be good only until a restart.
+ */
+fun PinStore.writeOrRestore(strings: Map<String, String>, ints: Map<String, Int> = emptyMap()): Boolean {
+    val oldStrings = strings.keys.associateWith { string(it) }
+    val oldInts = ints.keys.associateWith { int(it) }
+    if (write(strings, ints)) return true
+    // Lo que no estaba se quita; lo demás vuelve a su valor
+    remove((oldStrings.filterValues { it == null }.keys + oldInts.filterValues { it == null }.keys).toList())
+    write(oldStrings.filterValues { it != null }.mapValues { it.value!! },
+        oldInts.filterValues { it != null }.mapValues { it.value!! })
+    return false
 }
 
 // Las reglas del PIN y del señuelo, sin Android: solo un almacén de claves.
@@ -74,12 +90,12 @@ class PinCore(private val store: PinStore, private val iterations: Int = Pin.ITE
 
     fun isSet(decoy: Boolean = false) = store.string(prefix(decoy) + "hash") != null
 
-    fun save(pin: String, decoy: Boolean = false) {
+    fun save(pin: String, decoy: Boolean = false): Boolean {
         require(Pin.isValid(pin))
         val salt = ByteArray(16).also { SecureRandom().nextBytes(it) }
         val b64 = Base64.getEncoder()
         val k = prefix(decoy)
-        store.write(
+        return store.writeOrRestore(
             mapOf(k + "salt" to b64.encodeToString(salt),
                   k + "hash" to b64.encodeToString(Pin.derive(pin, salt, iterations))),
             mapOf(k + "iterations" to iterations),
@@ -106,11 +122,11 @@ class AndroidPinStore(private val prefs: SharedPreferences) : PinStore {
     override fun int(key: String) = if (prefs.contains(key)) prefs.getInt(key, 0) else null
 
     // commit, not apply: the PIN must be on disk before going on
-    override fun write(strings: Map<String, String>, ints: Map<String, Int>) {
+    override fun write(strings: Map<String, String>, ints: Map<String, Int>): Boolean {
         val edit = prefs.edit()
         strings.forEach { (k, v) -> edit.putString(k, v) }
         ints.forEach { (k, v) -> edit.putInt(k, v) }
-        edit.commit()
+        return edit.commit()
     }
 
     override fun remove(keys: List<String>) {

@@ -14,10 +14,13 @@ class PinStoreTest {
     // Las preferencias de la app, en un mapa
     private class MemoryStore : PinStore {
         val values = mutableMapOf<String, Any>()
+        // Sin espacio: como Android, lo cambia en memoria y dice que no pudo
+        var full = false
         override fun string(key: String) = values[key] as String?
         override fun int(key: String) = values[key] as Int?
-        override fun write(strings: Map<String, String>, ints: Map<String, Int>) {
+        override fun write(strings: Map<String, String>, ints: Map<String, Int>): Boolean {
             values.putAll(strings); values.putAll(ints)
+            return !full
         }
         override fun remove(keys: List<String>) { keys.forEach { values.remove(it) } }
     }
@@ -68,6 +71,23 @@ class PinStoreTest {
         assertFalse(pins.check("2468", decoy = true))
         assertTrue(pins.check("3.1.41"))
         assertEquals(setOf("salt", "hash", "iterations"), store.values.keys)
+    }
+
+    @Test
+    fun whatCannotBeWrittenChangesNothing() {
+        val store = MemoryStore()
+        val pins = core(store)
+        // Sin PIN antes, sigue sin haberlo
+        store.full = true
+        assertFalse(pins.save("3.1.41"))
+        assertTrue(store.values.isEmpty())
+        store.full = false
+        assertTrue(pins.save("3.1.41"))
+        // The old PIN is still the good one
+        store.full = true
+        assertFalse(pins.save("1357"))
+        assertTrue(pins.check("3.1.41"))
+        assertFalse(pins.check("1357"))
     }
 
     @Test

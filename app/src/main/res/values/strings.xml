@@ -10,6 +10,7 @@
     <string name="save">Save</string>
     <string name="setup_invalid">The PIN must have 4 to 16 characters, digits or points, with at least one digit.</string>
     <string name="setup_mismatch">The two PINs are not the same. Start again.</string>
+    <string name="setup_not_saved">The PIN could not be saved: the phone may have no space left. Nothing has changed.</string>
     <string name="setup_saved">PIN saved.</string>
 
     <string name="vault_title">Vault</string>
@@ -114,6 +115,7 @@
     <string name="decoy_removed">Decoy PIN removed.</string>
     <string name="setup_is_vault_pin">That is the vault\'s PIN. Choose another.</string>
     <string name="setup_is_decoy">That is the decoy PIN. Choose another.</string>
+    <string name="release_left">%d apps could not be shown, so this app is still the device owner.</string>
     <string name="release_failed">This app could not stop being the device owner.</string>
 
     <!-- Help in the vault, and the risks before the first PIN -->

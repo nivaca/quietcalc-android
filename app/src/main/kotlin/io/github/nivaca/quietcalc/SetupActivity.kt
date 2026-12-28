@@ -179,14 +179,14 @@ class SetupActivity : Activity() {
                 return@execute
             }
             if (decoy) {
-                Pin.save(this, pin, decoy = true)
+                if (!Pin.save(this, pin, decoy = true)) { notSaved(); return@execute }
                 runOnUiThread {
                     Toast.makeText(this, R.string.decoy_saved, Toast.LENGTH_SHORT).show()
                     finish()
                 }
                 return@execute
             }
-            Pin.save(this, pin)
+            if (!Pin.save(this, pin)) { notSaved(); return@execute }
             val code = Recovery.create(this)
             runOnUiThread {
                 Toast.makeText(this, R.string.setup_saved, Toast.LENGTH_SHORT).show()
@@ -196,6 +196,9 @@ class SetupActivity : Activity() {
             }
         }
     }
+
+    // Sin espacio en el teléfono: sigue valiendo el PIN que había
+    private fun notSaved() = runOnUiThread { restart(getString(R.string.setup_not_saved)) }
 
     // Con una huella en el teléfono y sin pedirla aún: se ofrece.
     private fun offerFingerprint() {

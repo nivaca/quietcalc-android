@@ -14,14 +14,18 @@ package io.github.nivaca.quietcalc
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 
 /** Where the vault keeps its list, and how it hides apps. */
 interface Backend {
     /** The apps of the vault: package to label. */
     fun load(): Map<String, String>
-    fun store(apps: Map<String, String>)
+    /** Whether the list could be written. */
+    fun store(apps: Map<String, String>): Boolean
     fun setHidden(pkg: String, hidden: Boolean)
+    /** Android also answers true for an app that is no longer in the phone. */
     fun isHidden(pkg: String): Boolean
+    fun isInstalled(pkg: String): Boolean
 }
 
 /** The rules of the vault, the same on the phone and in the tests. */
@@ -38,7 +42,12 @@ class VaultCore(private val backend: Backend) {
     fun add(pkg: String, label: String): Boolean {
         // Primero se anota y después se oculta: si el proceso muere en medio,
         // la app no queda oculta sin que la bóveda lo sepa
-        backend.store(backend.load() + (pkg to label))
+        val before = backend.load()
+        if (!backend.store(before + (pkg to label))) {
+            // Sin poder anotarla no se oculta; la lista en memoria vuelve a ser la de antes
+            backend.store(before)
+            return false
+        }
         backend.setHidden(pkg, true)
         if (backend.isHidden(pkg)) return true
         forget(pkg)
@@ -83,15 +92,23 @@ class VaultCore(private val backend: Backend) {
         var failed = 0
         for (pkg in backend.load().keys) {
             backend.setHidden(pkg, false)
-            if (backend.isHidden(pkg)) failed++
+            if (stillHidden(pkg)) failed++
         }
         return failed
     }
 
-    /** Shows every app again and empties the vault (before giving up device owner). */
-    fun releaseAll() {
-        for (pkg in backend.load().keys) backend.setHidden(pkg, false)
-        backend.store(emptyMap())
+    // Una app desinstalada por fuera de la bóveda no cuenta como oculta
+    private fun stillHidden(pkg: String) = backend.isHidden(pkg) && backend.isInstalled(pkg)
+
+    /**
+     * Shows every app again and empties the vault (before giving up device
+     * owner). The apps still hidden stay in the list; the number of them.
+     */
+    fun releaseAll(): Int {
+        showAll()
+        val left = backend.load().filterKeys { stillHidden(it) }
+        backend.store(left)
+        return left.size
     }
 }
 
@@ -109,15 +126,23 @@ class AndroidBackend(private val context: Context) : Backend {
         (prefs.getStringSet(APPS, emptySet()) ?: emptySet())
             .associateWith { prefs.getString("label.$it", null) ?: it }
 
-    override fun store(apps: Map<String, String>) {
+    override fun store(apps: Map<String, String>): Boolean {
         val edit = prefs.edit().clear().putStringSet(APPS, HashSet(apps.keys))
         for ((pkg, label) in apps) edit.putString("label.$pkg", label)
         // commit, not apply: the list must be on disk before an app is hidden
-        edit.commit()
+        return edit.commit()
     }
 
     override fun setHidden(pkg: String, hidden: Boolean) = Owner.setHidden(context, pkg, hidden)
     override fun isHidden(pkg: String) = Owner.isHidden(context, pkg)
+
+    // Una app oculta solo aparece entre las “desinstaladas”
+    override fun isInstalled(pkg: String) = try {
+        context.packageManager.getPackageInfo(pkg, PackageManager.MATCH_UNINSTALLED_PACKAGES)
+        true
+    } catch (_: PackageManager.NameNotFoundException) {
+        false
+    }
 }
 
 /**
@@ -126,10 +151,11 @@ class AndroidBackend(private val context: Context) : Backend {
  */
 object DecoyBackend : Backend {
     override fun load(): Map<String, String> = emptyMap()
-    override fun store(apps: Map<String, String>) {}
+    override fun store(apps: Map<String, String>) = true
     override fun setHidden(pkg: String, hidden: Boolean) {}
     // Nada queda oculto: añadir una app dice que no se pudo
     override fun isHidden(pkg: String) = false
+    override fun isInstalled(pkg: String) = false
 }
 
 object Vault {

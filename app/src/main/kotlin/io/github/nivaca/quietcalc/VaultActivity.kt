@@ -396,7 +396,13 @@ class VaultActivity : Activity() {
                     return@setPositiveButton
                 }
                 // Primero se muestran las apps: sin propietaria ya no se podría
-                vault.releaseAll()
+                val left = vault.releaseAll()
+                if (left > 0) {
+                    // Una quedó oculta: se sigue siendo propietaria, para poder mostrarla
+                    Toast.makeText(this, getString(R.string.release_left, left), Toast.LENGTH_LONG).show()
+                    refresh()
+                    return@setPositiveButton
+                }
                 VaultService.lock(this)
                 Owner.release(this)
                 Toast.makeText(this, R.string.release_done, Toast.LENGTH_LONG).show()

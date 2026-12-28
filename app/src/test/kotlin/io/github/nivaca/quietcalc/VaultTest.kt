@@ -22,13 +22,19 @@ class VaultTest {
         val storedWhenHidden = mutableMapOf<String, Boolean>()
 
         override fun load() = apps
-        override fun store(apps: Map<String, String>) { this.apps = apps }
+        // No space left: the list changes in memory, but not on the disk
+        var full = false
+        // Las que no se dejan mostrar, y las desinstaladas por fuera
+        val stuck = mutableSetOf<String>()
+        val gone = mutableSetOf<String>()
+        override fun store(apps: Map<String, String>): Boolean { this.apps = apps; return !full }
         override fun setHidden(pkg: String, hidden: Boolean) {
             if (hidden) storedWhenHidden[pkg] = pkg in apps
             if (pkg in refused) return
-            if (hidden) this.hidden += pkg else this.hidden -= pkg
+            if (hidden) this.hidden += pkg else if (pkg !in stuck) this.hidden -= pkg
         }
-        override fun isHidden(pkg: String) = pkg in hidden
+        override fun isHidden(pkg: String) = pkg in hidden || pkg in gone
+        override fun isInstalled(pkg: String) = pkg !in gone
     }
 
     @Test
@@ -114,6 +120,29 @@ class VaultTest {
     }
 
     @Test
+    fun anAppThatCannotBeNotedIsNotHidden() {
+        val phone = FakeBackend()
+        phone.full = true
+        assertFalse(VaultCore(phone).add("com.bank", "Bank"))
+        // Ni se ocultó ni quedó en la lista
+        assertTrue(phone.storedWhenHidden.isEmpty())
+        assertTrue(phone.hidden.isEmpty())
+        assertTrue(phone.apps.isEmpty())
+    }
+
+    @Test
+    fun releaseAllKeepsWhatIsStillHidden() {
+        val phone = FakeBackend()
+        val vault = VaultCore(phone)
+        vault.add("a", "A"); vault.add("b", "B"); vault.add("c", "C")
+        phone.stuck += "b"
+        // Una desinstalada por fuera no impide dejar de ser propietaria
+        phone.gone += "c"
+        assertEquals(1, vault.releaseAll())
+        assertEquals(listOf("B"), vault.entries().map { it.label })
+    }
+
+    @Test
     fun theDecoyVaultIsEmptyAndDoesNothing() {
         val decoy = VaultCore(DecoyBackend)
         // Añadir dice que no se pudo, y nada queda en la lista
@@ -138,7 +167,7 @@ class VaultTest {
         val phone = FakeBackend()
         val vault = VaultCore(phone)
         vault.add("a", "A"); vault.add("b", "B")
-        vault.releaseAll()
+        assertEquals(0, vault.releaseAll())
         assertTrue(phone.hidden.isEmpty())
         assertTrue(vault.entries().isEmpty())
         assertNull(phone.apps["a"])
