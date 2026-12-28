@@ -8,6 +8,30 @@ apps. The source is on [GitHub](https://github.com/nivaca/quietcalc-android).
 - The F-Droid repository is now at `https://nicolasvaughan.org/fdroid/repo`,
   on GitHub Pages; the old address on Codeberg is no longer updated. Its key
   is the same, but it has to be added again in F-Droid.
+- **The decoy's vault is wholly apart from the real one.** "Show all for
+  updating" showed the real vault's apps from there too; now every item of
+  its menu works on an empty list of its own, and that one is greyed out.
+- **The screen that changes the PIN closes when it is left**, as the vault
+  does. Left with the Home button, it could be found again among the
+  recent apps, and a new PIN chosen without the old one.
+- **The wait after five wrong PINs no longer looks at the clock**, which
+  anyone can change in Settings: put forward and back, it could make the
+  wait last for years. It is measured from the start of the phone; a
+  restart begins the five minutes again.
+- The decoy PIN no longer clears the count of wrong PINs.
+- The dialogs of the vault, the recovery code's among them, are kept out of
+  screenshots, as the vault itself already was.
+- A new recovery code replaces the old one only when you say that you have
+  written it down. The screen stays on while it is shown, and turning the
+  phone no longer closes it.
+- If the phone has no space left, a PIN that cannot be saved leaves the old
+  one, and an app that cannot be noted in the vault is not hidden. quietcalc
+  stays device owner if some app could not be shown again.
+- Pasting in the calculator takes only text, and opens no file of another
+  app.
+- Gradle checks what it downloads (`distributionSha256Sum`,
+  `gradle/verification-metadata.xml`); the release script checks the APK's
+  certificate; the passwords of the signing key may be in the keyring.
 
 ## 1.7 — 2026-12-27
 

@@ -215,7 +215,8 @@ Holding the calculation offers Copy and Paste; holding the live result
 copies it. To open the vault, type the PIN and press `=`. A wrong PIN is
 calculated as any other number, so nothing shows that there is a vault.
 After five wrong PINs in a row, nothing typed is checked for five minutes,
-not even the right PIN, and nothing says so.
+not even the right PIN, and nothing says so. If the phone is restarted, the
+five minutes begin again.
 
 With the PIN comes a **recovery code** of sixteen digits, shown only once.
 Write it down and keep it away from the phone: if you forget the PIN, type
@@ -242,7 +243,8 @@ In the vault:
 - **⋮ > Lock** hides everything at once; **⋮ > Change the PIN**; **⋮ > Ask
   for the fingerprint after the PIN** switches the fingerprint on or off;
   **⋮ > Lock after…** sets the timer (off at first); **⋮ > New recovery
-  code** makes a new code, and the old one stops working.
+  code** makes a new code; the old one stops working once you say that the
+  new one is written down.
 - **⋮ > Show all for updating** shows every app of the vault until the
   screen goes off. To other apps a hidden app looks uninstalled, so an app
   store may not update it: use this now and then, open the store, update
@@ -253,7 +255,8 @@ In the vault:
   apps stay hidden. Its menu is the same as the real one, but every item
   only pretends: adding an app says it could not be hidden, a new PIN or
   recovery code is shown but not kept, and giving up the device owner
-  says it failed. The two PINs can never be the same. The same item
+  says it failed. That has a limit: whoever then tries a PIN chosen there
+  finds that it does not work. The two PINs can never be the same. The same item
   changes or removes it.
 - **⋮ > Help** sums up, inside the app, how the vault works and the risks
   below. Before the first PIN, a short screen also reminds of the three

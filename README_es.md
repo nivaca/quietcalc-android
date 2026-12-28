@@ -229,7 +229,8 @@ mantener pulsado el resultado en curso lo copia. Para abrir la bóveda,
 escriba el PIN y pulse `=`. Un PIN equivocado se calcula como cualquier
 otro número, así que nada delata que haya una bóveda. Tras cinco PIN
 equivocados seguidos, nada de lo que se escriba se comprueba durante cinco
-minutos, ni siquiera el PIN bueno, y nada lo dice.
+minutos, ni siquiera el PIN bueno, y nada lo dice. Si el teléfono se
+reinicia, los cinco minutos empiezan de nuevo.
 
 Con el PIN viene un **código de recuperación** de dieciséis cifras, que se
 muestra una sola vez. Anótelo y guárdelo lejos del teléfono: si olvida el
@@ -258,7 +259,8 @@ En la bóveda:
 - **⋮ > Cerrar** lo oculta todo de una vez; **⋮ > Cambiar el PIN**; **⋮ >
   Pedir la huella después del PIN** enciende o apaga la huella; **⋮ >
   Cerrar tras…** pone el reloj (apagado al principio); **⋮ > Código de
-  recuperación nuevo** hace un código nuevo, y el anterior deja de servir.
+  recuperación nuevo** hace un código nuevo; el anterior deja de
+  servir cuando usted dice que ya anotó el nuevo.
 - **⋮ > Mostrar todas para actualizar** muestra todas las apps de la bóveda
   hasta que se apague la pantalla. Para las demás apps, una app oculta
   parece desinstalada, así que una tienda puede no actualizarla: use esto
@@ -269,7 +271,8 @@ En la bóveda:
   ocultas. Su menú es el mismo que el de verdad, pero cada opción solo
   finge: añadir una app dice que no se pudo ocultar, un PIN o un código de
   recuperación nuevos se muestran pero no se guardan, y dejar de ser
-  propietaria dice que falló. Los dos PIN nunca pueden ser iguales. La
+  propietaria dice que falló. Eso tiene un límite: quien pruebe después un
+  PIN elegido ahí verá que no sirve. Los dos PIN nunca pueden ser iguales. La
   misma opción lo cambia o lo quita.
 - **⋮ > Ayuda** resume, dentro de la app, cómo funciona la bóveda y los
   riesgos de más abajo. Antes del primer PIN, una pantalla breve recuerda

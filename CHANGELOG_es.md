@@ -9,6 +9,32 @@ ocultas. El código está en [GitHub](https://github.com/nivaca/quietcalc-androi
   `https://nicolasvaughan.org/fdroid/repo`, en GitHub Pages; la dirección
   anterior, en Codeberg, ya no se actualiza. La clave es la misma, pero hay
   que volver a añadirlo en F-Droid.
+- **La bóveda del señuelo queda aparte de la de verdad.** “Mostrar todas
+  para actualizar” mostraba también desde ahí las apps de la bóveda de
+  verdad; ahora todo su menú trabaja sobre una lista propia, vacía, y esa
+  opción sale apagada.
+- **La pantalla de cambiar el PIN se cierra al dejarla**, como la bóveda.
+  Si se salía con el botón de inicio, podía encontrarse otra vez entre las
+  apps recientes y elegir un PIN nuevo sin saber el anterior.
+- **La espera tras cinco PIN equivocados ya no mira la hora**, que
+  cualquiera cambia en Ajustes: adelantada y atrasada, podía alargar la
+  espera años. Se mide desde que arrancó el teléfono; un reinicio empieza
+  de nuevo los cinco minutos.
+- El PIN señuelo ya no borra la cuenta de los PIN equivocados.
+- Los diálogos de la bóveda, entre ellos el del código de recuperación, no
+  salen en las capturas de pantalla, como la bóveda misma.
+- Un código de recuperación nuevo reemplaza al anterior solo cuando usted
+  dice que ya lo anotó. La pantalla no se apaga mientras se muestra, y girar
+  el teléfono ya no lo cierra.
+- Si al teléfono no le queda espacio, un PIN que no se puede guardar deja
+  el anterior, y una app que no se puede anotar en la bóveda no se oculta.
+  quietcalc sigue siendo propietaria del dispositivo si alguna app no se
+  pudo mostrar de nuevo.
+- Pegar en la calculadora toma solo texto, y no abre archivos de otra app.
+- Gradle comprueba lo que descarga (`distributionSha256Sum`,
+  `gradle/verification-metadata.xml`); el script de publicación comprueba
+  el certificado del APK; las contraseñas de la clave de firma pueden estar
+  en el llavero.
 
 ## 1.7 — 2026-12-27
 
