@@ -2,7 +2,8 @@
 /*
  * Pruebas de los esquemas fijos de colores: que existan en claro y en oscuro,
  * que todo texto se lea sobre su fondo y que un nombre desconocido deje la
- * paleta del sistema.
+ * paleta del sistema. También, que cada esquema tenga su icono, con los mismos
+ * colores, y su entrada en el manifiesto.
  */
 package io.github.nivaca.quietcalc
 
@@ -10,6 +11,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import java.io.File
 import org.junit.Test
 
 class SchemesTest {
@@ -74,5 +76,55 @@ class SchemesTest {
                 s.operation, s.onOperation, s.strong, s.onStrong, s.equals, s.onEquals)
             for (c in colours) assertEquals("$name dark=$dark", 0xFF, c ushr 24)
         }
+    }
+
+    // Los archivos de la app, desde la carpeta del módulo (donde Gradle corre las pruebas)
+    private fun res(path: String) = File("src/main/$path").readText()
+
+    // name="icon_holo_equals" -> "#FF007EA7", of one colours file
+    private fun iconColours(path: String): Map<String, String> =
+        Regex("""<color name="([a-z_]+)">([^<]+)</color>""").findAll(res(path))
+            .associate { it.groupValues[1] to it.groupValues[2] }
+
+    @Test
+    fun theIconsHaveTheColoursOfTheKeys() {
+        for ((path, dark) in listOf("res/values/icon_colors.xml" to false, "res/values-night/icon_colors.xml" to true)) {
+            val colours = iconColours(path)
+            for (name in Schemes.NAMES.drop(1)) {
+                val s = Schemes.fixed(name, dark)!!
+                val expected = mapOf("background" to s.background, "operation" to s.operation,
+                    "on_operation" to s.onOperation, "equals" to s.equals, "on_equals" to s.onEquals)
+                for ((role, colour) in expected) {
+                    val written = colours.getValue("icon_${name}_$role")
+                    assertEquals("$path: icon_${name}_$role", String.format("#%08X", colour), written.uppercase())
+                }
+            }
+            // Los del sistema salen de la paleta de Android, como las teclas
+            for (role in listOf("background", "operation", "on_operation", "equals", "on_equals"))
+                assertTrue("$path: icon_system_$role", colours.getValue("icon_system_$role").startsWith("@android:color/system_"))
+        }
+    }
+
+    @Test
+    fun everySchemeHasItsLauncherEntry() {
+        assertEquals(Schemes.NAMES.toSet(), Schemes.LAUNCHERS.keys)
+        val manifest = res("AndroidManifest.xml")
+        val aliases = Regex("""<activity-alias(.*?)</activity-alias>""", RegexOption.DOT_MATCHES_ALL).findAll(manifest)
+            .map { it.groupValues[1] }.toList()
+        assertEquals(Schemes.LAUNCHERS.size, aliases.size)
+        for ((name, alias) in Schemes.LAUNCHERS) {
+            val entry = aliases.single { "android:name=\"$alias\"" in it }
+            // Each one opens the calculator from the launcher, with the icon of its colours
+            assertTrue(alias, "android:targetActivity=\".MainActivity\"" in entry)
+            assertTrue(alias, "android.intent.category.LAUNCHER" in entry)
+            val icon = if (name == "system") "@mipmap/ic_launcher" else "@mipmap/ic_launcher_$name"
+            assertTrue(alias, "android:icon=\"$icon\"" in entry)
+            // Solo la del sistema está activa al instalar
+            assertEquals(alias, name != "system", "android:enabled=\"false\"" in entry)
+            assertTrue(alias, "ic_launcher_foreground_$name" in res("res/mipmap-anydpi/${icon.removePrefix("@mipmap/")}.xml"))
+        }
+        // The calculator itself is no longer a launcher entry
+        val main = Regex("""<activity\s+android:name="\.MainActivity"[^>]*>""").find(manifest)!!.value
+        assertTrue(main.endsWith("/>"))
     }
 }

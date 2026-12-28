@@ -5,6 +5,18 @@ ocultas. El código está en [GitHub](https://github.com/nivaca/quietcalc-androi
 
 ## Sin publicar
 
+- **El icono de la app toma los colores de las teclas**: las teselas de
+  + − × llevan el color de las operaciones y la de = el de la tecla =,
+  sobre el fondo de la calculadora, en claro y en oscuro. Con la paleta
+  del teléfono, también el icono sigue a Material You. Cada esquema tiene
+  su entrada en el lanzador (un `activity-alias`); al elegir los colores
+  se activa la suya y se desactivan las demás. El lanzador puede tardar
+  unos segundos en mostrar el icono nuevo, y un acceso directo del
+  anterior en la pantalla de inicio puede tener que ponerse otra vez. La
+  primera entrada conserva el nombre `.CalculatorActivity`, de modo que
+  un acceso directo de antes sigue sirviendo; la calculadora misma se
+  llama ahora `MainActivity`. Las pruebas comprueban que los iconos
+  tengan los colores de las teclas y que cada esquema tenga su entrada.
 - El guion de publicación (`tools/release.py`) pone la etiqueta con
   nicolasvaughan@proton.me como dirección de quien etiqueta, la única de
   la clave pública que acompaña cada versión.

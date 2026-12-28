@@ -11,7 +11,9 @@ package io.github.nivaca.quietcalc
 
 import android.animation.ValueAnimator
 import android.annotation.SuppressLint
+import android.content.ComponentName
 import android.content.Context
+import android.content.pm.PackageManager
 import android.content.res.AssetManager
 import android.content.res.Configuration
 import android.graphics.Canvas
@@ -91,9 +93,21 @@ class Palette(context: Context) {
         fun chosen(context: Context): String =
             context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, null) ?: "system"
 
-        /** Keeps NAME as the scheme of the keys; the activities take it when they are made again. */
+        /**
+         * Keeps NAME as the scheme of the keys, and gives the launcher the icon
+         * of the same colours; the activities take it when they are made again.
+         */
         fun choose(context: Context, name: String) {
             context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY, name).apply()
+            // Una entrada del lanzador activa, la de ese esquema; las otras, no
+            val chosen = Schemes.LAUNCHERS[name] ?: Schemes.LAUNCHERS.getValue("system")
+            for (alias in Schemes.LAUNCHERS.values) {
+                val state = if (alias == chosen) PackageManager.COMPONENT_ENABLED_STATE_ENABLED
+                else PackageManager.COMPONENT_ENABLED_STATE_DISABLED
+                // Sin DONT_KILL_APP, Android cerraría la app en ese mismo momento
+                context.packageManager.setComponentEnabledSetting(
+                    ComponentName(context, "${context.packageName}$alias"), state, PackageManager.DONT_KILL_APP)
+            }
         }
 
         /** The calculator's letter; the system's, until it is loaded. */

@@ -5,6 +5,17 @@ apps. The source is on [GitHub](https://github.com/nivaca/quietcalc-android).
 
 ## Unreleased
 
+- **The app's icon takes the key colours**: its + − × tiles are in the
+  colour of the operation keys and its = tile in that of the = key, on
+  the background of the calculator, in light and dark. With the phone's
+  palette, the icon follows Material You too. Each scheme has its own
+  launcher entry (an `activity-alias`), and choosing the key colours
+  turns on its entry and turns off the others; the launcher may take a
+  few seconds to show the new icon, and a home-screen shortcut of the
+  old one may have to be added again. The first entry keeps the name
+  `.CalculatorActivity`, so a shortcut made before is still good; the
+  calculator itself is now `MainActivity`. Tests check that the icons
+  have the colours of the keys and that each scheme has its entry.
 - The release script (`tools/release.py`) makes the tag with
   nicolasvaughan@proton.me as the tagger's address, the only address of
   the public key published with each release.

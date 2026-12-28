@@ -57,11 +57,11 @@ class VaultActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // Only right after the PIN (or when Android recreates it, after a rotation)
-        if (savedInstanceState == null && !CalculatorActivity.unlocked) {
+        if (savedInstanceState == null && !MainActivity.unlocked) {
             finish()
             return
         }
-        CalculatorActivity.unlocked = false
+        MainActivity.unlocked = false
         // Sin capturas de pantalla, y en blanco entre las apps recientes
         window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
         val root = LinearLayout(this).apply {

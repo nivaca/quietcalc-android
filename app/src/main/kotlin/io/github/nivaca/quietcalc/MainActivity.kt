@@ -35,7 +35,7 @@ import android.widget.TextView
 import android.widget.Toast
 import java.util.concurrent.Executors
 
-class CalculatorActivity : Activity() {
+class MainActivity : Activity() {
 
     // En Android 12, el idioma elegido en el menú; después lo pone el sistema
     override fun attachBaseContext(newBase: Context) = super.attachBaseContext(Language.wrap(newBase))
@@ -245,7 +245,7 @@ class CalculatorActivity : Activity() {
         }
         // Tocar el texto no mueve el cursor, que queda al final; mantenerlo
         // pulsado ofrece copiar y pegar
-        val gestures = GestureDetector(this@CalculatorActivity, object : GestureDetector.SimpleOnGestureListener() {
+        val gestures = GestureDetector(this@MainActivity, object : GestureDetector.SimpleOnGestureListener() {
             override fun onDown(e: MotionEvent) = true
             override fun onLongPress(e: MotionEvent) {
                 performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS)
