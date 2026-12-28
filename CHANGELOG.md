@@ -3,7 +3,7 @@
 All notable changes to quietcalc, a calculator that keeps a vault of hidden
 apps. The source is on [GitHub](https://github.com/nivaca/quietcalc-android).
 
-## Unreleased
+## 1.8 — 2026-12-28
 
 - The F-Droid repository is now at `https://nicolasvaughan.org/fdroid/repo`,
   on GitHub Pages; the old address on Codeberg is no longer updated. Its key

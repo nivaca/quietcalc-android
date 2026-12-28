@@ -1,0 +1,2 @@
+• The F-Droid repository is now at https://nicolasvaughan.org/fdroid/repo, on GitHub Pages; the old address on Codeberg is no longer updated. Its key is the same, but it has to be added again in F-Droid.
+• The decoy's vault is wholly apart from the real one. "Show all for updating" showed the real vault's apps from there too; now every item of its menu works on an empty list of its own, and that one is greyed out.
