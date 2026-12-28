@@ -49,6 +49,18 @@ def compare(published: str, rebuilt: str) -> list[str]:
     return problems
 
 
+def unsigned_build(src: str, tmp: str, environ: dict[str, str]) -> tuple[list[str], dict[str, str]]:
+    """The command that builds the clone in SRC without the signing key, and its environment."""
+    # La compilación busca la clave en $QUIETCALC_KEYS y en la carpeta del
+    # usuario; con otra, vacía, no la encuentra, y el APK sale sin firmar
+    env = {k: v for k, v in environ.items() if k != 'QUIETCALC_KEYS'}
+    # Gradle's own folder stays where it was, with what is already downloaded
+    env.setdefault('GRADLE_USER_HOME', os.path.join(os.path.expanduser('~'), '.gradle'))
+    home = os.path.join(tmp, 'home')
+    os.makedirs(home, exist_ok=True)
+    return [os.path.join(src, 'gradlew'), '--quiet', f'-Duser.home={home}', 'assembleRelease'], env
+
+
 def main() -> int:
     if len(sys.argv) > 1:
         version = sys.argv[1]
@@ -63,12 +75,13 @@ def main() -> int:
     with tempfile.TemporaryDirectory(prefix='quietcalc-repro-') as tmp:
         src = os.path.join(tmp, 'src')
         print(f'Cloning v{version} into {src}…', flush=True)
-        subprocess.run(['git', 'clone', '--quiet', '--branch', f'v{version}', f'https://github.com/{REPO}.git', src],
+        subprocess.run(['git', 'clone', '--quiet', '-c', 'advice.detachedHead=false', '--branch', f'v{version}', f'https://github.com/{REPO}.git', src],
                        check=True)
         with open(os.path.join(src, 'local.properties'), 'w', encoding='utf-8') as f:
             f.write(f'sdk.dir={sdk}\n')
         print('Building it, without the signing key…', flush=True)
-        subprocess.run([os.path.join(src, 'gradlew'), '--quiet', 'assembleRelease'], cwd=src, check=True)
+        command, env = unsigned_build(src, tmp, dict(os.environ))
+        subprocess.run(command, cwd=src, env=env, check=True)
         rebuilt = os.path.join(src, 'app', 'build', 'outputs', 'apk', 'release', 'app-release-unsigned.apk')
         subprocess.run(['gh', 'release', 'download', f'v{version}', '--repo', REPO, '--pattern',
                         f'quietcalc-{version}.apk', '--dir', tmp], check=True)
