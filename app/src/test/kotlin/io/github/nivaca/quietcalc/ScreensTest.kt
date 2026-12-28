@@ -38,6 +38,12 @@ class ScreensTest {
     }
 
     @Test
+    fun pastingOpensNothing() {
+        // El portapapeles puede traer la dirección de un archivo: no se abre
+        assertTrue("coerceToText(" !in source("MainActivity"))
+    }
+
+    @Test
     fun outOfScreenshots() {
         for (name in behindThePin) assertTrue(name, "FLAG_SECURE" in source(name))
         // Cada diálogo es otra ventana, y también debe protegerse

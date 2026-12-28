@@ -500,7 +500,9 @@ class MainActivity : Activity() {
     private fun pasted(): String? {
         val clip = getSystemService(ClipboardManager::class.java).primaryClip ?: return null
         if (clip.itemCount == 0) return null
-        val text = clip.getItemAt(0).coerceToText(this)?.toString()?.trim() ?: return null
+        // Solo el texto que trae: coerceToText abriría también un archivo de otra
+        // app, que podría ser enorme o no acabar nunca
+        val text = clip.getItemAt(0).text?.toString()?.trim() ?: return null
         // With points too, commas separate thousands; alone, they are the decimal point
         val decimal = if ('.' in text) text.replace(",", "") else text.replace(',', '.')
         // Spaces, also the narrow ones some languages put between thousands
