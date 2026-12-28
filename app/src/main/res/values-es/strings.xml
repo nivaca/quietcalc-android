@@ -83,7 +83,8 @@
     <string name="recovery_written">Ya lo anoté</string>
     <string name="vault_recovery">Código de recuperación nuevo</string>
     <string name="recovery_new">Hacer uno nuevo</string>
-    <string name="recovery_new_confirm">¿Hacer un código de recuperación nuevo? El que tiene ahora dejará de servir.</string>
+    <string name="recovery_new_confirm">¿Hacer un código de recuperación nuevo? El que tiene ahora dejará de servir cuando diga que ya anotó el nuevo.</string>
+    <string name="recovery_not_saved">No se pudo guardar el código nuevo: puede que el teléfono no tenga espacio. El que tenía antes, si lo había, sigue sirviendo.</string>
     <string name="recovery_offer">Aún no hay código de recuperación. Sin él, si olvida el PIN, las apps de la bóveda quedan ocultas para siempre. ¿Hacer uno ahora?</string>
     <string name="recovered_text">La bóveda se abrió con el código de recuperación. Elija ahora un PIN nuevo: con él viene un código de recuperación nuevo.</string>
 

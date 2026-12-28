@@ -83,7 +83,8 @@
     <string name="recovery_written">I have written it down</string>
     <string name="vault_recovery">New recovery code</string>
     <string name="recovery_new">Make a new one</string>
-    <string name="recovery_new_confirm">Make a new recovery code? The one you have now will stop working.</string>
+    <string name="recovery_new_confirm">Make a new recovery code? The one you have now will stop working once you say that the new one is written down.</string>
+    <string name="recovery_not_saved">The new recovery code could not be saved: the phone may have no space left. The one you had before, if any, still works.</string>
     <string name="recovery_offer">There is no recovery code yet. Without one, a forgotten PIN leaves the vault\'s apps hidden for good. Make one now?</string>
     <string name="recovered_text">The vault was opened with the recovery code. Choose a new PIN now: a new recovery code comes with it.</string>
 

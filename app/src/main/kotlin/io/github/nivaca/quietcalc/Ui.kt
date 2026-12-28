@@ -14,6 +14,7 @@ import android.view.WindowInsets
 import android.view.WindowInsetsController
 import android.view.WindowManager
 import android.widget.TextView
+import android.widget.Toast
 
 fun Context.dp(value: Int) = (value * resources.displayMetrics.density).toInt()
 
@@ -41,6 +42,12 @@ fun AlertDialog.Builder.showSecure(): AlertDialog = create().apply {
     // Antes de mostrarse, para que no haya un instante sin protección
     window?.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
     show()
+}
+
+/** Shows NEW and keeps it once it is written down; THEN runs after that. */
+fun Activity.showAndKeep(new: NewCode, then: () -> Unit = {}) = showRecoveryCode(new.code) {
+    if (!Recovery.keep(this, new)) Toast.makeText(this, R.string.recovery_not_saved, Toast.LENGTH_LONG).show()
+    then()
 }
 
 // Iconos oscuros en las barras del sistema sobre un fondo claro, y claros sobre uno oscuro.

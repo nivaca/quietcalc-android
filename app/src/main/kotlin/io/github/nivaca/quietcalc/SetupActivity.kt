@@ -163,7 +163,8 @@ class SetupActivity : Activity() {
     private fun save(pin: String) {
         done.isEnabled = false
         // La derivación tarda: fuera del hilo de la ventana. Cada PIN nuevo
-        // trae un código de recuperación nuevo, que se muestra una vez
+        // trae un código de recuperación nuevo, que se muestra una vez y vale
+        // desde que se dice que está anotado.
         // Fingido: los mismos avisos, y un código al azar, sin guardar nada ni
         // comparar con el otro PIN, que delataría que existe
         if (pretend) {
@@ -187,12 +188,12 @@ class SetupActivity : Activity() {
                 return@execute
             }
             if (!Pin.save(this, pin)) { notSaved(); return@execute }
-            val code = Recovery.create(this)
+            val new = Recovery.create()
             runOnUiThread {
                 Toast.makeText(this, R.string.setup_saved, Toast.LENGTH_SHORT).show()
                 // Se salió mientras se guardaba: el código no se enseña a quien vuelva
                 if (closeIfLeft()) return@runOnUiThread
-                showRecoveryCode(code) { offerFingerprint() }
+                showAndKeep(new) { offerFingerprint() }
             }
         }
     }

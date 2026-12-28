@@ -98,4 +98,25 @@ class PinStoreTest {
         // Read with the default rounds, it still opens: the stored ones count
         assertTrue(PinCore(store).check("3.1.41"))
     }
+
+    @Test
+    fun aNewCodeCountsOnlyOnceKept() {
+        val store = MemoryStore()
+        val codes = RecoveryCore(store, iterations = 1_000)
+        val old = Recovery.newCode("1234567890123456", 1_000)
+        assertTrue(codes.keep(old))
+        // Hecho pero sin anotar: sigue sirviendo solo el de antes
+        val new = Recovery.newCode("6543210987654321", 1_000)
+        assertTrue(codes.check(old.code))
+        assertFalse(codes.check(new.code))
+        // Without space, neither
+        store.full = true
+        assertFalse(codes.keep(new))
+        assertTrue(codes.check(old.code))
+        // Guardado, el anterior deja de servir
+        store.full = false
+        assertTrue(codes.keep(new))
+        assertTrue(codes.check(new.code))
+        assertFalse(codes.check(old.code))
+    }
 }

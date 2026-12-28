@@ -257,8 +257,9 @@ class VaultActivity : Activity() {
         // El señuelo enseña un código al azar que no se guarda: el de verdad sigue
         if (decoy) { showRecoveryCode(Recovery.random()); return }
         Thread {
-            val code = Recovery.create(this)
-            runOnUiThread { if (!isFinishing) showRecoveryCode(code) }
+            val new = Recovery.create()
+            // Si ya se salió, no se muestra ni se guarda: vale el de antes
+            runOnUiThread { if (!isFinishing && !isDestroyed) showAndKeep(new) }
         }.start()
     }
 
