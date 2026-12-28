@@ -10,10 +10,14 @@ apps. The source is on [GitHub](https://github.com/nivaca/quietcalc-android).
   signature, a signed `SHA256SUMS` and the public key; before, it was a
   `.tar.gz`. `tools/zenodo.py` still takes a deposit with a `.tar.gz`, as
   older drafts have.
+- `tools/zenodo.py` collects the deposit in `build/zenodo/`, no longer in
+  `dist/`, which keeps only the packages; `upload --resume` finishes a
+  draft whose upload was cut (Zenodo answers 500, 502 or 504 at times),
+  keeping the files that arrived whole and sending only the rest.
 - The release script (`tools/release.py`) makes the tag with
-  nicolasvaughan@proton.me, the address of the signing key, as the
-  tagger's, so that GitHub shows the tag as verified; the commits keep
-  their own address.
+  nivaca@fastmail.com, the address of the signing key, as the tagger's,
+  so that GitHub shows the tag as verified; the commits keep their own
+  address.
 
 ## 1.5 — 2026-12-07
 
