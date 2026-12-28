@@ -5,6 +5,11 @@ apps. The source is on [GitHub](https://github.com/nivaca/quietcalc-android).
 
 ## Unreleased
 
+- **The app is called nv-calculator on the phone** (in the launcher, in
+  Settings > Apps, in its notification and over the fingerprint prompt),
+  in English and in Spanish, instead of "Calculator" and "Calculadora".
+  The package (`io.github.nivaca.quietcalc`) is the same, so it installs
+  over 1.5 and keeps device owner, the PIN and the vault.
 - The Zenodo deposit holds the source of the tag as a `.zip`
   (`quietcalc-VERSION-source.zip`, made by `git archive`), with its
   signature, a signed `SHA256SUMS` and the public key; before, it was a

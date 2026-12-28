@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Calculator</string>
+    <string name="app_name">nv-calculator</string>
     <string name="error">Error</string>
 
     <string name="setup_title">The vault\'s PIN</string>
@@ -42,7 +42,7 @@
     <string name="release_text">Every app in the vault will be visible again, and this app will stop being the device owner; it can then be uninstalled. Go on?</string>
     <string name="release_done">Done: the apps are visible, and this app is no longer the device owner.</string>
 
-    <string name="notif_channel">Calculator</string>
+    <string name="notif_channel">nv-calculator</string>
     <string name="notif_text">Tap to close</string>
 
     <string name="next">Next</string>
@@ -64,7 +64,7 @@
     <string name="language_system">System default</string>
 
     <!-- La huella después del PIN -->
-    <string name="fingerprint_title">Calculator</string>
+    <string name="fingerprint_title">nv-calculator</string>
     <string name="vault_fingerprint">Ask for the fingerprint after the PIN</string>
     <string name="fingerprint_offer">Ask also for your fingerprint after the PIN? If the fingerprint cannot be used, the phone\'s screen lock will do instead.</string>
     <string name="fingerprint_on">The vault will also ask for your fingerprint.</string>

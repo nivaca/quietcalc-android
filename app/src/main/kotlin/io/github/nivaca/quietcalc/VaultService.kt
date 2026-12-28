@@ -3,7 +3,7 @@
  * Mientras una app de la bóveda está a la vista, este servicio en primer plano
  * espera a que se apague la pantalla para volver a ocultarla, o a que pase el
  * tiempo elegido en el menú de la bóveda. Su notificación, discreta
- * («Calculadora — Toque para cerrar»), cierra la bóveda a mano.
+ * (“nv-calculator — Toque para cerrar”), cierra la bóveda a mano.
  */
 package io.github.nivaca.quietcalc
 

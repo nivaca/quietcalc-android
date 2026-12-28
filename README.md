@@ -185,7 +185,7 @@ that they are still signed in.
 **8. Turn off USB debugging**, and Developer options too if you like. While
 it is on, anyone with a computer can list the hidden apps.
 
-**9. Choose the PIN.** Open Calculator (that is its name on the phone) and
+**9. Choose the PIN.** Open nv-calculator (that is its name on the phone) and
 choose a PIN: 4 to 16 characters, digits and, if you like, points
 (`3.1.4159`). Then write down the recovery code it shows, away from the
 phone. You can add the fingerprint now, and later, from the vault's menu,
@@ -207,7 +207,7 @@ Numbers are grouped by thousands, as the phone's language writes them
 (`1,234,567`), with fifteen significant digits. After `+` or `−`, a percentage is of the number before it, so `50+10%` is
 55, as on a shop's receipt. The calculator's **⋮** menu clears the history, chooses the theme, and
 chooses the **language**: the phone's, English or Spanish (on Android 13
-and later, the same as Settings > Apps > Calculator > Language).
+and later, the same as Settings > Apps > nv-calculator > Language).
 Holding the calculation offers Copy and Paste; holding the live result
 copies it. To open the vault, type the PIN and press `=`. A wrong PIN is
 calculated as any other number, so nothing shows that there is a vault.

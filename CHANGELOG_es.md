@@ -5,6 +5,11 @@ ocultas. El código está en [GitHub](https://github.com/nivaca/quietcalc-androi
 
 ## Sin publicar
 
+- **En el teléfono la app se llama nv-calculator** (en el lanzador, en
+  Ajustes > Apps, en su notificación y sobre la huella), en inglés y en
+  español; antes era “Calculator” y “Calculadora”. El paquete
+  (`io.github.nivaca.quietcalc`) no cambia: se instala sobre la 1.5 y
+  conserva la propiedad del dispositivo, el PIN y la bóveda.
 - El depósito de Zenodo lleva el código de la etiqueta en un `.zip`
   (`quietcalc-VERSIÓN-source.zip`, hecho con `git archive`), con su firma,
   un `SHA256SUMS` firmado y la clave pública; antes era un `.tar.gz`.

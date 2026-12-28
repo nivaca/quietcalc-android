@@ -196,7 +196,7 @@ las demás para comprobar que siguen con la sesión abierta.
 para desarrolladores. Mientras esté activa, cualquiera con un computador
 puede ver la lista de apps ocultas.
 
-**9. Elija el PIN.** Abra Calculadora (ese es su nombre en el teléfono) y
+**9. Elija el PIN.** Abra nv-calculator (ese es su nombre en el teléfono) y
 elija un PIN: de 4 a 16 caracteres, cifras y, si quiere, puntos
 (`3.1.4159`). Luego anote el código de recuperación que se muestra, lejos
 del teléfono. Puede pedir ya la huella y, más tarde, desde el menú de la
@@ -219,7 +219,7 @@ el teléfono de lado. Las cifras se agrupan de tres en tres, como en el idioma d
 (`1,234,567`), con quince cifras significativas. Tras `+` o `−`, un porcentaje es del número anterior:
 `50+10%` da 55, como en la cuenta de una tienda. El menú **⋮** de la calculadora borra el historial, elige el tema y elige
 el **idioma**: el del teléfono, inglés o español (en Android 13 y
-posteriores, lo mismo que Ajustes > Apps > Calculadora > Idioma).
+posteriores, lo mismo que Ajustes > Apps > nv-calculator > Idioma).
 Mantener pulsada la cuenta ofrece Copiar y Pegar;
 mantener pulsado el resultado en curso lo copia. Para abrir la bóveda,
 escriba el PIN y pulse `=`. Un PIN equivocado se calcula como cualquier
