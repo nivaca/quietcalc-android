@@ -8,7 +8,7 @@ g55 5G on Android 16), where some apps had to stay out of sight and still
 work as before; the current one is 1.9. The idea of a vault behind a
 working calculator came from Calculator-Hide-Files, by Binondi Borthakur,
 which hides files; the way of hiding apps came from Hail, by aistra0528.
-Here I explain how it was made, in nineteen stages.
+Here I explain how it was made, in twenty stages.
 
 quietcalc is free software, under the GNU General Public License, version 3
 or later. It carries only the Kotlin standard library (Apache License 2.0);
@@ -439,10 +439,29 @@ For a moment I left one icon for every choice of colours, but then choosing
 others seemed to have done only half of its work, and the three came back.
 
 
+20. Apps that stay open
+-----------------------
+
+After some days of use the rules of the vault were too strict for me. The
+apps closed when the screen went off, even with a time chosen, and my screen
+goes off after thirty seconds; a password manager opened to enter in the
+bank closed the bank. Now the choice in "Lock after…" is the only one that
+counts: the screen, some minutes, or only by hand; and the apps opened one
+after the other stay open and close together. The first choice is still the
+screen, which is the safest.
+
+The clock had to change with this. It stopped while the phone slept, and
+nobody noticed, since by then the screen had closed everything. Now it is
+measured from the start of the phone, with an alarm that wakes it. The time
+is also written down, so that if Android stops the service and starts it
+again, the apps stay as they were; before, everything was hidden, to be
+safe.
+
+
 Testing
 -------
 
-There are 53 tests of the Kotlin code, run on the JVM: ten of the
+There are 57 tests of the Kotlin code, run on the JVM: ten of the
 calculator (precedence, brackets, percentages, also of what comes before,
 division by zero, the
 format of the results, the refusal of malformed numbers, brackets left
@@ -453,7 +472,7 @@ salt and on nothing else); three of the recovery code (its form, that
 codes do not repeat, how it is shown); five of the limit on wrong PINs
 (also after a restart, and with the decoy); and twelve of the vault (an app noted before it is hidden, one that cannot
 be hidden forgotten, the order of the list, taking out, opening one app
-while the others hide, showing all of them without forgetting them,
+and then another, showing all of them without forgetting them,
 locking with failures counted, giving up the device owner, a phone
 without space, the decoy's empty vault); three of
 what is shown (digits grouped by thousands, the separator of each
@@ -464,7 +483,8 @@ and what cannot be written changes nothing),
 with the rules of the PIN apart from Android, as those of the vault; and
 eight of the key colours, the icon and the name (each scheme has its light
 and dark versions, every text on it can be read, the icons' colours are
-fixed, each choice has its entry in the launcher, called Calculator); and four of the screens behind the PIN (closed when
+fixed, each choice has its entry in the launcher, called Calculator); four of when the open apps close (with the
+screen, after a time, by hand, or while they are updated); and four of the screens behind the PIN (closed when
 left, with their dialogs out of screenshots). Another 33 tests, in Python,
 check the Zenodo tool of the release, the certificate of the APK and the
 tool that builds a release again to compare it. `tools/test.sh` runs them all at once.
@@ -551,8 +571,14 @@ my home screen, and looked at in the emulator's list of apps and among the
 recent ones, in dark mode. Material and Holo were chosen there one after the
 other, and each time the icon changed on leaving the app.
 
+For the twentieth, two apps were opened with a time of one minute, the
+screen was turned off and quietcalc's process killed: both stayed, and
+closed when the minute had passed, also with the phone in deep sleep. With
+"only by hand" they stayed asleep and through an update of quietcalc, until
+Lock was chosen; with the screen, they closed when it went off.
+
 Without the texts of `LICENSES/`, the documentation, Gradle's wrapper and
-its list of checksums, quietcalc has 89 files of its own (code, resources,
-texts, build files, the store texts, tests and tools) with about 7,400
-lines: 3,050 of Kotlin in the app, 800 in its tests and 2,500 in the tools
+its list of checksums, quietcalc has 91 files of its own (code, resources,
+texts, build files, the store texts, tests and tools) with about 7,600
+lines: 3,150 of Kotlin in the app, 850 in its tests and 2,500 in the tools
 and theirs. The font is not counted.
