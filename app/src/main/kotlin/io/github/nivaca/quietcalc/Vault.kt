@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 /*
  * La bóveda: qué apps guarda (sus paquetes y sus nombres, en preferencias
- * privadas) y cómo se abre y se cierra. Al abrir una app se ocultan todas las
- * demás, así que nunca hay más de una a la vista. También desinstala las que
- * ya no se quieren.
+ * privadas) y cómo se abre y se cierra. Abrir una app no cierra las que ya
+ * estaban abiertas: todas se ocultan a la vez, cuando dice VaultService.
+ * También desinstala las que ya no se quieren.
  *
  * Las reglas están en VaultCore, que no sabe de Android: le basta un Backend
  * que guarde la lista y oculte apps. En el teléfono es AndroidBackend; en las
@@ -75,11 +75,8 @@ class VaultCore(private val backend: Backend) {
         return failed
     }
 
-    // Muestra PKG y oculta las demás; false si PKG sigue oculta.
+    // Muestra PKG y deja las demás como están; false si PKG sigue oculta.
     fun show(pkg: String): Boolean {
-        for (other in backend.load().keys) {
-            if (other != pkg) backend.setHidden(other, true)
-        }
         backend.setHidden(pkg, false)
         return !backend.isHidden(pkg)
     }
@@ -183,7 +180,7 @@ object Vault {
         context.packageManager.packageInstaller.uninstall(pkg, pending.intentSender)
     }
 
-    // Muestra PKG, oculta las demás y da el intent que lo abre; null si no se pudo.
+    // Muestra PKG y da el intent que lo abre; null si no se pudo.
     fun open(context: Context, pkg: String): Intent? {
         if (!core(context).show(pkg)) return null
         return context.packageManager.getLaunchIntentForPackage(pkg)

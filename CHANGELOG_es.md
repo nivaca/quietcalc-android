@@ -3,6 +3,20 @@
 Los cambios de quietcalc, una calculadora que guarda una bóveda de apps
 ocultas. El código está en [GitHub](https://github.com/nivaca/quietcalc-android).
 
+## Sin publicar
+
+- **Las apps abiertas desde la bóveda siguen abiertas hasta cuando se
+  quiera.** Con un tiempo elegido en “Cerrar tras…”, apagar la pantalla ya
+  no las oculta: solo lo hace el tiempo, contado desde la última app que se
+  abrió, también mientras el teléfono duerme. Son nuevos “Solo cuando yo la
+  cierre” y los 60 minutos; “Al apagar la pantalla” sigue siendo lo elegido
+  al principio. **Si había elegido unos minutos, ahora las apps siguen
+  abiertas con la pantalla apagada hasta que pasen.**
+- Abrir una app desde la bóveda ya no cierra la que se abrió antes; se
+  cierran todas a la vez.
+- Si Android detiene quietcalc y lo vuelve a iniciar, o si se actualiza, las
+  apps abiertas siguen así hasta su hora; antes se ocultaban enseguida.
+
 ## 1.9 — 2026-12-28
 
 - **En el teléfono la app se llama Calculadora** (Calculator en inglés): en

@@ -81,15 +81,17 @@ class VaultTest {
     }
 
     @Test
-    fun showOneHidesTheOthers() {
+    fun showOneLeavesTheOthersOpen() {
         val phone = FakeBackend()
         val vault = VaultCore(phone)
         vault.add("a", "A"); vault.add("b", "B"); vault.add("c", "C")
         assertTrue(vault.show("b"))
         assertEquals(setOf("a", "c"), phone.hidden)
-        // Another one: the first goes back into hiding
+        // Another one: the first stays open, and both close together
         assertTrue(vault.show("c"))
-        assertEquals(setOf("a", "b"), phone.hidden)
+        assertEquals(setOf("a"), phone.hidden)
+        assertEquals(0, vault.lockAll())
+        assertEquals(setOf("a", "b", "c"), phone.hidden)
     }
 
     @Test

@@ -3,6 +3,19 @@
 All notable changes to quietcalc, a calculator that keeps a vault of hidden
 apps. The source is on [GitHub](https://github.com/nivaca/quietcalc-android).
 
+## Unreleased
+
+- **The apps opened from the vault stay open until you want.** With a time
+  chosen in "Lock after…", the screen going off no longer hides them: only
+  the time does, counted from the last app opened, also while the phone
+  sleeps. "Only when I close it" is new, and so is 60 minutes; "When the
+  screen goes off" is still the choice at first. **If you had chosen some
+  minutes, the apps now stay open with the screen off until they pass.**
+- Opening an app from the vault no longer closes the one opened before; all
+  of them close together.
+- If Android stops quietcalc and starts it again, or if it is updated, the
+  open apps stay open until their time; they were hidden at once.
+
 ## 1.9 — 2026-12-28
 
 - **On the phone the app is called Calculator** (Calculadora in Spanish), in

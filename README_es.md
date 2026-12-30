@@ -10,8 +10,8 @@ desaparece del lanzador y de la lista de apps de Ajustes, y no puede
 ejecutarse. No se mueve ni se copia a ninguna parte: sigue instalada en su
 sitio, con sus datos, sus permisos y su acceso a la SIM, de modo que un
 banco que comprueba el número de teléfono por SMS la sigue reconociendo.
-Desde la bóveda se abre una de ellas por un rato; cuando se apaga la
-pantalla, vuelve a ocultarse.
+Desde la bóveda se abren por un rato; cuando se apaga la pantalla, o pasado
+el tiempo que se elija, vuelven a ocultarse.
 
 Necesita Android 12 o posterior, y hay que hacerla una vez *propietaria del
 dispositivo* (device owner) desde un computador, mientras el teléfono no
@@ -248,17 +248,19 @@ En la bóveda:
 
 - **⋮ > Añadir una app** oculta una app del teléfono y la pone en la
   bóveda.
-- **Toque** una app para abrirla. Las demás siguen ocultas, y mientras está
-  abierta queda una notificación («Toque para cerrar», silenciosa y nunca en
+- **Toque** una app para abrirla. Las que ya estaban abiertas siguen así, y
+  mientras haya alguna queda una notificación («Toque para cerrar», silenciosa y nunca en
   la pantalla de bloqueo); Android no deja quitarle su pequeño icono en la
-  barra de estado. Cuando se apaga la pantalla, cuando se toca la
-  notificación o cuando pasa el tiempo elegido en **⋮ > Cerrar tras…**,
-  vuelve a ocultarse.
+  barra de estado. Se ocultan todas a la vez: al tocar la notificación, al
+  arrancar el teléfono y cuando diga **⋮ > Cerrar tras…**.
 - **Mantenga pulsada** una app para sacarla de la bóveda (vuelve a verse,
   como antes) o para desinstalarla, con sus datos.
 - **⋮ > Cerrar** lo oculta todo de una vez; **⋮ > Cambiar el PIN**; **⋮ >
   Pedir la huella después del PIN** enciende o apaga la huella; **⋮ >
-  Cerrar tras…** pone el reloj (apagado al principio); **⋮ > Código de
+  Cerrar tras…** elige cuándo se ocultan las apps abiertas: al apagarse la
+  pantalla (como al principio), de 1 a 60 minutos después de abrir la
+  última, o solo a mano. Con las dos últimas, apagar la pantalla no cierra
+  nada, así que quien tome el teléfono desbloqueado las encuentra abiertas; **⋮ > Código de
   recuperación nuevo** hace un código nuevo; el anterior deja de
   servir cuando usted dice que ya anotó el nuevo.
 - **⋮ > Mostrar todas para actualizar** muestra todas las apps de la bóveda

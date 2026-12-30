@@ -88,7 +88,7 @@
             android:foregroundServiceType="specialUse">
             <property
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="Hides the vault apps again when the screen turns off" />
+                android:value="Hides the vault apps again when the screen turns off or the chosen time has passed" />
         </service>
 
         <receiver
@@ -99,6 +99,11 @@
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
             </intent-filter>
         </receiver>
+
+        <!-- La alarma del tiempo de cierre -->
+        <receiver
+            android:name=".TimeUpReceiver"
+            android:exported="false" />
 
         <!-- Android's answer to an uninstall asked from the vault -->
         <receiver

@@ -9,8 +9,9 @@ list of installed apps that are kept hidden. A hidden app is gone from the
 launcher and from the list of apps in Settings, and it cannot run. It is
 not moved or copied anywhere: it stays installed in its place, with its
 data, its permissions and its access to the SIM, so a bank that checks the
-phone number by SMS still recognises it. From the vault you open one of
-them for a while; when the screen goes off, it is hidden again.
+phone number by SMS still recognises it. From the vault you open them
+for a while; when the screen goes off, or after the time you choose, they
+are hidden again.
 
 It needs Android 12 or newer, and it must be made the *device owner* of the
 phone once, from a computer, while the phone has no accounts and no other
@@ -233,16 +234,19 @@ fingerprint leaves you in the calculator.
 In the vault:
 
 - **⋮ > Add an app** hides an app of the phone and puts it in the vault.
-- **Tap** an app to open it. The others stay hidden, and a notification
-  ("Tap to close", silent and never on the lock screen) stays while it is
-  open; Android does not let it go without its small icon in the status
-  bar. When the screen goes off, when the notification is touched, or when
-  the time chosen in **⋮ > Lock after…** has passed, it is hidden again.
+- **Tap** an app to open it. Others already open stay open, and a notification
+  ("Tap to close", silent and never on the lock screen) stays while any
+  is open; Android does not let it go without its small icon in the status
+  bar. They are all hidden again at once: when the notification is touched,
+  when the phone starts, and when **⋮ > Lock after…** says.
 - **Hold** an app to take it out of the vault (it is visible again, as
   before) or to uninstall it, with its data.
 - **⋮ > Lock** hides everything at once; **⋮ > Change the PIN**; **⋮ > Ask
   for the fingerprint after the PIN** switches the fingerprint on or off;
-  **⋮ > Lock after…** sets the timer (off at first); **⋮ > New recovery
+  **⋮ > Lock after…** chooses when the open apps are hidden: when the
+  screen goes off (as at first), from 1 to 60 minutes after the last one was
+  opened, or only by hand. With the last two the screen going off closes
+  nothing, so whoever picks up the phone unlocked finds them open; **⋮ > New recovery
   code** makes a new code; the old one stops working once you say that the
   new one is written down.
 - **⋮ > Show all for updating** shows every app of the vault until the

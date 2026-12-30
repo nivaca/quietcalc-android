@@ -20,7 +20,7 @@
     <string name="vault_change_pin">Cambiar el PIN</string>
     <string name="vault_release">Dejar de ser propietaria del dispositivo</string>
     <string name="vault_not_owner">Esta app no es la propietaria del dispositivo, así que no puede ocultar apps. Hágala propietaria desde un computador, con este comando:\n\n%1$s\n\nEn ese momento el teléfono no debe tener cuentas ni otros usuarios.</string>
-    <string name="vault_hint">Toque una app para abrirla; las demás siguen ocultas. Manténgala pulsada para sacarla de la bóveda o desinstalarla. Al apagarse la pantalla, todo vuelve a ocultarse.</string>
+    <string name="vault_hint">Toque una app para abrirla. Manténgala pulsada para sacarla de la bóveda o desinstalarla. “Cerrar tras…”, en el menú, dice cuándo vuelven a ocultarse las apps abiertas.</string>
 
     <string name="add_title">¿Qué app ocultar?</string>
     <string name="add_none">No hay otras apps que ocultar.</string>
@@ -90,7 +90,8 @@
 
     <!-- El reloj de la bóveda -->
     <string name="vault_timer">Cerrar tras…</string>
-    <string name="timer_never">Solo al apagar la pantalla</string>
+    <string name="timer_screen">Al apagar la pantalla</string>
+    <string name="timer_by_hand">Solo cuando yo la cierre</string>
     <plurals name="timer_minutes">
         <item quantity="one">%d minuto</item>
         <item quantity="many">%d minutos</item>
@@ -123,7 +124,7 @@
     <!-- La ayuda de la bóveda, y los riesgos antes del primer PIN -->
     <string name="help_title">Ayuda</string>
     <string name="close">Cerrar</string>
-    <string name="help_text"><![CDATA[<p><b>Cómo funciona.</b> Una app de la bóveda sigue instalada, con sus datos, pero oculta: desaparece del lanzador y de Ajustes, y no funciona. Tóquela en la bóveda para abrirla; vuelve a ocultarse al apagarse la pantalla, al tocar la notificación, cuando pasa el tiempo de <i>Cerrar tras…</i> y al arrancar el teléfono.</p>
+    <string name="help_text"><![CDATA[<p><b>Cómo funciona.</b> Una app de la bóveda sigue instalada, con sus datos, pero oculta: desaparece del lanzador y de Ajustes, y no funciona. Tóquela en la bóveda para abrirla; vuelve a ocultarse al tocar la notificación, al elegir <i>Cerrar</i>, al arrancar el teléfono y cuando diga <i>Cerrar tras…</i>: al apagarse la pantalla (como al principio), unos minutos después de abrir la última app, o nunca por sí sola. Con minutos, o con nunca, las apps siguen abiertas al apagarse la pantalla, también para quien tome el teléfono.</p>
 <p><b>Mientras está oculta, una app no funciona.</b> No recibe notificaciones, sus alarmas no suenan, no se sincroniza ni hace copias de seguridad. No oculte una app que necesite para entrar en el teléfono o en sus cuentas: la de mensajes, la de teléfono, un autenticador, un gestor de contraseñas.</p>
 <p><b>Actualizaciones.</b> Para una tienda de apps, una app oculta parece desinstalada. De vez en cuando use <i>Mostrar todas para actualizar</i>, actualícelas en la tienda y apague la pantalla.</p>
 <p><b>El PIN y el código de recuperación.</b> El código de recuperación, escrito en la calculadora con =, abre la bóveda si olvida el PIN. Sin los dos, solo la abre restablecer el teléfono a los valores de fábrica, y eso lo borra entero. <i>Código de recuperación nuevo</i> hace uno nuevo. Tras cinco PIN equivocados seguidos, nada se comprueba durante cinco minutos (u otros cinco desde un reinicio), y nada lo avisa.</p>

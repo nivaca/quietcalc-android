@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 /*
- * La bóveda: la lista de las apps ocultas. Tocar una la muestra, oculta las
- * demás y la abre; mantenerla pulsada la saca de la bóveda o la desinstala. El
+ * La bóveda: la lista de las apps ocultas. Tocar una la muestra y
+ * la abre, sin cerrar las que ya lo estén; mantenerla pulsada la saca de la bóveda o la desinstala. El
  * menú añade apps, cierra la bóveda, las muestra todas para actualizarlas,
  * cambia el PIN o el código de
  * recuperación, o renuncia a ser propietaria del dispositivo.
@@ -224,12 +224,15 @@ class VaultActivity : Activity() {
         }
     }
 
-    // Tras cuántos minutos se cierra la bóveda, además de al apagar la pantalla.
+    // Cuándo se cierra la bóveda: con la pantalla, tras unos minutos o solo a mano.
     private fun chooseTimer() {
         val choices = VaultService.TIMER_CHOICES
         val names = choices.map {
-            if (it == 0) getString(R.string.timer_never)
-            else resources.getQuantityString(R.plurals.timer_minutes, it, it)
+            when (it) {
+                Session.SCREEN_OFF -> getString(R.string.timer_screen)
+                Session.BY_HAND -> getString(R.string.timer_by_hand)
+                else -> resources.getQuantityString(R.plurals.timer_minutes, it, it)
+            }
         }.toTypedArray()
         AlertDialog.Builder(this)
             .setTitle(R.string.vault_timer)
@@ -269,7 +272,7 @@ class VaultActivity : Activity() {
             Toast.makeText(this, getString(R.string.open_failed, entry.label), Toast.LENGTH_LONG).show()
             return
         }
-        // El servicio la volverá a ocultar cuando se apague la pantalla
+        // El servicio la volverá a ocultar cuando toque (Session)
         VaultService.start(this)
         startActivity(intent)
         finish()
