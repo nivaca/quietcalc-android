@@ -15,7 +15,7 @@ el tiempo que se elija, vuelven a ocultarse.
 
 Necesita Android 12 o posterior, y hay que hacerla una vez *propietaria del
 dispositivo* (device owner) desde un computador, mientras el teléfono no
-tenga cuentas ni otros perfiles. No usa internet. Lea «Riesgos» antes de
+tenga cuentas ni otros perfiles. No usa internet. Lea “Riesgos” antes de
 instalarla: la instalación obliga a quitar por un rato todas las cuentas, y
 algunos de sus efectos no tienen vuelta atrás.
 
@@ -38,7 +38,7 @@ Por qué propietaria del dispositivo
 -----------------------------------
 
 Android tiene dos maneras de apartar apps, y ninguna servía. Un segundo
-perfil (el Espacio privado de Android 15 y posteriores, la «carpeta segura»
+perfil (el Espacio privado de Android 15 y posteriores, la “carpeta segura”
 que añaden algunos fabricantes, un perfil de trabajo) instala allí una
 copia nueva de cada app, sin sus datos, y en algunos teléfonos ese perfil no
 puede enviar ni leer SMS, así que las apps de los bancos no pueden comprobar
@@ -63,7 +63,7 @@ atrás.
   teléfono. quietcalc lo usa solo para ocultar y mostrar apps, no tiene
   permiso para usar internet y su código es público; aun así, instálela
   solo desde las versiones publicadas o desde el repositorio de F-Droid que
-  se indica abajo, y compruebe las firmas (véase «Versiones y firmas»).
+  se indica abajo, y compruebe las firmas (véase “Versiones y firmas”).
   Nunca haga propietaria del dispositivo a una app en la que no confíe.
 - **Olvidar el PIN y perder el código de recuperación obliga a restablecer
   el teléfono.** Las apps ocultas siguen ocultas, y nadie, tampoco yo, puede
@@ -85,11 +85,11 @@ atrás.
   de trabajo, otro usuario) borra las apps que hay en él, con sus datos.
   Para volver a añadir las cuentas hacen falta sus contraseñas y sus
   segundos factores. Haga antes copias de seguridad (véanse los pasos).
-- **El teléfono muestra que está administrado.** Android pone la app
-  (como Calculadora) entre las apps de administración del dispositivo, en Ajustes, y en muchos
-  teléfonos aparece una línea como «Este dispositivo pertenece a tu
-  organización» en la pantalla de bloqueo, al pie de los ajustes rápidos o
-  en Ajustes. Quien sepa lo que eso significa sabrá que alguna app es la
+- **El teléfono muestra que está administrado.** Android pone la app (como
+  Calculadora) entre las apps de administración del dispositivo, en Ajustes,
+  y en muchos teléfonos aparece una línea como “Este dispositivo pertenece a
+  tu organización” en la pantalla de bloqueo, al pie de los ajustes rápidos
+  o en Ajustes. Quien sepa lo que eso significa sabrá que alguna app es la
   propietaria, aunque no qué apps oculta.
 - **Oculta las apps de quien usa el teléfono, no de un experto.** Nada se
   cifra ni se mueve: con la depuración por USB activa, `adb shell pm list
@@ -108,7 +108,7 @@ atrás.
   computador, adb tampoco puede quitarle el papel; si quietcalc ya no
   pudiera dejarlo, solo quedaría restablecer el teléfono.
 - **No hay garantía.** quietcalc es software libre y se ofrece tal cual
-  (véase «Licencia»). La uso en mi propio teléfono, pero el suyo y sus apps
+  (véase “Licencia”). La uso en mi propio teléfono, pero el suyo y sus apps
   pueden comportarse de otra manera.
 
 
@@ -197,10 +197,10 @@ para desarrolladores. Mientras esté activa, cualquiera con un computador
 puede ver la lista de apps ocultas.
 
 **9. Elija el PIN.** Abra quietcalc, que en el teléfono se llama
-**Calculadora**, y elija un PIN: de 4 a 16 caracteres, cifras y, si quiere, puntos
-(`3.1.4159`). Luego anote el código de recuperación que se muestra, lejos
-del teléfono. Puede pedir ya la huella y, más tarde, desde el menú de la
-bóveda, un PIN señuelo y un tiempo de cierre.
+**Calculadora**, y elija un PIN: de 4 a 16 caracteres, cifras y, si quiere,
+puntos (`3.1.4159`). Luego anote el código de recuperación que se muestra,
+lejos del teléfono. Puede pedir ya la huella y, más tarde, desde el menú de
+la bóveda, un PIN señuelo y un tiempo de cierre.
 
 **10. Pruébela antes de fiarse de ella.** Oculte una app que no importe,
 ábrala desde la bóveda y apague la pantalla: debe haber desaparecido otra
@@ -215,22 +215,22 @@ Es una calculadora, con el aspecto de la del propio teléfono: `+ − × ÷ %` y
 paréntesis, con el resultado a la vista mientras se escribe, un historial y
 teclas científicas bajo las flechas que hay sobre el teclado (√, π, ^, !,
 sin, cos, tan, ln, log, e; Inv y Rad/Deg), que están siempre a la vista con
-el teléfono de lado. Las cifras se agrupan de tres en tres, como en el idioma del teléfono
-(`1,234,567`), con quince cifras significativas. Tras `+` o `−`, un porcentaje es del número anterior:
-`50+10%` da 55, como en la cuenta de una tienda. El menú **⋮** de la calculadora borra el historial, elige el tema,
-elige los **colores de las teclas** (la paleta Material You del teléfono,
-como de costumbre, o colores fijos al estilo de Material, de Android 5 a
-11, o de Holo, de Android 4, cada uno en claro y en oscuro; el icono de
-la app va con ellos) y elige el
-**idioma**: el del teléfono, inglés o español (en Android 13 y
-posteriores, lo mismo que Ajustes > Apps > Calculadora > Idioma).
-Mantener pulsada la cuenta ofrece Copiar y Pegar;
+el teléfono de lado. Las cifras se agrupan de tres en tres, como en el
+idioma del teléfono (`1,234,567`), con quince cifras significativas. Tras
+`+` o `−`, un porcentaje es del número anterior: `50+10%` da 55, como en la
+cuenta de una tienda. El menú **⋮** de la calculadora borra el historial,
+elige el tema, elige los **colores de las teclas** (la paleta Material You
+del teléfono, como de costumbre, o colores fijos al estilo de Material, de
+Android 5 a 11, o de Holo, de Android 4, cada uno en claro y en oscuro; el
+icono de la app va con ellos) y elige el **idioma**: el del teléfono, inglés
+o español (en Android 13 y posteriores, lo mismo que Ajustes > Apps >
+Calculadora > Idioma). Mantener pulsada la cuenta ofrece Copiar y Pegar;
 mantener pulsado el resultado en curso lo copia. Para abrir la bóveda,
-escriba el PIN y pulse `=`. Un PIN equivocado se calcula como cualquier
-otro número, así que nada delata que haya una bóveda. Tras cinco PIN
-equivocados seguidos, nada de lo que se escriba se comprueba durante cinco
-minutos, ni siquiera el PIN bueno, y nada lo dice. Si el teléfono se
-reinicia, los cinco minutos empiezan de nuevo.
+escriba el PIN y pulse `=`. Un PIN equivocado se calcula como cualquier otro
+número, así que nada delata que haya una bóveda. Tras cinco PIN equivocados
+seguidos, nada de lo que se escriba se comprueba durante cinco minutos, ni
+siquiera el PIN bueno, y nada lo dice. Si el teléfono se reinicia, los cinco
+minutos empiezan de nuevo.
 
 Con el PIN viene un **código de recuperación** de dieciséis cifras, que se
 muestra una sola vez. Anótelo y guárdelo lejos del teléfono: si olvida el
@@ -249,20 +249,21 @@ En la bóveda:
 - **⋮ > Añadir una app** oculta una app del teléfono y la pone en la
   bóveda.
 - **Toque** una app para abrirla. Las que ya estaban abiertas siguen así, y
-  mientras haya alguna queda una notificación («Toque para cerrar», silenciosa y nunca en
-  la pantalla de bloqueo); Android no deja quitarle su pequeño icono en la
-  barra de estado. Se ocultan todas a la vez: al tocar la notificación, al
-  arrancar el teléfono y cuando diga **⋮ > Cerrar tras…**.
+  mientras haya alguna queda una notificación (“Toque para cerrar”,
+  silenciosa y nunca en la pantalla de bloqueo); Android no deja quitarle su
+  pequeño icono en la barra de estado. Se ocultan todas a la vez: al tocar
+  la notificación, al arrancar el teléfono y cuando diga **⋮ > Cerrar
+  tras…**.
 - **Mantenga pulsada** una app para sacarla de la bóveda (vuelve a verse,
   como antes) o para desinstalarla, con sus datos.
 - **⋮ > Cerrar** lo oculta todo de una vez; **⋮ > Cambiar el PIN**; **⋮ >
-  Pedir la huella después del PIN** enciende o apaga la huella; **⋮ >
-  Cerrar tras…** elige cuándo se ocultan las apps abiertas: al apagarse la
-  pantalla (como al principio), de 1 a 60 minutos después de abrir la
-  última, o solo a mano. Con las dos últimas, apagar la pantalla no cierra
-  nada, así que quien tome el teléfono desbloqueado las encuentra abiertas; **⋮ > Código de
-  recuperación nuevo** hace un código nuevo; el anterior deja de
-  servir cuando usted dice que ya anotó el nuevo.
+  Pedir la huella después del PIN** enciende o apaga la huella; **⋮ > Cerrar
+  tras…** elige cuándo se ocultan las apps abiertas: al apagarse la pantalla
+  (como al principio), de 1 a 60 minutos después de abrir la última, o solo
+  a mano. Con las dos últimas, apagar la pantalla no cierra nada, así que
+  quien tome el teléfono desbloqueado las encuentra abiertas; **⋮ > Código
+  de recuperación nuevo** hace un código nuevo; el anterior deja de servir
+  cuando usted dice que ya anotó el nuevo.
 - **⋮ > Mostrar todas para actualizar** muestra todas las apps de la bóveda
   hasta que se apague la pantalla. Para las demás apps, una app oculta
   parece desinstalada, así que una tienda puede no actualizarla: use esto
@@ -287,7 +288,7 @@ En la bóveda:
 Las apps vuelven a ocultarse también cuando el teléfono arranca y cuando
 quietcalc se actualiza.
 
-Antes de confiar en ella, lea «Riesgos», más arriba: sobre todo, que una
+Antes de confiar en ella, lea “Riesgos”, más arriba: sobre todo, que una
 app oculta no funciona, y que sin el PIN ni el código de recuperación solo
 restablecer el teléfono abre la bóveda. La bóveda misma no sale en las
 capturas de pantalla ni en la lista de apps recientes.

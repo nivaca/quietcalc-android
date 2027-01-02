@@ -12,8 +12,8 @@ a partir de Google Sans Flex (SIL Open Font License 1.1).
 3. fija los ejes que no se usan (redondez 100, como la letra de la calculadora
    del sistema; sin inclinación; ancho 100) y deja libres el peso (300 a 500)
    y el tamaño óptico (18 a 72);
-4. le da otro nombre, quietcalc Sans: la licencia lo permite, pero «Google
-   Sans Flex» es una marca de Google, que no se usa en versiones modificadas.
+4. le da otro nombre, quietcalc Sans: la licencia lo permite, pero “Google
+   Sans Flex” es una marca de Google, que no se usa en versiones modificadas.
    El copyright y la licencia de la letra quedan en ella.
 
 Necesita fontTools (python3-fonttools en Fedora), solo para hacer la letra:

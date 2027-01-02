@@ -3,6 +3,11 @@
 All notable changes to quietcalc, a calculator that keeps a vault of hidden
 apps. The source is on [GitHub](https://github.com/nivaca/quietcalc-android).
 
+## Unreleased
+
+- The documentation was revised, in English and in Spanish: plainer wording,
+  no contractions, and curly quotes in the Spanish.
+
 ## 1.10 — 2026-12-30
 
 - **The apps opened from the vault stay open until you want.** With a time

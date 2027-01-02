@@ -1,7 +1,13 @@
 # Registro de cambios
 
 Los cambios de quietcalc, una calculadora que guarda una bóveda de apps
-ocultas. El código está en [GitHub](https://github.com/nivaca/quietcalc-android).
+ocultas. El código está en
+[GitHub](https://github.com/nivaca/quietcalc-android).
+
+## Sin publicar
+
+- La documentación, revisada en español y en inglés, con comillas “ ” en
+  español.
 
 ## 1.10 — 2026-12-30
 
@@ -73,21 +79,20 @@ ocultas. El código está en [GitHub](https://github.com/nivaca/quietcalc-androi
   huella), en lugar de nv-calculator, el nombre de la 1.6. Se instala
   sobre la 1.6 y conserva la propiedad del dispositivo, el PIN y la
   bóveda.
-- **El icono de la app toma los colores de las teclas**: las teselas de
-  + − × llevan el color de las operaciones y la de = el de la tecla =,
-  sobre el fondo de la calculadora, en claro y en oscuro. Con la paleta
-  del teléfono, también el icono sigue a Material You. Cada esquema tiene
-  su entrada en el lanzador (un `activity-alias`). Elegidos los colores,
-  su entrada se activa y las demás se desactivan al salir de la app (al
-  inicio, al apagar la pantalla o al abrir una app desde la bóveda):
-  hecho en el acto, Android cerraba la app (`LauncherIcon.kt`). Un aviso
-  breve lo dice. El lanzador puede tardar unos segundos en mostrar el
-  icono nuevo, y un acceso directo del anterior en la pantalla de inicio
-  puede tener que ponerse otra vez. La
-  primera entrada conserva el nombre `.CalculatorActivity`, de modo que
-  un acceso directo de antes sigue sirviendo; la calculadora misma se
-  llama ahora `MainActivity`. Las pruebas comprueban que los iconos
-  tengan los colores de las teclas y que cada esquema tenga su entrada.
+- **El icono de la app toma los colores de las teclas**: las teselas de + −
+  × llevan el color de las operaciones y la de = el de la tecla =, sobre el
+  fondo de la calculadora, en claro y en oscuro. Con la paleta del teléfono,
+  también el icono sigue a Material You. Cada esquema tiene su entrada en el
+  lanzador (un `activity-alias`). Elegidos los colores, su entrada se activa
+  y las demás se desactivan al salir de la app (al inicio, al apagar la
+  pantalla o al abrir una app desde la bóveda): hecho en el acto, Android
+  cerraba la app (`LauncherIcon.kt`). Un aviso breve lo dice. El lanzador
+  puede tardar unos segundos en mostrar el icono nuevo, y un acceso directo
+  del anterior en la pantalla de inicio puede tener que ponerse otra vez. La
+  primera entrada conserva el nombre `.CalculatorActivity`, de modo que un
+  acceso directo de antes sigue sirviendo; la calculadora misma se llama
+  ahora `MainActivity`. Las pruebas comprueban que los iconos tengan los
+  colores de las teclas y que cada esquema tenga su entrada.
 - El separador de miles cambia enseguida con el idioma cuando este se
   elige en los Ajustes de Android con la app en segundo plano; antes, la
   calculadora ya en español podía seguir agrupando con comas.

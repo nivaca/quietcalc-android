@@ -25,7 +25,7 @@ es un recorte de Google Sans Flex, tomado del repositorio
 (100), su inclinación y su ancho, deja libres el peso (de 300 a 500) y el
 tamaño óptico (de 18 a 72) y le da el nombre quietcalc Sans. La SIL Open
 Font License 1.1 lo permite, y el programa que la lleva puede tener
-cualquier licencia. «Google Sans Flex» es una marca de Google, que su aviso
+cualquier licencia. “Google Sans Flex” es una marca de Google, que su aviso
 pide no usar en versiones modificadas: de ahí el nombre nuevo. El copyright
 y la licencia siguen dentro de la letra, y el texto de la licencia está en
 [`LICENSES/OFL-1.1.txt`](../LICENSES/OFL-1.1.txt).
@@ -36,10 +36,11 @@ flechas de las teclas científicas y la tecla de borrar) son dibujos de
 Google, bajo la Licencia Apache 2.0: sus contornos se copiaron en
 `app/src/main/res/drawable/`.
 
-La Licencia Apache 2.0 permite usar ambos en un programa bajo la GPL 3. Su texto
-completo, y los de la GPL y la OFL, están en [`LICENSES/`](../LICENSES). Todo lo demás
-que la app usa (la política del dispositivo que oculta las apps, la
-derivación de la clave del PIN, la ventana) es parte de Android.
+La Licencia Apache 2.0 permite usar ambos en un programa bajo la GPL 3. Su
+texto completo, y los de la GPL y la OFL, están en
+[`LICENSES/`](../LICENSES). Todo lo demás que la app usa (la política del
+dispositivo que oculta las apps, la derivación de la clave del PIN, la
+ventana) es parte de Android.
 
 
 Lo que aprendió de otros proyectos
